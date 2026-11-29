@@ -18,7 +18,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="/index.css">
 </head>
 
@@ -31,7 +31,6 @@
                 <a href="#skills">Skills</a>
                 <a href="/project.html">Projects</a>
                 <a href="/blog.html">Blog</a>
-                <a href="/resources/assetResume.pdf" target="_blank" rel="noopener">Resume</a>
             </nav>
             <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode">
                 <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -40,95 +39,244 @@
         </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-section">
-                <div class="hero-text">
-                    <h1>Hi, I'm <a class="highlight name-link" href="https://www.linkedin.com/in/IamGNU/" target="_blank" rel="noopener" title="Akash Anand on LinkedIn">Akash <br> Anand</a></h1>
-                    <p class="role">Associate Research &amp; Development Engineer</p>
-                    <a class="resume-button" href="/resources/assetResume.pdf" download="AkashAnand_Resume.pdf">
-                        <img src="/resources/downloadfile.png" alt="" class="icon"> Download Resume
-                    </a>
+    <main class="bento">
 
-                    <!-- Connect with me -->
-                    <div class="social-links">
-                        <a href="https://github.com/IamGNU" target="_blank" rel="noopener"><img src="/resources/github.png" alt="GitHub profile"></a>
-                        <a href="https://www.linkedin.com/in/IamGNU/" target="_blank" rel="noopener"><img src="/resources/linkedin.png" alt="LinkedIn profile"></a>
-                        <a href="https://leetcode.com/u/iamGnu/" target="_blank" rel="noopener"><img src="/resources/leetcode.png" alt="LeetCode profile"></a>
-                        <a href="mailto:akashatwork2002@gmail.com"><img src="/resources/email.png" alt="Email akashatwork2002@gmail.com"></a>
-                    </div>
-                </div>
-
-                <!-- Photo frame -->
-                <div class="photo-frame">
-                    <div class="blue-frame"></div>
-                    <img src="/resources/akash.jpeg" alt="Portrait of Akash Anand" class="my-image">
-                </div>
+        <!-- Intro -->
+        <section class="tile tile-intro">
+            <p class="role-pill">Associate Research &amp; Development Engineer</p>
+            <h1>Hi, I'm <a class="name-link" href="https://www.linkedin.com/in/IamGNU/" target="_blank" rel="noopener" title="Akash Anand on LinkedIn">Akash Anand</a>.</h1>
+            <p class="lead">Backend developer working with Java and Spring Boot. I design clean REST APIs, dabble in research, and build side projects people actually use, like Giggaboo, a collection of 30 browser games.</p>
+            <div class="actions">
+                <a class="btn btn-primary" href="/resources/assetResume.pdf" download="AkashAnand_Resume.pdf" data-resume>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+                    Download resume
+                </a>
+                <a class="btn" href="mailto:akashatwork2002@gmail.com">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                    Email me
+                </a>
             </div>
         </section>
 
-        <section id="about" class="section">
+        <!-- Animated avatar (the photo is still used for link previews) -->
+        <div class="tile tile-photo">
+            <img src="/resources/akash-avatar.svg" alt="Animated avatar of Akash Anand saying hi">
+        </div>
+
+        <!-- LeetCode rating -->
+        <a class="tile tile-stat" href="https://leetcode.com/u/iamGnu/" target="_blank" rel="noopener">
+            <p class="tile-label">LeetCode</p>
+            <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <div>
+                <p class="big-number">1372</p>
+                <p class="caption">Contest rating</p>
+            </div>
+        </a>
+
+        <!-- Connect -->
+        <section class="tile tile-social" aria-labelledby="connect-title">
+            <p class="tile-label" id="connect-title">Connect</p>
+            <div class="social-grid">
+                <a href="https://github.com/IamGNU" target="_blank" rel="noopener"><img src="/resources/github.png" alt=""> GitHub</a>
+                <a href="https://www.linkedin.com/in/IamGNU/" target="_blank" rel="noopener"><img src="/resources/linkedin.png" alt=""> LinkedIn</a>
+                <a href="https://leetcode.com/u/iamGnu/" target="_blank" rel="noopener"><img src="/resources/leetcode.png" alt=""> LeetCode</a>
+                <a href="mailto:akashatwork2002@gmail.com"><img src="/resources/email.png" alt=""> Email</a>
+            </div>
+        </section>
+
+        <!-- Latest blog post: update this when you publish a new post. -->
+        <a class="tile tile-blog" href="/blog/hello-world.html">
+            <p class="tile-label">Latest post</p>
+            <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            <h3>Hello, world: why I'm starting a blog</h3>
+            <p class="meta"><time datetime="2026-11-09">9 Nov 2026</time> · 2 min read</p>
+        </a>
+
+        <!-- Featured project -->
+        <article class="tile tile-feature">
+            <a class="feature-media" href="https://iamgnu.github.io/giggaboo/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="/resources/giggabooLogo.png" alt="">
+            </a>
+            <div class="feature-body">
+                <p class="tile-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>
+                    Featured project
+                </p>
+                <h2>Giggaboo</h2>
+                <p>30 small neon browser games to unwind with, for every age: calm toys, puzzles, table games like Ludo and Mahjong, arcade games, and sports from cricket and hockey to golf and racing. Works with a controller, keyboard, mouse or touch, even offline.</p>
+                <ul class="chips"><li>JavaScript</li><li>Canvas</li><li>Gamepad API</li><li>PWA</li></ul>
+                <div class="actions">
+                    <a class="btn btn-primary" href="https://iamgnu.github.io/giggaboo/" target="_blank" rel="noopener">Play now</a>
+                    <a class="btn" href="https://github.com/iamGNU/giggaboo" target="_blank" rel="noopener">View code</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- About -->
+        <section id="about" class="tile tile-about">
             <h2>About me</h2>
-            <p>
-                I'm an MCA graduate from Amity University Noida and an Associate Research &amp; Development Engineer.
-                I enjoy building backend applications with Java and Spring Boot, designing REST APIs, and working
-                with databases like MongoDB and MySQL.
-            </p>
-            <ul>
-                <li>Co-author of <em>Cost-Effective Biomimicking Quadruped Robot for STEM Education</em>, accepted at ICEdge 2025, IISc Bangalore (IEEE, Scopus).</li>
-                <li>1st position in Code it Quizzlet 2.0 (2025).</li>
-                <li>LeetCode contest rating of 1372.</li>
-                <li>Pull request merged into the main branch of <a href="https://github.com/pcottle/learnGitBranching" target="_blank" rel="noopener">learnGitBranching</a>.</li>
+            <p>I'm an Associate Research &amp; Development Engineer and a 2026 MCA graduate from Amity University Noida, with a BCA from Gauhati University before that.</p>
+            <p>Most of my work is on the backend: Java and Spring Boot services, REST APIs, and databases like MongoDB and MySQL. I like the research side too, and co-authored a paper on a low-cost quadruped robot for STEM education, accepted at ICEdge 2025, IISc Bangalore.</p>
+            <p>Outside work I build things I'd use myself: a Telegram bot that warns me before it rains, a password manager, an expense tracker, and Giggaboo, a set of 30 small games you can play with a controller.</p>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="tile tile-skills">
+            <h2>Skills</h2>
+            <dl class="skill-rows">
+                <div class="skill-row"><dt>Languages</dt><dd><ul class="chips"><li>Java</li><li>Python</li></ul></dd></div>
+                <div class="skill-row"><dt>Backend</dt><dd><ul class="chips"><li>Spring Boot</li><li>REST APIs</li></ul></dd></div>
+                <div class="skill-row"><dt>Databases</dt><dd><ul class="chips"><li>MySQL</li><li>MongoDB</li></ul></dd></div>
+                <div class="skill-row"><dt>Tools</dt><dd><ul class="chips"><li>Git</li><li>GitHub</li><li>Postman</li></ul></dd></div>
+                <div class="skill-row"><dt>Web</dt><dd><ul class="chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul></dd></div>
+            </dl>
+        </section>
+
+        <!-- Highlights -->
+        <section class="tile tile-high">
+            <h2>Highlights</h2>
+            <ul class="highlights">
+                <li>
+                    <span class="hl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+                    <span>Co-author of <em>Cost-Effective Biomimicking Quadruped Robot for STEM Education</em>, accepted at ICEdge 2025, IISc Bangalore (IEEE, Scopus).</span>
+                </li>
+                <li>
+                    <span class="hl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4M17 6h2.5a2.5 2.5 0 0 1-2.6 4"/></svg></span>
+                    <span>1st position in Code it Quizzlet 2.0 (2025).</span>
+                </li>
+                <li>
+                    <span class="hl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.2 7.3c2.3 1.6 4 4.7 7.3 4.7"/></svg></span>
+                    <span>Pull request merged into the main branch of <a href="https://github.com/pcottle/learnGitBranching" target="_blank" rel="noopener">learnGitBranching</a>.</span>
+                </li>
             </ul>
         </section>
 
-        <div class="alt-bg">
-            <section id="skills" class="section">
-                <h2>Skills</h2>
-                <div class="skill-groups">
-                    <div class="skill-group">
-                        <h3>Languages</h3>
-                        <ul class="chips"><li>Java</li><li>Python</li></ul>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Backend</h3>
-                        <ul class="chips"><li>Spring Boot</li><li>REST APIs</li></ul>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Databases</h3>
-                        <ul class="chips"><li>MySQL</li><li>MongoDB</li></ul>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Tools</h3>
-                        <ul class="chips"><li>Git</li><li>GitHub</li><li>Postman</li></ul>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Web</h3>
-                        <ul class="chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <section id="education" class="section">
+        <!-- Education -->
+        <section id="education" class="tile tile-edu">
             <h2>Education</h2>
-            <div class="timeline-item">
-                <h3>Master of Computer Applications</h3>
-                <p>Amity University, Noida</p>
-                <p class="meta">Aug 2024 – May 2026</p>
+            <div class="edu-item">
+                <div>
+                    <h3>Master of Computer Applications</h3>
+                    <p>Amity University, Noida</p>
+                </div>
+                <span class="when">Aug 2024 – May 2026</span>
             </div>
-            <div class="timeline-item">
-                <h3>Bachelor of Computer Applications</h3>
-                <p>Gauhati University, Guwahati</p>
-                <p class="meta">Aug 2020 – May 2023</p>
+            <div class="edu-item">
+                <div>
+                    <h3>Bachelor of Computer Applications</h3>
+                    <p>Gauhati University, Guwahati</p>
+                </div>
+                <span class="when">Aug 2020 – May 2023</span>
             </div>
         </section>
+
+        <!-- More projects -->
+        <section class="tile tile-more">
+            <div class="tile-head">
+                <h2>More projects</h2>
+                <a class="text-link" href="/project.html">All projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="mini-grid">
+                <a class="mini" href="/project.html#keepmedry">
+                    <img src="/resources/KeepMeDry_logo.png" alt="">
+                    <strong>KeepMeDry</strong>
+                    <span>Telegram rain alerts</span>
+                </a>
+                <a class="mini" href="/project.html#password-manager">
+                    <img src="/resources/passwordManagerLogo.png" alt="">
+                    <strong>Password Manager</strong>
+                    <span>Python desktop app</span>
+                </a>
+                <a class="mini" href="/project.html#digital-diary">
+                    <img src="/resources/digitalDiaryLogo.jpg" alt="">
+                    <strong>Digital Diary</strong>
+                    <span>Spring Boot REST API</span>
+                </a>
+                <a class="mini" href="/project.html#snake-game">
+                    <img src="/resources/snakeGameLogo.png" alt="">
+                    <strong>Snake Game</strong>
+                    <span>Python Turtle classic</span>
+                </a>
+                <a class="mini" href="/project.html#coin-flip">
+                    <img src="/resources/flipCoinLogo.jpg" alt="">
+                    <strong>Coin Flip</strong>
+                    <span>Browser coin toss</span>
+                </a>
+            </div>
+        </section>
+
     </main>
+
+    <!-- Resume download form, opened by the "Download resume" button (see resume.js). -->
+    <dialog id="resume-dialog" class="resume-dialog" aria-labelledby="resume-title">
+        <button type="button" class="dialog-x" data-close aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+
+        <div data-resume-form>
+            <p class="tile-label">Resume</p>
+            <h2 id="resume-title">Download my resume</h2>
+            <p class="dialog-lead">Tell me a little about yourself and the download starts right away.</p>
+
+            <form class="resume-form" novalidate>
+                <div class="field-row">
+                    <label class="field">
+                        <span>Name <em aria-hidden="true">*</em></span>
+                        <input name="name" type="text" autocomplete="name" required maxlength="100">
+                    </label>
+                    <label class="field">
+                        <span>Email <em aria-hidden="true">*</em></span>
+                        <input name="email" type="email" autocomplete="email" required maxlength="150">
+                    </label>
+                </div>
+                <div class="field-row">
+                    <label class="field">
+                        <span>Company or organisation</span>
+                        <input name="company" type="text" autocomplete="organization" maxlength="120">
+                    </label>
+                    <label class="field">
+                        <span>I'm a</span>
+                        <select name="role">
+                            <option value="">Choose one</option>
+                            <option>Recruiter</option>
+                            <option>Hiring manager</option>
+                            <option>Developer</option>
+                            <option>Student</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                </div>
+                <label class="field">
+                    <span>Message</span>
+                    <textarea name="message" rows="3" maxlength="1000" placeholder="For example, the role you're hiring for"></textarea>
+                </label>
+
+                <button class="btn btn-primary btn-block" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+                    Download resume
+                </button>
+                <p class="form-status" data-resume-status role="status" aria-live="polite"></p>
+                <p class="form-note">Your details are only used so I know who's viewed my resume, and are never shared.</p>
+            </form>
+        </div>
+
+        <div class="resume-done" data-resume-done hidden>
+            <span class="done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <h2>Thanks<span data-resume-name></span>!</h2>
+            <p class="dialog-lead">Your download has started. If it didn't, use the button below.</p>
+            <div class="actions">
+                <button class="btn btn-primary" type="button" data-download-again>Download again</button>
+                <button class="btn" type="button" data-close>Close</button>
+            </div>
+        </div>
+    </dialog>
 
     <footer>
         <p>Copyright &copy; Akash 2026 - Have a nice day</p>
+        <p class="credit">Avatar based on <a href="https://www.figma.com/community/file/829741575478342595" target="_blank" rel="noopener">Avatar Illustration System</a> by Micah Lanier (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), made with <a href="https://www.dicebear.com" target="_blank" rel="noopener">DiceBear</a> and animated.</p>
     </footer>
     <script src="/theme.js"></script>
+    <script src="/resume.js"></script>
     <script data-goatcounter="https://connectakash.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
