@@ -1,13 +1,13 @@
 #coin-toss {
     flex: 1;
     text-align: center;
-    padding: 40px 24px;
-    background-color: var(--bg-soft);
+    padding: 44px 20px 72px;
 }
 
 #coin-toss h1 {
     margin: 0 0 8px 0;
-    font-size: 36px;
+    font-size: clamp(36px, 5vw, 52px);
+    letter-spacing: -0.035em;
 }
 
 .hint {
@@ -58,9 +58,10 @@
 .stat {
     min-width: 110px;
     padding: 14px 18px;
-    border-radius: 12px;
+    border-radius: 18px;
     background-color: var(--surface);
     border: 1px solid var(--border);
+    box-shadow: var(--shadow);
 }
 
 .stat-value {
@@ -78,7 +79,7 @@
 #reset {
     margin-top: 24px;
     padding: 10px 20px;
-    border-radius: 8px;
+    border-radius: 999px;
     border: 1px solid var(--border);
     background-color: var(--surface);
     color: var(--text);

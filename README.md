@@ -59,4 +59,4 @@ The deploy workflow writes the count of confirmed subscribers to `subscribers.js
 
 ## Updating the resume
 
-Replace `resources/assetResume.pdf` with the new file, keeping the same name. The menu link and the Download Resume button both point to it.
+Replace `resources/assetResume.pdf` with the new file, keeping the same name. The Download resume button on the home page points to it. Visitors fill in a short form first; their details go to a Google Form (see `resume.js`).
