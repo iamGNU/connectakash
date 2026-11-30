@@ -326,7 +326,7 @@ header a {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-areas:
     "intro  intro  intro  photo"
-    "stat   social blog   photo"
+    "social social blog   photo"
     "zuzu   zuzu   about  about"
     "zuzu   zuzu   high   high"
     "skills skills edu    edu"
@@ -516,28 +516,6 @@ a.tile:hover .tile-arrow {
   transform: scale(1.03);
 }
 
-/* ---------- LeetCode stat ---------- */
-.tile-stat {
-  grid-area: stat;
-  justify-content: space-between;
-}
-
-.big-number {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 58px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--text);
-}
-
-.tile-stat .caption {
-  margin-top: 8px;
-  font-size: 14px;
-  color: var(--text-subtle);
-}
-
 /* ---------- Connect ---------- */
 .tile-social {
   grid-area: social;
@@ -545,7 +523,7 @@ a.tile:hover .tile-arrow {
 
 .social-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-top: auto;
 }
@@ -1077,18 +1055,22 @@ footer p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "intro  intro"
-      "photo  stat"
       "photo  social"
+      "photo  blog"
       "zuzu   zuzu"
       "about  about"
       "skills skills"
       "high   high"
-      "blog   edu"
+      "edu    edu"
       "more   more";
   }
 
   .mini-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .social-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -1136,7 +1118,6 @@ footer p {
       "about"
       "skills"
       "high"
-      "stat"
       "social"
       "blog"
       "edu"
