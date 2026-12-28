@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kharcha: how it's built | Akash Anand</title>
+    <meta name="description" content="Kharcha is an offline Android app that says what you can spend today. Try the sum behind it, and see how two versions of the same rules are kept in step.">
+    <link rel="canonical" href="https://connectakash.com/projects/kharcha.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Akash Anand">
+    <meta property="og:url" content="https://connectakash.com/projects/kharcha.html">
+    <meta property="og:title" content="Kharcha: how it's built | Akash Anand">
+    <meta property="og:description" content="An offline Android app that says what you can spend today, and the sum behind it.">
+    <meta property="og:image" content="https://connectakash.com/resources/og-kharcha.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kharcha, an app that shows what you can spend today, by Akash Anand, with its screens on phones">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    <script>
+        // Apply a saved theme before the page draws, so it doesn't flash.
+        try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/resources/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/resources/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="/projects/case.css">
+    <style>
+        /* ---------- Top band: two phones, cut off by the bottom edge ---------- */
+        .kh-shots {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 224px));
+            justify-content: end;
+            gap: 20px;
+            height: 440px;
+            overflow: hidden;
+            /* Room for the phones' shadows inside the clipped area. */
+            margin: 0 -44px 0 -20px;
+            padding: 0 44px 0 20px;
+        }
+
+        .kh-shots .case-phone {
+            align-self: start;
+        }
+
+        .kh-shots .case-phone + .case-phone {
+            margin-top: 44px;
+        }
+
+        /* ---------- Safe to spend: the two sums and the answer ---------- */
+        .calc-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px 24px;
+            margin-bottom: 24px;
+        }
+
+        .calc-days {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .calc-body {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.82fr);
+            gap: 36px;
+        }
+
+        .sum {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sum h4 {
+            margin: 0 0 8px 0;
+            font: 600 18px/1.3 var(--font-display);
+        }
+
+        .sum-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 48px;
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.35;
+            color: var(--text-muted);
+        }
+
+        .money {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            font-size: 16px;
+            font-variant-numeric: tabular-nums;
+            color: var(--text);
+        }
+
+        /* Plus or minus in front of an amount. */
+        .money i {
+            width: 17px;
+            font-style: normal;
+            color: var(--text-subtle);
+        }
+
+        .num {
+            width: 84px;
+            height: 38px;
+            padding: 0 8px;
+            border: 1px solid color-mix(in srgb, var(--text-subtle) 80%, transparent);
+            border-radius: 9px;
+            background-color: var(--bg);
+            font: 500 16px/1 var(--font-body);
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+            color: var(--text);
+        }
+
+        .money .num {
+            margin-left: 5px;
+        }
+
+        .num[readonly] {
+            border-color: transparent;
+            background-color: transparent;
+        }
+
+        .num-tiny {
+            width: 48px;
+            text-align: center;
+        }
+
+        /* Explains the row above and isn't part of the sum, so it is set in and stays left. */
+        .sum-aside {
+            justify-content: flex-start;
+            padding-left: 14px;
+            border-left: 2px solid var(--band-line);
+        }
+
+        .sum-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 40px;
+        }
+
+        .sum-check input {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: var(--c);
+        }
+
+        .sum-total {
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            margin-top: 8px;
+            padding-top: 10px;
+            border-top: 2px solid var(--text);
+        }
+
+        .sum-total b {
+            margin-left: auto;
+            font: 600 22px/1.3 var(--font-display);
+            font-variant-numeric: tabular-nums;
+            color: var(--text);
+        }
+
+        .tag {
+            padding: 3px 9px;
+            border-radius: 999px;
+            background-color: color-mix(in srgb, var(--c) 14%, transparent);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--c);
+        }
+
+        .calc-answer {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .calc-answer p {
+            margin: 0;
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .calc-answer .calc-big {
+            margin: 2px 0;
+            font: 500 clamp(42px, 4.4vw, 56px)/1.1 var(--font-display);
+            letter-spacing: -0.03em;
+            font-variant-numeric: tabular-nums;
+            color: var(--text);
+        }
+
+        .bars {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0 16px;
+            padding: 0;
+            list-style: none;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .bars i {
+            display: block;
+            height: 10px;
+            margin-top: 4px;
+            border-radius: 5px;
+            background-color: color-mix(in srgb, var(--c) 32%, transparent);
+            transform: scaleX(var(--w));
+            transform-origin: 0 50%;
+            transition: transform 0.5s var(--ease), background-color 0.2s ease;
+        }
+
+        .bars .is-smaller i {
+            background-color: var(--c);
+        }
+
+        /* ---------- One rule in two languages, and the check ---------- */
+        .twins {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 8px 16px;
+            align-items: baseline;
+            margin: 0 0 26px 0;
+        }
+
+        .twins dt {
+            font-size: 14px;
+            color: var(--text-subtle);
+        }
+
+        .twins dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .twins code {
+            font: 500 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            color: var(--c);
+        }
+
+        .ledgers {
+            display: grid;
+            gap: 9px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .ledgers li {
+            display: grid;
+            grid-template-columns: 178px minmax(0, 1fr) 24px;
+            gap: 14px;
+            align-items: center;
+            font-size: 14px;
+            line-height: 1.3;
+            color: var(--text-muted);
+        }
+
+        .ledgers svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            color: var(--c);
+        }
+
+        .ledgers b {
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+            color: var(--text);
+        }
+
+        /* ---------- A bank message, picked apart ---------- */
+        .sms .demo-keys {
+            margin-bottom: 20px;
+        }
+
+        /* The three examples share one spot, so nothing jumps when you switch. */
+        .stack {
+            display: grid;
+        }
+
+        .stack > * {
+            grid-area: 1 / 1;
+        }
+
+        .stack > .is-off {
+            visibility: hidden;
+        }
+
+        .sms-text {
+            align-self: end;
+            justify-self: start;
+            max-width: 460px;
+            margin: 0;
+            padding: 14px 18px;
+            border-radius: 20px 20px 20px 6px;
+            background-color: color-mix(in srgb, var(--text) 7%, transparent);
+            font-size: 16px;
+            line-height: 1.95;
+            overflow-wrap: anywhere;
+        }
+
+        .sms-text mark {
+            padding: 2px 5px;
+            border-radius: 6px;
+            background-color: color-mix(in srgb, var(--c) 15%, transparent);
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .sms-text s {
+            color: var(--text-subtle);
+        }
+
+        /* The same number sits on a part of the message and on its field. */
+        [data-n]::before {
+            content: attr(data-n);
+            display: inline-grid;
+            place-items: center;
+            width: 17px;
+            height: 17px;
+            margin-right: 5px;
+            border-radius: 50%;
+            background-color: var(--c);
+            font: 700 11px/1 var(--font-body);
+            text-decoration: none;
+            color: var(--surface);
+        }
+
+        .draft {
+            align-self: start;
+            width: min(480px, 100%);
+            margin: 18px 0 0 auto;
+        }
+
+        .draft h4 {
+            margin: 0 0 12px 0;
+            font: 600 17px/1.3 var(--font-display);
+        }
+
+        .draft p {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .draft dl {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px 16px;
+            margin: 0;
+        }
+
+        .draft dt {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .draft dd {
+            margin: 2px 0 0 0;
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* ---------- The same change, sent twice ---------- */
+        .sync {
+            position: relative;
+            padding: 52px 0 26px;
+        }
+
+        .hops {
+            display: grid;
+            gap: 18px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        /* The two ends, and a line running down from each. */
+        .sync-ends {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: space-between;
+            font: 600 15px/1.2 var(--font-display);
+        }
+
+        .sync-ends span {
+            position: relative;
+            width: 92px;
+            padding: 9px 0;
+            border: 1px solid var(--band-line);
+            border-radius: 11px;
+            background-color: var(--card);
+            text-align: center;
+            align-self: start;
+            z-index: 1; /* over the ends of both lines */
+        }
+
+        .sync-ends::before,
+        .sync-ends::after {
+            content: "";
+            position: absolute;
+            top: 36px;
+            bottom: 0;
+            left: 46px;
+            width: 2px;
+            background-color: var(--band-line);
+        }
+
+        .sync-ends::after {
+            right: 46px;
+            left: auto;
+        }
+
+        .hop {
+            position: relative;
+            margin: 0 48px;
+            padding: 0 8px;
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: center;
+            color: var(--text);
+        }
+
+        .hop code {
+            font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        .wire {
+            position: relative;
+            display: block;
+            height: 10px;
+            margin-top: 5px;
+            font-style: normal; /* it is an <i>, and italics would fetch a whole font */
+            color: var(--c);
+        }
+
+        /* The line, then its arrowhead. */
+        .wire::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            right: 1px;
+            left: 0;
+            border-top: 2px solid;
+        }
+
+        .wire::after {
+            content: "";
+            position: absolute;
+            top: 1px;
+            right: 1px;
+            width: 8px;
+            height: 8px;
+            border: solid;
+            border-width: 2px 2px 0 0;
+            transform: rotate(45deg);
+        }
+
+        .hop-back .wire {
+            transform: scaleX(-1);
+        }
+
+        /* The lost answer stops half way, with a cross where it ends. */
+        .hop-lost {
+            color: var(--text-muted);
+        }
+
+        .hop-lost .wire {
+            width: 50%;
+            margin-left: auto;
+            color: var(--text-subtle);
+        }
+
+        .hop-lost .wire::before {
+            left: 16px;
+            border-top-style: dashed;
+        }
+
+        .hop-lost .wire::after {
+            top: -1px;
+            right: auto;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            border: 0;
+            background:
+                linear-gradient(currentColor 0 0) center / 2px 100% no-repeat,
+                linear-gradient(currentColor 0 0) center / 100% 2px no-repeat;
+        }
+
+        /* Each press of the button draws the last two arrows again. */
+        .is-sending .wire {
+            animation: send 0.45s var(--ease) backwards;
+        }
+
+        .is-sending.hop-back .wire {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes send {
+            from {
+                clip-path: inset(-2px 100% -2px 0);
+            }
+
+            to {
+                clip-path: inset(-2px -2px -2px 0);
+            }
+        }
+
+        .sync-foot {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px 20px;
+            margin-top: 18px;
+        }
+
+        .sync-foot p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        /* ---------- Browsers without color-mix(), such as Safari before 16.2 ---------- */
+        @supports not (color: color-mix(in srgb, red 50%, blue)) {
+            .num {
+                border: 1px solid var(--text-subtle);
+            }
+
+            .bars i {
+                background-color: var(--c);
+                opacity: 0.35;
+            }
+
+            .bars .is-smaller i {
+                opacity: 1;
+            }
+
+            .sms-text {
+                background-color: var(--bg-soft);
+            }
+        }
+
+        /* ---------- High contrast colours chosen in the system ---------- */
+        @media (forced-colors: active) {
+            .bars i {
+                background-color: CanvasText;
+            }
+
+            .bars .is-smaller i {
+                background-color: Highlight;
+            }
+
+            .sms-text mark {
+                background-color: Canvas;
+                color: CanvasText;
+            }
+
+            [data-n]::before {
+                border: 1px solid CanvasText;
+                background-color: Canvas;
+                color: CanvasText;
+            }
+
+            .sync-ends::before,
+            .sync-ends::after {
+                background-color: CanvasText;
+            }
+
+            /* The cross is drawn with a background picture. */
+            .hop-lost .wire::after {
+                forced-color-adjust: none;
+                color: CanvasText;
+            }
+        }
+
+        /* ---------- Tablets ---------- */
+        @media (max-width: 960px) {
+            .kh-shots {
+                height: 336px;
+                margin: 0 -32px 0 -20px;
+                padding: 0 32px 0 20px;
+                gap: 14px;
+            }
+
+            .calc-body {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 28px 32px;
+            }
+
+            .calc-answer {
+                display: grid;
+                grid-column: 1 / -1;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0 32px;
+                align-items: center;
+            }
+
+            .bars {
+                grid-row: 1 / span 4;
+                grid-column: 2;
+                margin: 0;
+            }
+        }
+
+        /* ---------- Phones ---------- */
+        @media (max-width: 620px) {
+            .kh-shots {
+                height: min(296px, 74vw);
+                margin: 0 -22px;
+                padding: 0 22px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                justify-content: center;
+            }
+
+            .kh-shots .case-phone {
+                border-width: 5px;
+                border-radius: 26px;
+            }
+
+            /* The answer moves to the top and stays in view while you type. */
+            .calc-body {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 26px;
+            }
+
+            .calc-answer {
+                order: -1;
+                position: sticky;
+                top: 58px;
+                z-index: 2;
+                grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+                grid-column: auto;
+                gap: 0 12px;
+                padding: 12px 14px;
+                box-shadow: var(--shadow);
+            }
+
+            /* A field picked with the keyboard's arrows stops below that box. */
+            #calc input {
+                scroll-margin: 186px 0 16px;
+            }
+
+            .calc-answer p {
+                font-size: 13px;
+                line-height: 1.4;
+            }
+
+            .calc-answer .calc-big {
+                margin: 0;
+                font-size: 34px;
+            }
+
+            .calc-answer .calc-why {
+                display: none;
+            }
+
+            .bars {
+                gap: 8px;
+                font-size: 13px;
+            }
+
+            .ledgers {
+                gap: 14px;
+            }
+
+            .ledgers li {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 4px 12px;
+            }
+
+            .ledgers svg {
+                grid-row: 2;
+                grid-column: 1 / -1;
+            }
+
+            .twins,
+            .ledgers {
+                margin-right: 10px;
+                margin-left: 10px;
+            }
+
+            .twins {
+                column-gap: 12px;
+            }
+
+            .twins code {
+                font-size: 13px;
+            }
+
+            .draft {
+                padding: 18px;
+            }
+
+            .draft dl {
+                grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+                gap: 14px 10px;
+            }
+
+            .draft dd {
+                font-size: 14px;
+            }
+
+            .hop {
+                margin: 0 26px;
+                padding: 0 6px;
+                font-size: 13px;
+            }
+
+            .sync-ends span {
+                width: 82px;
+                font-size: 14px;
+            }
+
+            .sync-ends::before {
+                left: 24px;
+            }
+
+            .sync-ends::after {
+                right: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+        <a class="name" href="/"><span class="first-name">Akash</span> <span class="last-name">Anand</span></a>
+        <div class="header-actions">
+            <nav class="nav-links" aria-label="Main">
+                <a href="/project.html" aria-current="true">Projects</a>
+                <a href="/#about">About</a>
+                <a href="/blog.html">Blog</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main" class="case-page case-kharcha">
+
+        <!-- Version number and date: update them here at each release. -->
+        <section class="case-band" aria-labelledby="title">
+            <div class="case-band-text">
+                <p class="case-kicker"><img src="/resources/kharcha-logo.webp" width="240" height="240" alt=""><span>Android app 5.6, updated <time datetime="2026-12-21">21 Dec 2026</time></span></p>
+                <h1 id="title">Kharcha</h1>
+                <p class="case-say">An offline money app that answers one question: how much can I spend today?</p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="https://github.com/iamGNU/Kharcha/releases/latest/download/Kharcha.apk" download>Get the app</a>
+                    <a class="btn" href="https://github.com/iamGNU/Kharcha" target="_blank" rel="noopener">View code</a>
+                </div>
+                <p class="case-note">For Android 10 or newer. It isn't on Google Play: open the downloaded file and, if Android asks, allow installs from your browser. The screens show sample data.</p>
+            </div>
+            <div class="case-shots kh-shots">
+                <p class="case-phone"><img src="/resources/kharcha-today.webp" width="403" height="900" fetchpriority="high" alt="Today screen: 401 rupees left to spend today, 960 spent"></p>
+                <p class="case-phone"><img src="/resources/kharcha-plan.webp" width="403" height="900" alt="Plan screen: money steps in order, from an emergency fund to insurance and card debt"></p>
+            </div>
+        </section>
+
+        <div class="case-head">
+            <h2>How it works</h2>
+            <p>A bank balance doesn't say what is free to spend. Rent, savings and card dues still have to come out of it. Kharcha takes those off first.</p>
+        </div>
+
+        <!-- Links to source files point at the lines the text is about, in one fixed version, so they can't drift. -->
+
+        <!-- 1. The daily number, worked out live by kharcha.js -->
+        <section class="story story-wide" aria-labelledby="sums">
+            <div class="story-text">
+                <h3 id="sums">Two sums, and the smaller one wins</h3>
+                <div>
+                    <p>The first sum follows your plan for the month. The second looks at the money that is really there. The smaller answer, shared over the days left, is what you can spend today. <span data-needs-js hidden>Change a number and see which sum decides.</span></p>
+                    <p class="story-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><a href="https://github.com/iamGNU/Kharcha/blob/3d0f9bafe549b79f04b4faa200fa544cfdbb24d2/fin_plan.py#L364-L376" target="_blank" rel="noopener">fin_plan.py</a><a href="https://github.com/iamGNU/Kharcha/blob/3d0f9bafe549b79f04b4faa200fa544cfdbb24d2/android/src/app/fin/sms/Plan.java#L279-L294" target="_blank" rel="noopener">Plan.java</a></p>
+                </div>
+            </div>
+            <div class="story-visual">
+                <div class="panel" id="calc" role="group" aria-label="Safe to spend calculator">
+                    <div class="calc-top">
+                        <div class="demo-keys" data-needs-js hidden>
+                            <button class="demo-key" type="button" data-preset="example" aria-pressed="true">Example</button>
+                            <button class="demo-key" type="button" data-preset="low" aria-pressed="false">Low balance</button>
+                            <button class="demo-key" type="button" data-preset="before" aria-pressed="false">Before payday</button>
+                        </div>
+                        <p class="calc-days"><label for="c-days">Days left in the month</label><input class="num num-tiny" id="c-days" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="12" readonly></p>
+                    </div>
+                    <div class="calc-body">
+                        <div class="sum" role="group" aria-labelledby="sum-plan">
+                            <h4 id="sum-plan">By plan</h4>
+                            <p class="sum-row"><label for="c-income">Income this month</label><span class="money">₹<input class="num" id="c-income" type="text" inputmode="numeric" maxlength="10" autocomplete="off" value="50,000" readonly></span></p>
+                            <p class="sum-row"><span><label for="c-rate">Set aside, in %</label> <input class="num num-tiny" id="c-rate" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="20" readonly></span><span class="money"><i>−</i>₹<span data-out="kept">10,000</span></span></p>
+                            <p class="sum-row sum-aside"><label for="c-moved">Of that, already moved</label><span class="money">₹<input class="num" id="c-moved" type="text" inputmode="numeric" maxlength="10" autocomplete="off" value="4,000" readonly></span></p>
+                            <p class="sum-row"><label for="c-spent">Spent so far</label><span class="money"><i>−</i>₹<input class="num" id="c-spent" type="text" inputmode="numeric" maxlength="10" autocomplete="off" value="23,000" readonly></span></p>
+                            <p class="sum-row"><label for="c-bills">Bills still due</label><span class="money"><i>−</i>₹<input class="num" id="c-bills" type="text" inputmode="numeric" maxlength="10" autocomplete="off" value="800" readonly></span></p>
+                            <p class="sum-row sum-total">Left <span class="tag" data-tag="plan">Smaller</span><b data-out="byPlan">₹16,200</b></p>
+                        </div>
+                        <div class="sum" role="group" aria-labelledby="sum-real">
+                            <h4 id="sum-real">By what is really there</h4>
+                            <p class="sum-row"><label for="c-cash">In bank and cash</label><span class="money">₹<input class="num" id="c-cash" type="text" inputmode="numeric" maxlength="10" autocomplete="off" value="44,000" readonly></span></p>
+                            <p class="sum-row"><label class="sum-check"><input id="c-later" type="checkbox" disabled>Income still to come</label><span class="money"><i>+</i>₹<span data-out="coming">0</span></span></p>
+                            <p class="sum-row"><label for="c-card">Card dues</label><span class="money"><i>−</i>₹<input class="num" id="c-card" type="text" inputmode="numeric" maxlength="10" autocomplete="off" value="0" readonly></span></p>
+                            <p class="sum-row"><span>Bills still due</span><span class="money"><i>−</i>₹<span data-out="bills">800</span></span></p>
+                            <p class="sum-row"><span>Still to set aside</span><span class="money"><i>−</i>₹<span data-out="toMove">6,000</span></span></p>
+                            <p class="sum-row sum-total">Left <span class="tag" data-tag="real" hidden>Smaller</span><b data-out="really">₹37,200</b></p>
+                        </div>
+                        <div class="calc-answer tint">
+                            <p>Safe to spend today</p>
+                            <p class="calc-big" data-out="perDay">₹1,350</p>
+                            <p data-out="over">₹16,200 over 12 days</p>
+                            <ul class="bars" aria-hidden="true">
+                                <li class="is-smaller" data-bar="plan" style="--w: 0.435">By plan<i></i></li>
+                                <li data-bar="real" style="--w: 1">Really there<i></i></li>
+                            </ul>
+                            <p class="calc-why" data-out="why">The plan is the smaller sum, so it decides.</p>
+                        </div>
+                    </div>
+                    <p class="visually-hidden" role="status" id="calc-say"></p>
+                </div>
+                <p class="caption">Made-up numbers, not financial advice. The app also takes off loan instalments and old debts. It adds today's spending back before it divides, so the day's share stays put while you spend.</p>
+            </div>
+        </section>
+
+        <!-- 2. Counts per ledger come from the repo's own check (android/test/plan-parity).
+             They change with the day it is run, so the date is in the caption. -->
+        <section class="story story-split" aria-labelledby="twice">
+            <div class="story-text">
+                <h3 id="twice">The same rules twice, checked against each other</h3>
+                <p>The phone has to work without the computer, and the computer side needs only Python. So the plan is written twice, in Java and in Python. Two copies of a rule can drift apart without anyone noticing.</p>
+                <p>A test builds nine made-up ledgers, each with an awkward case in it, gives them to both versions and compares every value. It lists anything more than a rupee apart.</p>
+                <p class="story-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><a href="https://github.com/iamGNU/Kharcha/blob/3d0f9bafe549b79f04b4faa200fa544cfdbb24d2/android/test/plan-parity/compare.py#L13-L25" target="_blank" rel="noopener">compare.py</a><a href="https://github.com/iamGNU/Kharcha/blob/3d0f9bafe549b79f04b4faa200fa544cfdbb24d2/android/test/plan-parity/build_scenarios.sh#L10-L114" target="_blank" rel="noopener">build_scenarios.sh</a></p>
+            </div>
+            <figure class="story-visual">
+                <dl class="twins">
+                    <dt>Python</dt><dd><code>safe = min(by_plan, available)</code></dd>
+                    <dt>Java</dt><dd><code>p.safe = byPlan.min(p.available);</code></dd>
+                </dl>
+                <ol class="ledgers">
+                    <li>New user, no answers yet<svg viewBox="0 0 584 8" aria-hidden="true"><path d="M4 4H492" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 8"/></svg><b>62</b></li>
+                    <li>Card debt, loan and goals<svg viewBox="0 0 584 8" aria-hidden="true"><path d="M4 4H580" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 8"/></svg><b>73</b></li>
+                    <li>Salary not in yet<svg viewBox="0 0 584 8" aria-hidden="true"><path d="M4 4H532" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 8"/></svg><b>67</b></li>
+                    <li>Nothing entered yet<svg viewBox="0 0 584 8" aria-hidden="true"><path d="M4 4H452" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 8"/></svg><b>57</b></li>
+                    <li>Only a salary<svg viewBox="0 0 584 8" aria-hidden="true"><path d="M4 4H492" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 8"/></svg><b>62</b></li>
+                    <li>Only spending<svg viewBox="0 0 584 8" aria-hidden="true"><path d="M4 4H452" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 8"/></svg><b>57</b></li>
+                    <li>Old debts paid off<svg viewBox="0 0 584 8" aria-hidden="true"><path d="M4 4H484" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 8"/></svg><b>61</b></li>
+                    <li>Old card bill unpaid<svg viewBox="0 0 584 8" aria-hidden="true"><path d="M4 4H516" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 8"/></svg><b>65</b></li>
+                    <li>Money kept in pots<svg viewBox="0 0 584 8" aria-hidden="true"><path d="M4 4H460" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-dasharray="0 8"/></svg><b>58</b></li>
+                </ol>
+                <figcaption class="caption">Each dot is one value worked out by both. Run on 25 December 2026: nine ledgers, 562 values, 0 differences.</figcaption>
+            </figure>
+        </section>
+
+        <!-- 3. The drafts below are what BankFilter and SmsParse return for these made-up messages -->
+        <section class="story story-flip" aria-labelledby="sms">
+            <div class="story-text">
+                <h3 id="sms">Reading a bank message without SMS access</h3>
+                <p>You share one message to Kharcha, the way you'd share a photo. It has no permission to read the rest.</p>
+                <p>One-time codes are dropped first, and so is anything that lacks an amount or a word like “debited”. Then patterns pick out the parts. You get a draft, and nothing is saved until you confirm it.</p>
+                <p class="story-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><a href="https://github.com/iamGNU/Kharcha/blob/3d0f9bafe549b79f04b4faa200fa544cfdbb24d2/android/src/app/fin/sms/BankFilter.java#L13-L28" target="_blank" rel="noopener">BankFilter.java</a><a href="https://github.com/iamGNU/Kharcha/blob/3d0f9bafe549b79f04b4faa200fa544cfdbb24d2/android/src/app/fin/sms/SmsParse.java#L180-L225" target="_blank" rel="noopener">SmsParse.java</a></p>
+            </div>
+            <figure class="story-visual">
+                <div class="panel sms" id="sms-demo">
+                    <div class="demo-keys" role="group" aria-label="Pick a message" data-needs-js hidden>
+                        <button class="demo-key" type="button" data-show="payment" aria-pressed="true">A payment</button>
+                        <button class="demo-key" type="button" data-show="code" aria-pressed="false">A one-time code</button>
+                        <button class="demo-key" type="button" data-show="friend" aria-pressed="false">A friend</button>
+                    </div>
+                    <div class="stack">
+                        <p class="sms-text" data-message="payment"><mark data-n="1">Rs.340.00</mark> <mark data-n="2">debited</mark> from A/c <mark data-n="3">XX4321</mark> on <mark data-n="4">20-12-26</mark> to <mark data-n="5">Corner Cafe</mark>. UPI Ref <mark data-n="6">634512098765</mark>. <s>Avl Bal Rs.18,240.50</s></p>
+                        <p class="sms-text is-off" data-message="code">481920 is the OTP for your payment of Rs.340.00 at Corner Cafe. Do not share it with anyone.</p>
+                        <p class="sms-text is-off" data-message="friend">Movie on Saturday? Tickets are Rs.250 each.</p>
+                    </div>
+                    <div class="stack">
+                        <div class="draft tint" data-message="payment">
+                            <h4>Draft, waiting for you to confirm</h4>
+                            <dl>
+                                <div><dt data-n="1">Amount</dt><dd>₹340</dd></div>
+                                <div><dt data-n="2">Type</dt><dd>Money out</dd></div>
+                                <div><dt data-n="3">Account</dt><dd>ending 4321</dd></div>
+                                <div><dt data-n="4">Date</dt><dd>20 Dec 2026</dd></div>
+                                <div><dt data-n="5">Paid to</dt><dd>Corner Cafe</dd></div>
+                                <div><dt data-n="6">Reference</dt><dd>634512098765</dd></div>
+                            </dl>
+                        </div>
+                        <div class="draft tint is-off" data-message="code">
+                            <h4>Dropped</h4>
+                            <p>There is an amount in it, but it is a one-time code. The app stops here and keeps nothing.</p>
+                        </div>
+                        <div class="draft tint is-off" data-message="friend">
+                            <h4>Dropped</h4>
+                            <p>There is an amount in it, but no word that says money moved. The app keeps nothing.</p>
+                        </div>
+                    </div>
+                    <p class="visually-hidden" role="status" id="sms-say"></p>
+                </div>
+                <figcaption class="caption">Made-up messages. The balance is skipped on purpose, so it can't be mistaken for the amount.</figcaption>
+            </figure>
+        </section>
+
+        <!-- 4. A change that is sent again after the answer got lost -->
+        <section class="story story-split story-boxed" aria-labelledby="once">
+            <div class="story-text">
+                <h3 id="once">Sent twice, added once</h3>
+                <p>If you like, the phone can sync with your own computer over home Wi-Fi. When the Wi-Fi drops before an answer comes back, the phone can't tell whether its change arrived, so it sends it again.</p>
+                <p>Every change carries its own id. The computer logs each id with its answer. When it sees one again, it sends back the saved answer and adds nothing.</p>
+                <p>It has one gap. The ids are written down after the changes are saved, so if the computer stops in between, the resend adds those changes a second time.</p>
+                <p class="story-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><a href="https://github.com/iamGNU/Kharcha/blob/3d0f9bafe549b79f04b4faa200fa544cfdbb24d2/android/src/app/fin/sms/Store.java#L248-L261" target="_blank" rel="noopener">Store.java</a><a href="https://github.com/iamGNU/Kharcha/blob/3d0f9bafe549b79f04b4faa200fa544cfdbb24d2/fin_app.py#L117-L145" target="_blank" rel="noopener">fin_app.py</a></p>
+            </div>
+            <div class="story-visual" id="sync-demo">
+                <div class="sync">
+                    <div class="sync-ends" aria-hidden="true"><span>Phone</span><span>Computer</span></div>
+                    <ol class="hops">
+                        <li class="hop"><span class="visually-hidden">Phone to computer:</span> Add 120 chai, id <code>a7f3</code><i class="wire"></i></li>
+                        <li class="hop hop-lost"><span class="visually-hidden">Computer to phone:</span> The answer gets lost<i class="wire"></i></li>
+                        <li class="hop"><span class="visually-hidden">Phone to computer:</span> Same change, same id <code>a7f3</code><i class="wire"></i></li>
+                        <li class="hop hop-back"><span class="visually-hidden">Computer to phone:</span> Seen it. Here is the saved answer<i class="wire"></i></li>
+                    </ol>
+                </div>
+                <div class="sync-foot">
+                    <p role="status">Sent <strong data-out="sent">2</strong> times, added <strong>once</strong>.</p>
+                    <button class="btn btn-primary" type="button" data-needs-js hidden>Send it again</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lately: add an entry at each release worth telling, newest first, and keep at most four. -->
+        <section class="case-late" aria-labelledby="lately">
+            <h2 id="lately">Lately</h2>
+            <ol class="late-list">
+                <li>
+                    <p class="late-when"><time datetime="2026-12-21">21 Dec</time> Version 5.6</p>
+                    <p class="late-what">Type what your bank shows, and the app says if it matches or what could explain the difference. Money for a goal can stay in the bank without counting as money to spend. <a class="text-link" href="https://github.com/iamGNU/Kharcha/releases/tag/v5.6" target="_blank" rel="noopener">Release notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                </li>
+                <li>
+                    <p class="late-when"><time datetime="2026-12-19">19 Dec</time> Version 5.5</p>
+                    <p class="late-what">When you change an entry, the first number you type now replaces the old amount.</p>
+                </li>
+                <li>
+                    <p class="late-when"><time datetime="2026-12-18">18 Dec</time> Version 5.3</p>
+                    <p class="late-what">Undo now works after you swipe an entry away or change one, and the app got the icon you see at the top of this page.</p>
+                </li>
+                <li>
+                    <p class="late-when"><time datetime="2026-12-16">16 Dec</time> Version 5.1</p>
+                    <p class="late-what">A redesign around one number, what is left to spend today, with a number pad, an app lock and encrypted backups.</p>
+                </li>
+            </ol>
+        </section>
+
+        <div class="case-end">
+            <section aria-labelledby="facts">
+                <h2 id="facts">In short</h2>
+                <dl class="case-facts">
+                    <div><dt>Screens</dt><dd>Kotlin and Jetpack Compose</dd></div>
+                    <div><dt>Engine</dt><dd>Java: the ledger, the plan, message reading and sync</dd></div>
+                    <div><dt>Computer side</dt><dd>Python 3 with no extra packages, and plain CSV files</dd></div>
+                    <div><dt>Backups</dt><dd>Encrypted with your passphrase, saved to a folder you choose</dd></div>
+                    <div><dt>Tests</dt><dd>The nine-ledger check above, run by hand</dd></div>
+                </dl>
+            </section>
+            <section aria-labelledby="limits">
+                <h2 id="limits">Good to know</h2>
+                <ul class="case-limits">
+                    <li>It isn't on Google Play. You install the APK from GitHub.</li>
+                    <li>It does have the internet permission. It is only there for syncing with your own computer. Nothing is sent anywhere else.</li>
+                    <li>The sync with your computer is plain HTTP, so use it only on your own Wi-Fi.</li>
+                    <li>The plan follows fixed rules of thumb. It is general guidance, not financial advice, and it never names a fund or a company.</li>
+                </ul>
+            </section>
+        </div>
+
+        <nav class="case-next" aria-label="More projects">
+            <a class="next-link case-pigeon" href="/projects/pigeon.html">
+                <img src="/resources/pigeon-logo.webp" width="240" height="240" alt="" loading="lazy">
+                <span><small>Next project</small><strong>Pigeon</strong><span>Purchase requests, chat and files for an office network</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="text-link" href="/project.html">All projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Akash Anand. Have a nice day.</p>
+        <nav class="footer-links" aria-label="Footer">
+            <a href="https://github.com/IamGNU" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/IamGNU/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:akashatwork2002@gmail.com">Email</a>
+        </nav>
+    </footer>
+    <script src="/theme.js"></script>
+    <script src="/projects/kharcha.js"></script>
+    <script data-goatcounter="https://connectakash.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

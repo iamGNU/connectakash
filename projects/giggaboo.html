@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giggaboo: how it's built | Akash Anand</title>
+    <meta name="description" content="Giggaboo is a set of 43 browser games that work offline. See how each one fits in a single file, and try the offline copy, the controller fix and a fair Mahjong deal.">
+    <link rel="canonical" href="https://connectakash.com/projects/giggaboo.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Akash Anand">
+    <meta property="og:url" content="https://connectakash.com/projects/giggaboo.html">
+    <meta property="og:title" content="Giggaboo: how it's built | Akash Anand">
+    <meta property="og:description" content="43 browser games that work offline, and four decisions behind them.">
+    <meta property="og:image" content="https://connectakash.com/resources/og-giggaboo.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Giggaboo, free games that work offline, by Akash Anand, with pictures of several games">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    <script>
+        // Apply a saved theme before the page draws, so it doesn't flash.
+        try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/resources/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/resources/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/index.css">
+    <link rel="stylesheet" href="/projects/case.css">
+    <style>
+        /* ---------- Top band: a wall of game screens, cut off top and bottom ---------- */
+        .case-band {
+            --accent: var(--c); /* the main button's hover colour */
+        }
+
+        .gg-shots {
+            align-self: stretch;
+            min-height: 440px;
+            margin-top: -44px;
+        }
+
+        .gg-wall {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-content: center;
+            gap: 16px;
+            overflow: hidden; /* not "clip": moving the focus to a cut-off picture scrolls it into view */
+        }
+
+        .gg-wall a {
+            display: block;
+            border-radius: 14px;
+        }
+
+        /* The ring goes inside, because the wall is cut off around it. */
+        .gg-wall a:focus-visible {
+            outline-offset: -3px;
+        }
+
+        .gg-wall a:hover img {
+            border-color: var(--c);
+        }
+
+        .gg-wall img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .gg-column {
+            display: grid;
+            gap: 16px;
+            transform: translateY(-34px);
+        }
+
+        .gg-column + .gg-column {
+            transform: translateY(34px);
+        }
+
+        /* ---------- A slider used by two of the demos ---------- */
+        .slide {
+            display: block;
+            width: 100%;
+            height: 32px;
+            margin: 0;
+            border-radius: 999px;
+            background: none;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .slide::-webkit-slider-runnable-track {
+            height: 4px;
+            border-radius: 4px;
+            background-color: color-mix(in srgb, var(--text) 45%, transparent);
+        }
+
+        .slide::-moz-range-track {
+            height: 4px;
+            border-radius: 4px;
+            background-color: color-mix(in srgb, var(--text) 45%, transparent);
+        }
+
+        .slide::-webkit-slider-thumb {
+            width: 24px;
+            height: 24px;
+            margin-top: -10px;
+            border: 0;
+            border-radius: 50%;
+            background-color: var(--c);
+            -webkit-appearance: none;
+        }
+
+        .slide::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border: 0;
+            border-radius: 50%;
+            background-color: var(--c);
+        }
+
+        /* ---------- One bar per game, to scale with the 1 MB limit ---------- */
+        .size-plot {
+            position: relative;
+            height: 330px;
+            padding-top: 26px;
+        }
+
+        .size-limit {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 26px;
+            margin: 0;
+            border-bottom: 1.5px dashed var(--text-subtle);
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: right;
+            color: var(--text-muted);
+        }
+
+        .sizes {
+            display: grid;
+            grid-template-columns: repeat(43, minmax(0, 1fr));
+            align-items: end;
+            height: 100%;
+            touch-action: pan-y;
+        }
+
+        /* 1 MB is 1,049 KB when a KB is 1,000 bytes. */
+        .sizes i {
+            height: calc(var(--kb) / 1049 * 100%);
+            margin: 0 1px;
+            border-radius: 4px 4px 0 0;
+            background-color: color-mix(in srgb, var(--c) 62%, transparent);
+            transition: background-color 0.15s ease;
+        }
+
+        .sizes .is-picked {
+            background-color: var(--c);
+        }
+
+        /* The picked game sits in the empty space over the small bars. */
+        .size-pick {
+            position: absolute;
+            top: 52px;
+            left: 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .size-game {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 0 20px;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .size-game img {
+            grid-row: 1 / span 3;
+            display: block;
+            width: 200px;
+            height: 100px;
+            border-radius: 12px;
+            background-color: var(--gg-bg);
+        }
+
+        .size-game strong {
+            align-self: end;
+            font: 600 19px/1.3 var(--font-display);
+        }
+
+        .size-game [data-out="size"] {
+            font: 500 32px/1.15 var(--font-display);
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .size-play {
+            align-self: start;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            color: var(--c);
+        }
+
+        .size-ends {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0 0 0;
+            font-size: 14px;
+            line-height: 1.4;
+            color: var(--text-muted);
+        }
+
+        .size-ends span:last-child {
+            text-align: right;
+        }
+
+        /* What the repo's own check prints. */
+        .shell {
+            margin: 16px 0 0 0;
+            font: 400 14px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            overflow-wrap: anywhere;
+        }
+
+        .shell span {
+            display: block;
+        }
+
+        .shell span:first-child {
+            color: var(--text-subtle);
+        }
+
+        /* With enough room it moves up, into the space under the limit. */
+        @media (min-width: 1080px) {
+            #sizes-demo {
+                position: relative;
+            }
+
+            .shell {
+                position: absolute;
+                top: 80px;
+                right: 28px;
+                margin: 0;
+            }
+        }
+
+        /* ---------- Fresh or saved: a little browser and a clock ---------- */
+        .net-result {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+            gap: 24px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .mini {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background-color: var(--surface);
+        }
+
+        .mini img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mini-wait {
+            position: absolute;
+            inset: 0;
+            display: none;
+            place-content: center;
+            font-size: 15px;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-muted);
+        }
+
+        .is-waiting .mini-wait {
+            display: grid;
+        }
+
+        .is-waiting .mini img,
+        .is-waiting .net-words {
+            visibility: hidden;
+        }
+
+        .net-words p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .net-words .net-title {
+            margin-bottom: 4px;
+            font: 600 22px/1.3 var(--font-display);
+            color: var(--text);
+        }
+
+        /* Two lanes on one clock that runs from 0 to 6 seconds. */
+        .clock {
+            position: relative;
+            display: grid;
+            gap: 6px;
+            margin: 26px 0 0 104px;
+            padding: 24px 0 24px;
+        }
+
+        .lane {
+            position: relative;
+            height: 34px;
+            border-radius: 6px;
+            background-color: color-mix(in srgb, var(--text) 7%, transparent);
+        }
+
+        .lane-name {
+            position: absolute;
+            top: 0;
+            right: 100%;
+            width: 104px;
+            font-size: 14px;
+            line-height: 34px;
+            color: var(--text-muted);
+        }
+
+        .lane-bar {
+            position: absolute;
+            top: 13px;
+            left: 0;
+            width: calc(var(--now) / 6 * 100%);
+            height: 8px;
+            border-radius: 0 4px 4px 0;
+            background-color: var(--c);
+        }
+
+        .lane-dot {
+            position: absolute;
+            top: 10px;
+            left: calc(var(--at) / 6 * 100%);
+            width: 14px;
+            height: 14px;
+            margin-left: -7px;
+            border-radius: 50%;
+            background-color: var(--c);
+            box-shadow: 0 0 0 3px var(--gg-bg);
+        }
+
+        .lane-answer {
+            --at: var(--answer);
+            visibility: hidden;
+        }
+
+        .lane-opens {
+            --at: var(--opens);
+        }
+
+        .is-answered .lane-answer {
+            visibility: visible;
+        }
+
+        .is-waiting .lane-opens,
+        [data-now="online"] .lane-opens {
+            visibility: hidden;
+        }
+
+        /* No connection: a cross instead of an answer. */
+        [data-now="offline"] .lane-bar {
+            display: none;
+        }
+
+        [data-now="offline"] .lane-answer {
+            border-radius: 0;
+            background:
+                linear-gradient(currentColor 0 0) center / 2.5px 100% no-repeat,
+                linear-gradient(currentColor 0 0) center / 100% 2.5px no-repeat;
+            box-shadow: none;
+            transform: rotate(45deg);
+        }
+
+        .clock-limit {
+            position: absolute;
+            top: 0;
+            bottom: 18px;
+            left: calc(4 / 6 * 100%);
+            border-left: 1.5px dashed var(--text-subtle);
+            font-size: 13px;
+            line-height: 1.3;
+            white-space: nowrap;
+            color: var(--text);
+        }
+
+        .clock-limit span,
+        .clock-ticks span {
+            position: absolute;
+            white-space: nowrap;
+            transform: translateX(-50%);
+        }
+
+        .clock-limit span {
+            top: -20px;
+        }
+
+        .clock-ticks {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 18px;
+            font-size: 13px;
+            line-height: 18px;
+            color: var(--text-subtle);
+        }
+
+        .clock-ticks span:first-child {
+            transform: none;
+        }
+
+        .clock-ticks span:nth-child(2) {
+            left: calc(2 / 6 * 100%);
+        }
+
+        .clock-ticks span:last-child {
+            right: 0;
+            transform: none;
+        }
+
+        /* ---------- The controller ---------- */
+        .pad-status {
+            min-height: 3em;
+            margin: 0 0 18px 0;
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .pad-status::before {
+            content: "";
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            margin-right: 9px;
+            border: 2px solid var(--text-subtle);
+            border-radius: 50%;
+        }
+
+        .has-pad .pad-status::before {
+            border-color: var(--c);
+            background-color: var(--c);
+        }
+
+        /* Positions below are percentages of this box, which is 100 by 64. */
+        .pad {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+            aspect-ratio: 100 / 64;
+        }
+
+        .pad > svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .pad > svg path {
+            fill: color-mix(in srgb, var(--text) 7%, var(--surface));
+        }
+
+        .pad-key {
+            position: absolute;
+            top: calc(var(--y) / 64 * 100%);
+            left: calc(var(--x) * 1%);
+            display: grid;
+            place-items: center;
+            width: 10.5%;
+            aspect-ratio: 1;
+            padding: 0;
+            border: 1px solid color-mix(in srgb, var(--text-subtle) 80%, transparent);
+            border-radius: 50%;
+            background-color: var(--surface);
+            font: 600 clamp(13px, 1.2vw, 16px)/1 var(--font-body);
+            color: var(--text);
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+        }
+
+        .pad-key:disabled {
+            cursor: default;
+        }
+
+        .pad-key:hover:enabled {
+            border-color: var(--c);
+        }
+
+        .pad-shoulder {
+            width: 19%;
+            height: 12.5%;
+            aspect-ratio: auto;
+            border-radius: 9px;
+        }
+
+        .pad-small {
+            width: 13.5%;
+            height: 11%;
+            aspect-ratio: auto;
+            border-radius: 999px;
+            font-size: clamp(11px, 1vw, 13px);
+        }
+
+        .pad-arrow {
+            border-radius: 28%;
+        }
+
+        .pad-arrow svg {
+            width: 50%;
+            height: 50%;
+        }
+
+        .pad-key.is-pressed {
+            border-color: var(--c);
+            background-color: var(--c);
+            color: var(--surface);
+        }
+
+        /* The button a game would have seen without the fix. */
+        .is-mistaken {
+            outline: 2px dashed var(--c);
+            outline-offset: 2px;
+        }
+
+        .pad-stick {
+            position: absolute;
+            top: calc(46 / 64 * 100%);
+            left: calc(var(--left) * 1%);
+            width: 12%;
+            aspect-ratio: 1;
+            border: 5px solid color-mix(in srgb, var(--text) 12%, var(--surface));
+            border-radius: 50%;
+            background-color: color-mix(in srgb, var(--text) 20%, var(--surface));
+            transform: translate(-50%, -50%) translate(calc(var(--x, 0) * 24%), calc(var(--y, 0) * 24%));
+        }
+
+        .pad-read {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 4px 16px;
+            margin: 24px 0 0 0;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .pad-read dt {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            line-height: 1.35;
+            color: var(--text-muted);
+        }
+
+        /* The same marks as on the pad: dashed is wrong, filled is right. */
+        .pad-read i {
+            flex-shrink: 0;
+            width: 12px;
+            height: 12px;
+            border: 2px dashed var(--c);
+            border-radius: 50%;
+        }
+
+        .pad-read div:last-child i {
+            border-style: solid;
+            background-color: var(--c);
+        }
+
+        .pad-read dd {
+            margin: 2px 0 0 0;
+            font: 600 22px/1.3 var(--font-display);
+        }
+
+        /* ---------- The Mahjong table ---------- */
+        .table svg {
+            display: block;
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .piece {
+            transition: opacity 0.22s ease, translate 0.22s ease;
+        }
+
+        .piece.is-away {
+            opacity: 0;
+            translate: 0 -10px;
+        }
+
+        .piece use {
+            fill: color-mix(in srgb, currentColor 22%, transparent);
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linejoin: round;
+        }
+
+        .piece .tile-edge {
+            fill: #2b346e;
+            stroke: none;
+        }
+
+        .piece .tile-face {
+            fill: #12173a;
+            stroke: #5a65a8;
+            stroke-width: 1;
+        }
+
+        .piece.is-next .tile-face {
+            fill: #252d66;
+            stroke: #ffffff;
+            stroke-width: 2.5;
+        }
+
+        .piece[data-shape="star"] { color: #fff06a; }
+        .piece[data-shape="gem"] { color: #ff8fe3; }
+        .piece[data-shape="drop"] { color: #7fb0ff; }
+        .piece[data-shape="leaf"] { color: #6dff7e; }
+        .piece[data-shape="heart"] { color: #ff8095; }
+
+        .table-foot {
+            margin-top: 16px;
+        }
+
+        .table-count {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0;
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .table-count span {
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--text);
+        }
+
+        .table-foot .demo-keys {
+            margin-top: 10px;
+        }
+
+        .fact-link {
+            color: var(--c);
+            font-weight: 600;
+            text-underline-offset: 3px;
+        }
+
+        /* ---------- Browsers without color-mix(), such as Safari before 16.2 ---------- */
+        @supports not (color: color-mix(in srgb, red 50%, blue)) {
+            /* Two rules: a browser drops a whole rule if it doesn't know one selector. */
+            .slide::-webkit-slider-runnable-track {
+                background-color: var(--text-subtle);
+            }
+
+            .slide::-moz-range-track {
+                background-color: var(--text-subtle);
+            }
+
+            .sizes i {
+                background-color: var(--c);
+                opacity: 0.6;
+            }
+
+            .sizes .is-picked {
+                opacity: 1;
+            }
+
+            .pad > svg path {
+                fill: var(--bg-soft);
+            }
+
+            .pad-key {
+                border: 1px solid var(--text-subtle);
+            }
+
+            .pad-stick {
+                border: 5px solid rgba(128, 128, 128, 0.2);
+                background-color: rgba(128, 128, 128, 0.35);
+            }
+        }
+
+        /* ---------- High contrast colours chosen in the system ---------- */
+        @media (forced-colors: active) {
+            .table svg {
+                forced-color-adjust: none;
+            }
+
+            .slide::-webkit-slider-runnable-track {
+                background-color: CanvasText;
+            }
+
+            .slide::-moz-range-track {
+                background-color: CanvasText;
+            }
+
+            .slide::-webkit-slider-thumb {
+                background-color: Highlight;
+            }
+
+            .slide::-moz-range-thumb {
+                background-color: Highlight;
+            }
+
+            .sizes i,
+            .lane-bar,
+            .lane-dot {
+                background-color: CanvasText;
+            }
+
+            .sizes .is-picked {
+                background-color: Highlight;
+            }
+
+            /* The cross is drawn with a background picture. */
+            [data-now="offline"] .lane-answer {
+                forced-color-adjust: none;
+                color: CanvasText;
+            }
+
+            .pad-key.is-pressed {
+                forced-color-adjust: none;
+                border-color: Highlight;
+                background-color: Highlight;
+                color: HighlightText;
+            }
+        }
+
+        /* ---------- Tablets ---------- */
+        @media (max-width: 960px) {
+            .gg-shots {
+                margin-top: -32px;
+                min-height: 380px;
+            }
+
+            .gg-wall,
+            .gg-column {
+                gap: 12px;
+            }
+
+            .pad-key {
+                font-size: 16px;
+            }
+
+            .pad-small {
+                font-size: 13px;
+            }
+        }
+
+        /* ---------- Phones ---------- */
+        @media (max-width: 620px) {
+            .gg-shots {
+                min-height: 0;
+                height: min(270px, 68vw);
+                margin: 0 -10px;
+            }
+
+            .gg-wall {
+                align-content: start;
+            }
+
+            .gg-column {
+                transform: none;
+            }
+
+            .gg-column + .gg-column {
+                transform: translateY(24px);
+            }
+
+            .size-plot {
+                height: 290px;
+            }
+
+            .sizes i {
+                margin: 0 0.5px;
+                border-radius: 2px 2px 0 0;
+            }
+
+            .size-pick {
+                top: 44px;
+            }
+
+            .size-game {
+                gap: 0 14px;
+            }
+
+            .size-game img {
+                width: 130px;
+                height: 65px;
+            }
+
+            .size-game strong {
+                font-size: 16px;
+            }
+
+            .size-game [data-out="size"] {
+                font-size: 24px;
+            }
+
+            .shell {
+                font-size: 13px;
+            }
+
+            .net-result {
+                grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+                gap: 14px;
+                align-items: start;
+                min-height: 128px;
+            }
+
+            .net-words p {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+
+            .net-words .net-title {
+                font-size: 18px;
+            }
+
+            .clock {
+                margin: 22px 0 0 0;
+                gap: 24px;
+                padding-top: 46px;
+            }
+
+            .lane {
+                height: 26px;
+            }
+
+            .lane-name {
+                top: -22px;
+                right: auto;
+                left: 0;
+                line-height: 20px;
+            }
+
+            .lane-bar {
+                top: 9px;
+            }
+
+            .lane-dot {
+                top: 6px;
+            }
+
+            .pad-key {
+                font-size: 13px;
+            }
+
+            .pad-shoulder,
+            .pad-small {
+                min-height: 24px;
+            }
+
+            .pad-small {
+                width: 17%;
+                min-height: 28px;
+                font-size: 12px;
+            }
+
+            .pad-read {
+                grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.1fr) minmax(0, 0.9fr);
+                gap: 4px 8px;
+            }
+
+            .pad-read dt {
+                gap: 5px;
+                font-size: 13px;
+            }
+
+            .pad-read i {
+                width: 10px;
+                height: 10px;
+            }
+
+            .pad-read dd {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+        <a class="name" href="/"><span class="first-name">Akash</span> <span class="last-name">Anand</span></a>
+        <div class="header-actions">
+            <nav class="nav-links" aria-label="Main">
+                <a href="/project.html" aria-current="true">Projects</a>
+                <a href="/#about">About</a>
+                <a href="/blog.html">Blog</a>
+                <a href="/#contact">Contact</a>
+            </nav>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main" class="case-page case-giggaboo">
+
+        <!-- The number of games (43) is in the description, here, in section 1, in the sizes demo and in the facts list.
+             The date is that of the last update to the games. -->
+        <section class="case-band" aria-labelledby="title">
+            <div class="case-band-text">
+                <p class="case-kicker"><img src="/resources/games/giggaboo-icon.webp" width="96" height="96" alt=""><span>43 browser games, updated <time datetime="2026-12-17">17 Dec 2026</time></span></p>
+                <h1 id="title"><span class="wordmark" role="img" aria-label="Giggaboo"><span style="--letter: #8ff1ff">G</span><span style="--letter: #ffa6e4">i</span><span style="--letter: #ffe08a">g</span><span style="--letter: #9dffb0">g</span><span style="--letter: #cdb0ff">a</span><span style="--letter: #ffbe8f">b</span><span style="--letter: #a5d0ff">o</span><span style="--letter: #ffa0b4">o</span></span></h1>
+                <p class="case-say">From Sudoku and chess to cricket and mini golf, and they all work offline.</p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="https://iamgnu.github.io/giggaboo/" target="_blank" rel="noopener">Play Giggaboo</a>
+                    <a class="btn" href="https://github.com/iamGNU/giggaboo" target="_blank" rel="noopener">View code</a>
+                </div>
+                <p class="case-note">Free and open source, with no ads and no account. Play with a controller, keyboard, mouse or touch.</p>
+            </div>
+            <div class="case-shots gg-shots">
+                <div class="gg-wall">
+                    <div class="gg-column">
+                        <a href="https://iamgnu.github.io/giggaboo/neon-kingdoms/" target="_blank" rel="noopener"><img src="/resources/giggaboo-kingdoms-sm.webp" width="480" height="300" alt="Neon Kingdoms: a night map of small castles in four colours"></a>
+                        <a href="https://iamgnu.github.io/giggaboo/neon-isle/" target="_blank" rel="noopener"><img src="/resources/giggaboo-isle-sm.webp" width="480" height="300" alt="Neon Isle: a hot-air balloon over a sandy island with a lighthouse"></a>
+                        <a href="https://iamgnu.github.io/giggaboo/neon-sand/" target="_blank" rel="noopener"><img src="/resources/giggaboo-sand-sm.webp" width="480" height="300" alt="Neon Sand: hills of coloured sand around blue water, with pixel flowers"></a>
+                    </div>
+                    <div class="gg-column">
+                        <a href="https://iamgnu.github.io/giggaboo/neon-towers/" target="_blank" rel="noopener"><img src="/resources/giggaboo-towers-sm.webp" width="480" height="300" alt="Neon Towers: glowing towers beside a winding path"></a>
+                        <a href="https://iamgnu.github.io/giggaboo/neon-cricket/" target="_blank" rel="noopener"><img src="/resources/giggaboo-cricket-sm.webp" width="480" height="300" alt="Neon Cricket: a batter waits as a glowing ball comes down the pitch"></a>
+                        <a href="https://iamgnu.github.io/giggaboo/neon-solitaire/" target="_blank" rel="noopener"><img src="/resources/giggaboo-solitaire-sm.webp" width="480" height="300" alt="Neon Solitaire: a game of patience with glowing cards"></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="case-head">
+            <h2>How it works</h2>
+            <p>Casual games often come with ads, purchases and a login. These have none of that, and they open without internet. Here are four decisions behind them.</p>
+        </div>
+
+        <!-- Links to source files point at the lines the text is about, in one fixed version, so they can't drift. -->
+
+        <!-- 1. Sizes are the bytes of each neon-*/index.html in the repo, in KB of 1,000 bytes -->
+        <section class="story story-wide" aria-labelledby="file">
+            <div class="story-text">
+                <h3 id="file">One game, one file</h3>
+                <div>
+                    <p>Each game is a single HTML page with its code, art and sound inside. Pictures are drawn on a canvas and sounds are made by the browser, so there is nothing else to download and nothing to build.</p>
+                    <p>A script keeps it that way. It reads every game and fails on a network call, an outside link, missing controller, keyboard or touch support, or a file over 1 MB. GitHub runs it on every push to the main branch and on every pull request.</p>
+                    <p>The price is repetition. Shared code, like the controller fix below, sits in all 43 files, so changing it means changing every one.</p>
+                    <p class="story-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><a href="https://github.com/iamGNU/giggaboo/blob/c40c0e9c5d5e2359cf8b22d859031e4d2949af79/tools/check-games.mjs#L27-L110" target="_blank" rel="noopener">check-games.mjs</a><a href="https://github.com/iamGNU/giggaboo/blob/main/game-template/index.html" target="_blank" rel="noopener">Starter game</a></p>
+                </div>
+            </div>
+            <figure class="story-visual">
+                <div class="panel" id="sizes-demo">
+                    <div class="size-plot">
+                        <p class="size-limit">Limit for one game: 1 MB</p>
+                        <div class="sizes" role="img" aria-label="One bar for the file size of each of the 43 games, from 78 to 340 KB. The largest reaches about a third of the 1 MB limit.">
+                            <i data-game="pop" style="--kb: 78"></i>
+                            <i data-game="snake" style="--kb: 80"></i>
+                            <i data-game="merge" style="--kb: 88"></i>
+                            <i data-game="slide" style="--kb: 89"></i>
+                            <i data-game="memory" style="--kb: 94"></i>
+                            <i data-game="blocks" style="--kb: 94"></i>
+                            <i data-game="swarm" style="--kb: 95"></i>
+                            <i data-game="match" style="--kb: 96"></i>
+                            <i data-game="burst" style="--kb: 100"></i>
+                            <i data-game="pipes" style="--kb: 100"></i>
+                            <i data-game="sudoku" style="--kb: 100"></i>
+                            <i data-game="trace" style="--kb: 102"></i>
+                            <i data-game="sort" style="--kb: 106"></i>
+                            <i data-game="arrows" style="--kb: 108"></i>
+                            <i data-game="solitaire" style="--kb: 108"></i>
+                            <i data-game="mines" style="--kb: 111"></i>
+                            <i data-game="mahjong" style="--kb: 112"></i>
+                            <i data-game="drive" style="--kb: 112"></i>
+                            <i data-game="kick" style="--kb: 113"></i>
+                            <i data-game="ludo" style="--kb: 114"></i>
+                            <i data-game="hockey" style="--kb: 115"></i>
+                            <i data-game="breach" style="--kb: 116"></i>
+                            <i data-game="doodle" style="--kb: 118"></i>
+                            <i data-game="sand" style="--kb: 118"></i>
+                            <i data-game="bricks" style="--kb: 121"></i>
+                            <i data-game="jigsaw" style="--kb: 126"></i>
+                            <i data-game="golf" style="--kb: 127"></i>
+                            <i data-game="link" style="--kb: 130"></i>
+                            <i data-game="run" style="--kb: 132"></i>
+                            <i data-game="bowling" style="--kb: 149"></i>
+                            <i data-game="kingdoms" style="--kb: 157"></i>
+                            <i data-game="bumpers" style="--kb: 164"></i>
+                            <i data-game="cricket" style="--kb: 184"></i>
+                            <i data-game="blaster" style="--kb: 185"></i>
+                            <i data-game="temple" style="--kb: 186"></i>
+                            <i data-game="chess" style="--kb: 222"></i>
+                            <i data-game="hop" style="--kb: 231"></i>
+                            <i data-game="towers" style="--kb: 234"></i>
+                            <i data-game="pets" style="--kb: 237"></i>
+                            <i data-game="tales" style="--kb: 253"></i>
+                            <i data-game="infinity" style="--kb: 300"></i>
+                            <i data-game="isle" style="--kb: 303"></i>
+                            <i class="is-picked" data-game="zombies" style="--kb: 340"></i>
+                        </div>
+                        <div class="size-pick">
+                            <a class="size-game" href="https://iamgnu.github.io/giggaboo/neon-zombies/" target="_blank" rel="noopener">
+                                <img src="/resources/games/neon-zombies.svg" width="300" height="150" alt="" loading="lazy">
+                                <strong>Neon Zombies</strong>
+                                <span data-out="size">340 KB</span>
+                                <span class="size-play">Play it</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div data-needs-js hidden>
+                        <input class="slide" id="size-slider" type="range" aria-label="Game, from the smallest file to the largest" min="0" max="42" value="42" autocomplete="off">
+                    </div>
+                    <p class="size-ends"><span>Smallest: Neon Pop, 78 KB</span><span>Largest: Neon Zombies, 340 KB</span></p>
+                    <p class="shell tint"><span>$ node tools/check-games.mjs</span><span>All good: 43 games and the template follow the rules.</span></p>
+                </div>
+                <figcaption class="caption">The bars are to scale with the limit. All 43 games together are 6.2 MB.</figcaption>
+            </figure>
+        </section>
+
+        <!-- 2. What respond() in sw.js does with a request. Tried against the real file: online, slow and offline -->
+        <section class="story story-split story-boxed" aria-labelledby="offline">
+            <div class="story-text">
+                <h3 id="offline">Fresh when online, saved when not</h3>
+                <p>The first visit saves every game in the browser. From then on a small script, called a service worker, sits between the games and the network.</p>
+                <p>It asks the network first, so an update shows up straight away. If the network fails, or takes longer than four seconds, it opens the saved copy instead.</p>
+                <p class="story-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><a href="https://github.com/iamGNU/giggaboo/blob/c40c0e9c5d5e2359cf8b22d859031e4d2949af79/sw.js#L40-L55" target="_blank" rel="noopener">sw.js</a></p>
+            </div>
+            <div class="story-visual is-answered" id="net-demo" data-now="slow" style="--now: 5.4; --answer: 5.4; --opens: 4">
+                <div class="demo-keys" role="group" aria-label="Open a game when the connection is" data-needs-js hidden>
+                    <button class="demo-key" type="button" data-connection="online" aria-pressed="false">Online</button>
+                    <button class="demo-key" type="button" data-connection="slow" aria-pressed="true">Slow</button>
+                    <button class="demo-key" type="button" data-connection="offline" aria-pressed="false">Offline</button>
+                </div>
+                <div class="net-result">
+                    <div class="mini">
+                        <img src="/resources/giggaboo-isle-sm.webp" width="480" height="300" alt="" loading="lazy">
+                        <span class="mini-wait" aria-hidden="true"><span>Waiting <span data-out="waited">0.0</span> s</span></span>
+                    </div>
+                    <div class="net-words">
+                        <p class="net-title" data-out="title">Saved copy</p>
+                        <p data-out="text">Four seconds is long enough to wait. The late answer is still kept for next time.</p>
+                    </div>
+                </div>
+                <div class="clock" aria-hidden="true">
+                    <div class="lane"><span class="lane-name">Network</span><i class="lane-bar"></i><i class="lane-dot lane-answer"></i></div>
+                    <div class="lane"><span class="lane-name">Saved copy</span><i class="lane-dot lane-opens"></i></div>
+                    <div class="clock-limit"><span>4 s limit</span></div>
+                    <div class="clock-ticks"><span>0</span><span>2 s</span><span>6 s</span></div>
+                </div>
+                <p class="visually-hidden" role="status" id="net-say"></p>
+            </div>
+        </section>
+
+        <!-- 3. giggaboo.js runs the same button order as the script at the top of every game -->
+        <section class="story story-flip" aria-labelledby="pads">
+            <div class="story-text">
+                <h3 id="pads">Controllers that mix up their buttons</h3>
+                <p>Many low-cost Android gamepads number their buttons in an order of their own. You press X and the game thinks it was Y.</p>
+                <p>So each game starts with a few lines that sit in front of the browser's gamepad function. They spot these pads, put the buttons back in the usual order and only then let the game look. They also turn R2 into Esc, so the same button opens the menu in every game.</p>
+                <p class="story-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><a href="https://github.com/iamGNU/giggaboo/blob/c40c0e9c5d5e2359cf8b22d859031e4d2949af79/game-template/index.html#L32-L77" target="_blank" rel="noopener">game-template/index.html</a></p>
+            </div>
+            <figure class="story-visual">
+                <div class="panel" id="pad-demo">
+                    <p class="pad-status" data-needs-js hidden><span data-out="pad" role="status">No controller yet. Connect one and press any of its buttons, or press the ones below.</span></p>
+                    <div class="pad" role="group" aria-label="Buttons of a low-cost Android controller">
+                        <svg viewBox="0 0 100 64" aria-hidden="true"><path d="M22 19h56c12 0 17 9 19.5 24 2 13-.5 20-7 20-5.5 0-8.5-5-13.5-8H23c-5 3-8 8-13.5 8-6.5 0-9-7-7-20C5 28 10 19 22 19Z" /></svg>
+                        <i class="pad-stick" style="--left: 38"></i>
+                        <i class="pad-stick" style="--left: 62"></i>
+                        <button class="pad-key pad-shoulder" type="button" data-button="L2" style="--x: 20; --y: 5" disabled>L2</button>
+                        <button class="pad-key pad-shoulder" type="button" data-button="L1" style="--x: 20; --y: 14.6" disabled>L1</button>
+                        <button class="pad-key pad-shoulder" type="button" data-button="R1" style="--x: 80; --y: 14.6" disabled>R1</button>
+                        <button class="pad-key pad-shoulder" type="button" data-button="R2" style="--x: 80; --y: 5" disabled>R2</button>
+                        <button class="pad-key pad-arrow" type="button" data-button="Up" style="--x: 23; --y: 26" aria-label="D-pad up" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+                        <button class="pad-key pad-arrow" type="button" data-button="Left" style="--x: 14; --y: 35" aria-label="D-pad left" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                        <button class="pad-key pad-arrow" type="button" data-button="Right" style="--x: 32; --y: 35" aria-label="D-pad right" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                        <button class="pad-key pad-arrow" type="button" data-button="Down" style="--x: 23; --y: 44" aria-label="D-pad down" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <button class="pad-key pad-small" type="button" data-button="Select" style="--x: 41; --y: 24" disabled>Select</button>
+                        <button class="pad-key pad-small" type="button" data-button="Start" style="--x: 59; --y: 24" disabled>Start</button>
+                        <button class="pad-key is-mistaken" type="button" data-button="Y" style="--x: 77; --y: 26" disabled>Y</button>
+                        <button class="pad-key is-pressed" type="button" data-button="X" style="--x: 68; --y: 35" disabled>X</button>
+                        <button class="pad-key" type="button" data-button="B" style="--x: 86; --y: 35" disabled>B</button>
+                        <button class="pad-key" type="button" data-button="A" style="--x: 77; --y: 44" disabled>A</button>
+                    </div>
+                    <dl class="pad-read">
+                        <div><dt>Pad sends</dt><dd data-out="sent">Button 3</dd></div>
+                        <div><dt><i></i>Without fix</dt><dd data-out="plain">Y</dd></div>
+                        <div><dt><i></i>With fix</dt><dd data-out="fixed">X</dd></div>
+                    </dl>
+                    <p class="visually-hidden" role="status" id="pad-say"></p>
+                </div>
+                <figcaption class="caption">The buttons on this page act like one of those Android pads. A real controller shows what it sends itself.</figcaption>
+            </figure>
+        </section>
+
+        <!-- 4. A small board dealt by the same rules as the game. The 18 in 100 was counted over 100,000 random boards of this shape -->
+        <section class="story story-split" aria-labelledby="deal">
+            <div class="story-text">
+                <h3 id="deal">Dealt backwards, so it can be won</h3>
+                <p>In Mahjong you clear the table by taking matching tiles in pairs. If you shuffle the small board shown here at random, about 18 times in 100 there is no way to finish it.</p>
+                <p>So Neon Mahjong never just shuffles. It starts with an empty table and lays the tiles down two at a time, only where both could be picked up again. Take the pairs back in the opposite order and the table is empty.</p>
+                <p>You can still take the wrong pair and get stuck. Then the tiles that are left are dealt again in the same way.</p>
+                <p class="story-source"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><a href="https://github.com/iamGNU/giggaboo/blob/c40c0e9c5d5e2359cf8b22d859031e4d2949af79/neon-mahjong/index.html#L343-L381" target="_blank" rel="noopener">neon-mahjong/index.html</a></p>
+            </div>
+            <figure class="story-visual">
+                <div class="table tint" id="table-demo">
+                    <svg viewBox="-4 -4 289 188" role="img" aria-label="Twenty Mahjong tiles in three layers, with the next pair to take marked by a white edge">
+                        <defs>
+                            <path id="tile-face" d="M7 0h32a7 7 0 0 1 7 7v44a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7Z"/>
+                            <path id="tile-edge" d="M12 6h32a7 7 0 0 1 7 7v44a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7Z"/>
+                            <path id="shape-star" d="m23 15 4 9.5 10.2.8-7.8 6.7 2.4 10L23 36.6 14.2 42l2.4-10-7.8-6.7 10.2-.8Z"/>
+                            <path id="shape-gem" d="M15 18h16l6 8-14 17L9 26Zm-6 8h28M23 43l-6-17 6-8 6 8Z"/>
+                            <path id="shape-drop" d="M23 14c5 7 10 12.5 10 18a10 10 0 0 1-20 0c0-5.5 5-11 10-18Z"/>
+                            <path id="shape-leaf" d="M12 41c-1-15 6-24 23-25 1 16-6 25-19 22m-4 3c3-7 8-12 14-16"/>
+                            <path id="shape-heart" d="M23 41C14 34 10 29 10 24a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 5-4 10-13 17Z"/>
+                        </defs>
+                        <g class="piece" data-x="2" data-y="0" data-z="0" data-pair="7" data-shape="drop" transform="translate(46 0)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-drop"/></g>
+                        <g class="piece" data-x="4" data-y="0" data-z="0" data-pair="6" data-shape="drop" transform="translate(92 0)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-drop"/></g>
+                        <g class="piece" data-x="6" data-y="0" data-z="0" data-pair="2" data-shape="leaf" transform="translate(138 0)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-leaf"/></g>
+                        <g class="piece" data-x="8" data-y="0" data-z="0" data-pair="3" data-shape="star" transform="translate(184 0)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-star"/></g>
+                        <g class="piece is-next" data-x="0" data-y="2" data-z="0" data-pair="10" data-shape="leaf" transform="translate(0 58)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-leaf"/></g>
+                        <g class="piece" data-x="2" data-y="2" data-z="0" data-pair="8" data-shape="heart" transform="translate(46 58)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-heart"/></g>
+                        <g class="piece" data-x="4" data-y="2" data-z="0" data-pair="5" data-shape="star" transform="translate(92 58)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-star"/></g>
+                        <g class="piece" data-x="6" data-y="2" data-z="0" data-pair="1" data-shape="heart" transform="translate(138 58)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-heart"/></g>
+                        <g class="piece" data-x="8" data-y="2" data-z="0" data-pair="2" data-shape="leaf" transform="translate(184 58)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-leaf"/></g>
+                        <g class="piece" data-x="10" data-y="2" data-z="0" data-pair="3" data-shape="star" transform="translate(230 58)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-star"/></g>
+                        <g class="piece" data-x="2" data-y="4" data-z="0" data-pair="1" data-shape="heart" transform="translate(46 116)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-heart"/></g>
+                        <g class="piece" data-x="4" data-y="4" data-z="0" data-pair="4" data-shape="gem" transform="translate(92 116)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-gem"/></g>
+                        <g class="piece" data-x="6" data-y="4" data-z="0" data-pair="5" data-shape="star" transform="translate(138 116)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-star"/></g>
+                        <g class="piece" data-x="8" data-y="4" data-z="0" data-pair="6" data-shape="drop" transform="translate(184 116)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-drop"/></g>
+                        <g class="piece" data-x="4" data-y="1" data-z="1" data-pair="7" data-shape="drop" transform="translate(87 23)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-drop"/></g>
+                        <g class="piece" data-x="6" data-y="1" data-z="1" data-pair="4" data-shape="gem" transform="translate(133 23)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-gem"/></g>
+                        <g class="piece" data-x="4" data-y="3" data-z="1" data-pair="8" data-shape="heart" transform="translate(87 81)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-heart"/></g>
+                        <g class="piece" data-x="6" data-y="3" data-z="1" data-pair="9" data-shape="gem" transform="translate(133 81)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-gem"/></g>
+                        <g class="piece" data-x="4" data-y="2" data-z="2" data-pair="9" data-shape="gem" transform="translate(82 46)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-gem"/></g>
+                        <g class="piece is-next" data-x="6" data-y="2" data-z="2" data-pair="10" data-shape="leaf" transform="translate(128 46)"><use class="tile-edge" href="#tile-edge"/><use class="tile-face" href="#tile-face"/><use href="#shape-leaf"/></g>
+                    </svg>
+                    <div class="table-foot" data-needs-js hidden>
+                        <p class="table-count"><label for="pair-slider">Pairs on the table</label><span data-out="pairs">10 of 10</span></p>
+                        <input class="slide" id="pair-slider" type="range" min="0" max="10" value="10" autocomplete="off">
+                        <div class="demo-keys">
+                            <button class="demo-key" type="button" data-do="deal">Deal again</button>
+                            <button class="demo-key" type="button" data-do="clear">Clear the table</button>
+                        </div>
+                    </div>
+                    <p class="visually-hidden" role="status" id="pair-say"></p>
+                </div>
+                <figcaption class="caption">The pair with the white edge was laid last, so it can go first. The boards in the game are larger.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Lately: add an entry when something changes for players, newest first, and keep at most four. -->
+        <section class="case-late" aria-labelledby="lately">
+            <h2 id="lately">Lately</h2>
+            <ol class="late-list">
+                <li>
+                    <p class="late-when"><time datetime="2026-12-17">17 Dec</time> Neon Towers</p>
+                    <p class="late-what">This tower defence game came out a day earlier, and its twelve maps are now about equally tough in Hard mode. <a class="text-link" href="https://iamgnu.github.io/giggaboo/neon-towers/" target="_blank" rel="noopener">Play Towers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                </li>
+                <li>
+                    <p class="late-when"><time datetime="2026-12-15">15 Dec</time> Neon Infinity</p>
+                    <p class="late-what">First out as a ship on a looping track, then rebuilt the same day as an endless alien shooter in first person. <a class="text-link" href="https://iamgnu.github.io/giggaboo/neon-infinity/" target="_blank" rel="noopener">Play Infinity <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                </li>
+                <li>
+                    <p class="late-when"><time datetime="2026-12-14">14 Dec</time> Neon Kingdoms</p>
+                    <p class="late-what">Castles and knights, in a campaign of 30 levels or as a match for two on one screen. <a class="text-link" href="https://iamgnu.github.io/giggaboo/neon-kingdoms/" target="_blank" rel="noopener">Play Kingdoms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                </li>
+                <li>
+                    <p class="late-when"><time datetime="2026-12-08">8 Dec</time> Every game</p>
+                    <p class="late-what">People who share a device now keep their own levels and best scores, and the install button shows in every browser.</p>
+                </li>
+            </ol>
+        </section>
+
+        <div class="case-end">
+            <section aria-labelledby="facts">
+                <h2 id="facts">In short</h2>
+                <dl class="case-facts">
+                    <div><dt>Games</dt><dd>43, in six groups: adventure, relax, puzzles, table games, arcade and sports</dd></div>
+                    <div><dt>Made with</dt><dd>JavaScript, Canvas, WebAudio, the Gamepad API and a service worker</dd></div>
+                    <div><dt>Libraries</dt><dd>None, and no build step</dd></div>
+                    <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
+                    <div><dt>Tests</dt><dd>The rule script above, on every push and pull request</dd></div>
+                    <div><dt>Licence</dt><dd>MIT. You can <a class="fact-link" href="https://github.com/iamGNU/giggaboo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">add a game of your own</a></dd></div>
+                </dl>
+            </section>
+            <section aria-labelledby="limits">
+                <h2 id="limits">Good to know</h2>
+                <ul class="case-limits">
+                    <li>The script checks the rules, not the fun. There are no automatic gameplay tests, so someone has to play each new game.</li>
+                    <li>The script runs beside the deploy, not before it, so a failed check doesn't hold an update back.</li>
+                    <li>The first visit needs a connection and saves about 7&nbsp;MB.</li>
+                    <li>The controller fix knows one common family of pads. Others may still mix up their buttons.</li>
+                    <li>The list of games counts visits and which game is opened, without cookies. The games themselves send nothing.</li>
+                </ul>
+            </section>
+        </div>
+
+        <nav class="case-next" aria-label="More projects">
+            <a class="next-link case-kharcha" href="/projects/kharcha.html">
+                <img src="/resources/kharcha-logo.webp" width="240" height="240" alt="" loading="lazy">
+                <span><small>Next project</small><strong>Kharcha</strong><span>An offline Android app that says what you can spend today</span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="text-link" href="/project.html">All projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Akash Anand. Have a nice day.</p>
+        <nav class="footer-links" aria-label="Footer">
+            <a href="https://github.com/IamGNU" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/IamGNU/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:akashatwork2002@gmail.com">Email</a>
+        </nav>
+    </footer>
+    <script src="/theme.js"></script>
+    <script src="/projects/giggaboo.js"></script>
+    <script data-goatcounter="https://connectakash.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

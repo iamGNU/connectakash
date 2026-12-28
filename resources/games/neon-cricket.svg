@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150"><rect x="1.5" y="1.5" width="297" height="147" rx="16" fill="#0a0f26" stroke="#ffb13b" stroke-width="3"/>
+          <ellipse cx="150" cy="78" rx="128" ry="62" fill="#0b2117" stroke="#ffb13b" stroke-width="2.5"/>
+          <ellipse cx="150" cy="78" rx="62" ry="30" fill="none" stroke="rgba(220,255,235,0.25)" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <rect x="143" y="56" width="14" height="46" fill="#2a3346" stroke="rgba(220,255,235,0.55)" stroke-width="1.5"/>
+          <path d="M146 60 H154 M146 98 H154" stroke="#ffe9c2" stroke-width="2.5"/>
+          <g fill="rgba(59,232,255,0.2)" stroke="#3be8ff" stroke-width="2">
+            <circle cx="100" cy="62" r="4.5"/><circle cx="208" cy="58" r="4.5"/><circle cx="112" cy="112" r="4.5"/>
+            <circle cx="198" cy="108" r="4.5"/><circle cx="246" cy="84" r="4.5"/><circle cx="66" cy="94" r="4.5"/>
+          </g>
+          <path d="M150 96 Q 118 16 52 26" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-dasharray="3 5"/>
+          <g stroke="#ffd166" stroke-width="2" stroke-linecap="round">
+            <path d="M44 6 V12 M44 30 V36 M28 21 H34 M54 21 H60 M33 10 L37 14 M51 28 L55 32 M33 32 L37 28 M51 14 L55 10"/>
+          </g>
+          <circle cx="44" cy="21" r="5" fill="#ff4d6d" stroke="#fff" stroke-width="1.5"/>
+        </svg>

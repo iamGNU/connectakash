@@ -1,105 +1,293 @@
-#coin-toss {
-    flex: 1;
-    text-align: center;
-    padding: 44px 20px 72px;
-}
+/* Coin Flip (coin_flip_game.html). The 404 page uses the coin part too. */
 
-#coin-toss h1 {
-    margin: 0 0 8px 0;
-    font-size: clamp(36px, 5vw, 52px);
-    letter-spacing: -0.035em;
-}
-
-.hint {
-    margin: 0;
-    color: var(--text-subtle);
-}
-
-#coin-button {
-    display: inline-block;
-    margin: 20px 0;
+/* ---------- The coin ---------- */
+.coin-button {
     padding: 0;
-    border: none;
+    border: 0;
     border-radius: 50%;
     background: none;
     cursor: pointer;
-    perspective: 800px;
-    transition: transform 0.2s ease;
+    perspective: 900px;
+    filter: drop-shadow(0 16px 16px rgba(12, 12, 14, 0.2));
+    transition: transform 0.2s var(--ease);
 }
 
-#coin-button:hover {
-    transform: scale(1.05);
+.coin-button:hover {
+    transform: scale(1.04);
 }
 
-#coin-button:disabled {
-    cursor: wait;
-}
-
-#coin {
+/* Two pictures back to back. The scripts turn the coin with an inline rotateX. */
+.coin {
+    position: relative;
     display: block;
-    width: min(260px, 70vw);
-    height: auto;
+    width: clamp(200px, 24vw, 280px);
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.3, 0.2, 0.3, 1);
 }
 
-#result {
-    font-size: 24px;
-    font-weight: bold;
-    margin-top: 20px;
+.coin img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
+/* The side that faces away at the start. */
+.coin .coin-back {
+    transform: rotateX(180deg);
+}
+
+/* Up and back down while the coin turns. */
+.tossing {
+    animation: toss 1s linear;
+}
+
+@keyframes toss {
+    0%, 100% {
+        transform: none;
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+    }
+
+    45% {
+        transform: translateY(-64px) scale(1.08);
+        animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+    }
+}
+
+/* Without scripts nothing can turn the coin on the 404 page. */
+@media (scripting: none) {
+    .lost .coin-button {
+        pointer-events: none;
+    }
+}
+
+/* ---------- Page ---------- */
+.coin-page {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto minmax(max-content, 440px);   /* fills the screen, up to a point */
+    grid-template-areas:
+        "stage stage stage stage stage stage stage head head head head head"
+        "stage stage stage stage stage stage stage score score score score score";
+    align-content: start;
+    gap: 16px;
+    width: 100%;
+    max-width: var(--content);
+    margin: 0 auto;
+    padding: 24px 20px 72px;
+}
+
+.coin-head {
+    grid-area: head;
+}
+
+.coin-head h1 {
+    margin: 0 0 8px 0;
+    font-size: var(--fs-project);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.coin-head p {
+    text-wrap: balance;
+}
+
+/* Solid indigo, like the contact tile on the home page. */
+.coin-stage {
+    --accent: #ffffff;
+    grid-area: stage;
+    align-items: center;
+    justify-content: center;
+    min-height: 520px;
+    padding: 64px 28px 32px;
+    overflow: visible;   /* on phones the coin flies over the top edge */
+    border-color: transparent;
+    text-align: center;
+    background-color: var(--ink-1);
+}
+
+.coin-stage .coin-result {
+    margin: 32px 0 6px;
+    font-family: var(--font-display);
+    font-size: var(--fs-project);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+}
+
+.coin-stage .coin-hint {
+    font-size: var(--fs-small);
+    color: var(--ink-soft);
+}
+
+/* ---------- Score ---------- */
+.coin-score {
+    grid-area: score;
+}
+
+/* Heads and tails stand at the two ends of the bar below them. */
 .stats {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 16px;
+    justify-content: space-between;
+    margin: 0 0 18px 0;
 }
 
-.stat {
-    min-width: 110px;
-    padding: 14px 18px;
-    border-radius: 18px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
+.stats div {
+    display: flex;
+    flex-direction: column-reverse;
 }
 
-.stat-value {
-    display: block;
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--accent);
+.stats div:last-child {
+    text-align: right;
 }
 
-.stat-label {
-    font-size: 14px;
+.stats dt {
+    font-size: var(--fs-small);
     color: var(--text-subtle);
 }
 
-#reset {
-    margin-top: 24px;
-    padding: 10px 20px;
+.stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* How much of the bar is filled is the share of heads. It starts in balance. */
+.share {
+    height: 6px;
+    margin-bottom: 20px;
+    overflow: hidden;
     border-radius: 999px;
-    border: 1px solid var(--border);
+    background-color: var(--btn2-line);
+}
+
+.share span {
+    display: block;
+    width: 50%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--accent);
+    transition: width 0.4s var(--ease);
+}
+
+.coin-score .history-label {
+    font-size: var(--fs-small);
+    color: var(--text-subtle);
+}
+
+/* Ten empty rings, with the tosses on top. The first ring starts and the last
+   one ends where the bar above them does. */
+.tosses {
+    --across: 5;
+    --ring: 52px;
+    display: grid;
+    margin-top: 12px;
+}
+
+.rings,
+.history {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(var(--across), var(--ring));
+    grid-auto-rows: var(--ring);
+    align-content: start;
+    justify-content: space-between;
+    row-gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rings i,
+.history li {
+    border: 1px solid var(--btn2-line);
+    border-radius: 50%;
+}
+
+.history li {
+    display: grid;
+    place-items: center;
     background-color: var(--surface);
-    color: var(--text);
-    font: inherit;
-    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-muted);
 }
 
-#reset:hover {
-    background-color: var(--border);
+.history .is-heads {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--bg);
 }
 
-.flip {
-    animation: flip 1s ease;
+.coin-score .actions {
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 24px;
 }
 
-@keyframes flip {
-    0% {
-        transform: rotateY(0deg);
+/* Before the first toss there is nothing to start over. */
+.coin-score:has(.history:empty) #reset {
+    visibility: hidden;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 960px) {
+    .coin-page {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas: "head" "stage" "score";
     }
-    100% {
-        transform: rotateY(1080deg);
+
+    .coin-stage {
+        min-height: 0;
+    }
+
+    .tosses {
+        --across: 10;
+        --ring: 44px;
+    }
+}
+
+@media (max-width: 620px) {
+    .coin-page {
+        gap: 12px;
+        padding: 12px 12px 48px;
+    }
+
+    .coin-stage {
+        padding: 56px 22px 26px;
+    }
+
+    .tosses {
+        --across: 5;
+        --ring: 46px;
+    }
+}
+
+/* ---------- Touch screens ---------- */
+@media (hover: none) {
+    /* The hover look would stay on after a tap. */
+    .coin-button:hover {
+        transform: none;
+    }
+
+    .coin-keys {
+        display: none;
+    }
+}
+
+/* ---------- Print ---------- */
+@media print {
+    /* Chrome prints both sides of the coin on top of each other. */
+    .coin:not([data-side="Tails"]) .coin-back,
+    .coin[data-side="Tails"] img:first-child {
+        visibility: hidden;
     }
 }

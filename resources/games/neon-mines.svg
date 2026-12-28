@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150"><rect x="1.5" y="1.5" width="297" height="147" rx="16" fill="#0a0f26" stroke="#ff40ff" stroke-width="3"/>
+          <g fill="#1d2766" stroke="#6f8cff" stroke-width="1.5">
+            <rect x="152" y="23" width="28" height="28" rx="6"/><rect x="184" y="23" width="28" height="28" rx="6"/><rect x="216" y="23" width="28" height="28" rx="6"/>
+            <rect x="152" y="55" width="28" height="28" rx="6"/><rect x="184" y="55" width="28" height="28" rx="6"/><rect x="216" y="55" width="28" height="28" rx="6"/>
+            <rect x="184" y="87" width="28" height="28" rx="6"/><rect x="216" y="87" width="28" height="28" rx="6"/>
+          </g>
+          <g fill="#0a0e24" stroke="rgba(111,140,255,0.3)" stroke-width="1">
+            <rect x="56" y="23" width="28" height="28" rx="5"/><rect x="88" y="23" width="28" height="28" rx="5"/><rect x="120" y="23" width="28" height="28" rx="5"/>
+            <rect x="56" y="55" width="28" height="28" rx="5"/><rect x="88" y="55" width="28" height="28" rx="5"/><rect x="120" y="55" width="28" height="28" rx="5"/>
+            <rect x="56" y="87" width="28" height="28" rx="5"/><rect x="88" y="87" width="28" height="28" rx="5"/><rect x="120" y="87" width="28" height="28" rx="5"/><rect x="152" y="87" width="28" height="28" rx="5"/>
+          </g>
+          <g font-family="system-ui,sans-serif" font-size="18" font-weight="800" text-anchor="middle">
+            <text x="134" y="44" fill="#7dff9a">2</text><text x="134" y="76" fill="#7dff9a">2</text><text x="134" y="108" fill="#5ee7ff">1</text><text x="166" y="108" fill="#5ee7ff">1</text>
+          </g>
+          <path d="M161 75 v-14" stroke="#f4f0ff" stroke-width="2" stroke-linecap="round"/><path d="M162 61 l11 4 l-11 4 z" fill="#ffcf4d"/>
+          <path d="M161 43 v-14" stroke="#f4f0ff" stroke-width="2" stroke-linecap="round"/><path d="M162 29 l11 4 l-11 4 z" fill="#ffcf4d"/>
+          <g transform="translate(252 112)">
+            <circle r="22" fill="rgba(255,64,255,0.15)"/>
+            <g stroke="#ff40ff" stroke-width="4" stroke-linecap="round"><path d="M0 -14 v-6 M0 14 v6 M-14 0 h-6 M14 0 h6 M10 -10 l4 -4 M-10 10 l-4 4 M10 10 l4 4 M-10 -10 l-4 -4"/></g>
+            <circle r="13" fill="#d23bc4" stroke="#ff9cf5" stroke-width="1.5"/>
+            <circle cx="-4.5" cy="-2" r="1.8" fill="#2a0630"/><circle cx="4.5" cy="-2" r="1.8" fill="#2a0630"/>
+            <path d="M-4 3 q4 4 8 0" fill="none" stroke="#2a0630" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+        </svg>

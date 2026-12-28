@@ -3,33 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Projects | Akash Anand</title>
-    <meta name="description" content="Projects built by Akash Anand: Giggaboo, KeepMeDry, Digital Diary, a Password Manager, a Snake Game and a Coin Flip game.">
+    <title>Projects by Akash Anand | Drones, Radio, Apps and Games</title>
+    <meta name="description" content="Projects by Akash Anand: drone mesh networks, papers on radio and robotics, Giggaboo (43 browser games), Kharcha (an offline money app), Pigeon (office purchase requests) and more.">
+    <link rel="canonical" href="https://connectakash.com/project.html">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Akash Anand">
     <meta property="og:url" content="https://connectakash.com/project.html">
-    <meta property="og:title" content="Projects | Akash Anand">
-    <meta property="og:description" content="Projects built by Akash Anand.">
-    <meta property="og:image" content="https://connectakash.com/resources/akash.jpeg">
+    <meta property="og:title" content="Projects by Akash Anand | Drones, Radio, Apps and Games">
+    <meta property="og:description" content="Drone mesh networks, papers on radio and robotics, 43 browser games, an offline money app and an office tool.">
+    <meta property="og:image" content="https://connectakash.com/resources/og-home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Akash Anand next to a model of a drone mesh network. Text: Drone mesh networks, software-defined radio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
     <script>
         // Apply a saved theme before the page draws, so it doesn't flash.
         try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="preload" href="/resources/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/resources/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/index.css">
     <link rel="stylesheet" href="/project.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header>
         <a class="name" href="/"><span class="first-name">Akash</span> <span class="last-name">Anand</span></a>
         <div class="header-actions">
             <nav class="nav-links" aria-label="Main">
-                <a href="/#about">About</a>
-                <a href="/#skills">Skills</a>
                 <a href="/project.html" aria-current="page">Projects</a>
+                <a href="/#about">About</a>
                 <a href="/blog.html">Blog</a>
+                <a href="/#contact">Contact</a>
             </nav>
             <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode">
                 <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -38,125 +46,245 @@
         </div>
     </header>
 
-    <main class="projects">
+    <main id="main" class="projects">
         <h1>Projects</h1>
-        <p class="page-sub">Things I've built, from Telegram bots and REST APIs to desktop apps and browser games.</p>
-        <div class="projects-container">
+        <p class="page-sub">Drones and radio first, then the apps and games I build.</p>
 
-            <article class="project-card" id="giggaboo">
-                <div class="project-frame">
-                    <img src="/resources/giggabooLogo.png" alt="Giggaboo: grid of all 30 neon games" class="project-image">
+        <!-- ---------- Drones and the papers. The working models are on the home page. ---------- -->
+        <article class="band band-mesh" id="drones">
+            <div class="band-text">
+                <p class="kicker"><span>Current work, shown as a simplified model</span></p>
+                <h2><a class="title-link" href="/#drones">Drone mesh networks</a></h2>
+                <p class="band-lead">Drones that pass data on for each other. One that is behind a hill, or too far from the ground station, can still be reached.</p>
+                <div class="band-links">
+                    <a href="/#drones" class="btn btn-primary">Try the model</a>
                 </div>
-                <div class="project-body">
-                    <h2>Giggaboo</h2>
-                    <p>30 small neon browser games to unwind with, for every age: calm toys like sand art and bubble wrap, puzzles like Sudoku and Minesweeper, table games like Ludo, Solitaire and Mahjong, arcade games, and sports from cricket and hockey to golf and racing. Play with a controller, keyboard, mouse or touch, even offline. Open source, so you can add your own game.</p>
-                    <ul class="chips"><li>HTML</li><li>JavaScript</li><li>Canvas</li><li>Gamepad API</li><li>PWA</li></ul>
-                    <div class="project-links">
-                        <a href="https://iamgnu.github.io/giggaboo/" class="primary" target="_blank" rel="noopener">Play now</a>
-                        <a href="https://github.com/iamGNU/giggaboo" target="_blank" rel="noopener">View code</a>
+            </div>
+            <picture>
+                <source media="(max-width: 620px), (min-width: 961px)" srcset="/resources/mesh-still-sm.webp" width="910" height="773">
+                <img src="/resources/mesh-still.webp" width="2156" height="926" fetchpriority="high" alt="A simplified model: drone F is behind a hill, and its data reaches the ground station in three hops, through drones C and B">
+            </picture>
+        </article>
+
+        <div class="papers">
+            <article class="paper" id="radio">
+                <p class="paper-when">Paper, soon to be published</p>
+                <h2>Performance Evaluation of BPSK, QPSK and 16-QAM Modulation Techniques on an SDR Platform</h2>
+                <p>How three ways of sending bits by radio compare on a software-defined radio.</p>
+                <a href="/#radio" class="text-link">Try the simulation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </article>
+            <article class="paper" id="robot">
+                <p class="paper-when">Paper, ICEdge 2025, IISc Bangalore (IEEE, Scopus)</p>
+                <h2>Cost-Effective Biomimicking Quadruped Robot for STEM Education</h2>
+                <p>A low-cost four-legged robot for teaching science and engineering. I'm a co-author.</p>
+                <a href="https://doi.org/10.1109/icedge67252.2025.11412856" class="text-link" target="_blank" rel="noopener">View on IEEE Xplore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </article>
+        </div>
+
+        <!-- ---------- Giggaboo ---------- -->
+        <article class="band t-gg" id="giggaboo">
+            <div class="band-text">
+                <!-- When a game is added or changed, update the count and the date here and on the home page,
+                     and the count in the page description above. -->
+                <p class="kicker"><img src="/resources/games/giggaboo-icon.webp" alt="" width="96" height="96"><span>43 browser games, updated <time datetime="2026-12-17">17 Dec 2026</time></span></p>
+                <!-- One colour per letter. Screen readers get the label instead of single letters. -->
+                <h2><a class="title-link" href="/projects/giggaboo.html"><span class="wordmark" role="img" aria-label="Giggaboo"><span style="--letter: #8ff1ff">G</span><span style="--letter: #ffa6e4">i</span><span style="--letter: #ffe08a">g</span><span style="--letter: #9dffb0">g</span><span style="--letter: #cdb0ff">a</span><span style="--letter: #ffbe8f">b</span><span style="--letter: #a5d0ff">o</span><span style="--letter: #ffa0b4">o</span></span></a></h2>
+                <p class="band-lead">Games for kids and grown-ups, played with a controller, keyboard, mouse or touch. Free, no ads, and no account.</p>
+                <div class="more">
+                    <p>Adventures, calm toys, puzzles, table games, arcade and sports. For small children, start with <a href="https://iamgnu.github.io/giggaboo/neon-pets/" target="_blank" rel="noopener">Pets</a>, <a href="https://iamgnu.github.io/giggaboo/neon-tales/" target="_blank" rel="noopener">Tales</a> or <a href="https://iamgnu.github.io/giggaboo/neon-doodle/" target="_blank" rel="noopener">Doodle</a>.</p>
+                    <p>Each game is one HTML file in JavaScript and Canvas, and a service worker keeps a copy for offline play. It's open source: copy the starter game, build yours, and open a pull request.</p>
+                </div>
+                <div class="band-links">
+                    <a href="https://iamgnu.github.io/giggaboo/" class="btn btn-primary" target="_blank" rel="noopener">Play Giggaboo</a>
+                    <a href="https://github.com/iamGNU/giggaboo" class="btn" target="_blank" rel="noopener" aria-label="View code for Giggaboo">View code</a>
+                    <a href="/projects/giggaboo.html" class="text-link" aria-label="How it's built: Giggaboo">How it's built <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+            </div>
+            <div class="shots-games">
+                <figure>
+                    <img src="/resources/giggaboo-isle.webp" width="960" height="600" loading="lazy" alt="A hot-air balloon floats over a sandy island next to a red and white lighthouse">
+                    <figcaption>Neon Isle</figcaption>
+                </figure>
+                <figure>
+                    <img src="/resources/giggaboo-towers-sm.webp" width="480" height="300" loading="lazy" alt="Glowing towers guard a winding path while small green creatures walk along it">
+                    <figcaption>Neon Towers</figcaption>
+                </figure>
+                <figure>
+                    <img src="/resources/giggaboo-cricket-sm.webp" width="480" height="300" loading="lazy" alt="A batter lifts the bat as a glowing red ball comes down the pitch">
+                    <figcaption>Neon Cricket</figcaption>
+                </figure>
+                <figure>
+                    <img src="/resources/giggaboo-sand-sm.webp" width="480" height="300" loading="lazy" alt="Hills of coloured sand around blue water, with pixel flowers growing on top">
+                    <figcaption>Neon Sand</figcaption>
+                </figure>
+            </div>
+        </article>
+
+        <!-- ---------- Kharcha ---------- -->
+        <article class="band band-flip t-kh" id="kharcha">
+            <div class="band-text">
+                <!-- Update the version and the date at each Kharcha release, here and on the home page. -->
+                <p class="kicker"><img src="/resources/kharcha-logo.webp" alt="" width="36" height="36" loading="lazy"><span>Android app 5.6, updated <time datetime="2026-12-21">21 Dec 2026</time></span></p>
+                <h2><a class="title-link" href="/projects/kharcha.html">Kharcha</a></h2>
+                <p class="band-lead">Tells you how much you can spend today and still be fine at the end of the month.</p>
+                <div class="more">
+                    <p>Quick entries like “120 chai”, a step-by-step money plan, and everything you own in one place. No account, no ads, and nothing goes to the internet. If you want, it can sync over home Wi-Fi with a ledger on your own computer.</p>
+                    <p>The screens are Kotlin and Jetpack Compose. The money rules, storage and sync underneath are Java. The money plan is also written in Python for the computer, and a test checks that both give the same answer.</p>
+                </div>
+                <div class="band-links">
+                    <a href="https://github.com/iamGNU/Kharcha/releases/latest/download/Kharcha.apk" class="btn btn-primary" download aria-label="Get the app: Kharcha for Android">Get the app</a>
+                    <a href="https://github.com/iamGNU/Kharcha" class="btn" target="_blank" rel="noopener" aria-label="View code for Kharcha">View code</a>
+                    <a href="/projects/kharcha.html" class="text-link" aria-label="How it's built: Kharcha">How it's built <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <p class="band-note">For Android 10 or newer. It isn't on Google Play: open the downloaded file and, if Android asks, allow installs from your browser.</p>
+            </div>
+            <!-- On phones this row scrolls sideways, so it can take keyboard focus.
+                 The script at the end of the page takes the focus stop away where it doesn't scroll. -->
+            <div class="shots-phones" role="group" aria-label="Two screens from Kharcha, with sample data" tabindex="0">
+                <figure>
+                    <figcaption>Today</figcaption>
+                    <img src="/resources/kharcha-today.webp" width="403" height="900" loading="lazy" alt="Today screen: 401 rupees left to spend, a meter, and the entries added today">
+                </figure>
+                <figure>
+                    <figcaption>Wealth</figcaption>
+                    <img src="/resources/kharcha-wealth.webp" width="403" height="900" loading="lazy" alt="Wealth screen: net worth over time and a ring showing what it is made of">
+                </figure>
+            </div>
+        </article>
+
+        <!-- ---------- Pigeon ---------- -->
+        <article class="band t-pg" id="pigeon">
+            <!-- Pigeon used to be called LocalShare. This keeps old links to #localshare working. -->
+            <span id="localshare" class="old-anchor"></span>
+            <div class="band-text">
+                <!-- Update the date at each Pigeon release, here and on the home page. -->
+                <p class="kicker"><img src="/resources/pigeon-logo.webp" alt="" width="36" height="36" loading="lazy"><span>Office web app, updated <time datetime="2026-12-22">22 Dec 2026</time></span></p>
+                <h2><a class="title-link" href="/projects/pigeon.html">Pigeon</a></h2>
+                <p class="band-lead">Keeps office purchases in view from the first request to delivery, with chat and files in the same place.</p>
+                <div class="more">
+                    <p>Requests, approvals and a log of every change. Files up to 2&nbsp;GB and whole folders, sent to the whole office, a team room or one person.</p>
+                    <p>Built with Node.js, Express and WebSockets, and runs on one computer in the office. Everyone else opens a browser, with no account to create. An optional desktop app comes for Windows, Mac and Linux.</p>
+                </div>
+                <div class="band-links">
+                    <a href="https://github.com/iamGNU/pigeon#set-it-up" class="btn btn-primary" target="_blank" rel="noopener" aria-label="Set it up: Pigeon">Set it up</a>
+                    <a href="https://github.com/iamGNU/pigeon" class="btn" target="_blank" rel="noopener" aria-label="View code for Pigeon">View code</a>
+                    <a href="/projects/pigeon.html" class="text-link" aria-label="How it's built: Pigeon">How it's built <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <p class="band-note">Used to be called LocalShare.</p>
+            </div>
+            <figure class="shots-office">
+                <figcaption>Requests on a computer and on a phone, with sample data</figcaption>
+                <div class="shots-office-stage">
+                    <img class="office-window for-light" src="/resources/pigeon-orders.webp" srcset="/resources/pigeon-orders-sm.webp 1000w, /resources/pigeon-orders.webp 1600w" sizes="(max-width: 620px) 620px, 880px" width="1600" height="1000" loading="lazy" alt="Pigeon in a browser: a list of requests beside one of them, a standing desk marked as shipped">
+                    <img class="office-window for-dark" src="/resources/pigeon-orders-dark.webp" srcset="/resources/pigeon-orders-dark-sm.webp 1000w, /resources/pigeon-orders-dark.webp 1600w" sizes="(max-width: 620px) 620px, 880px" width="1600" height="1000" loading="lazy" alt="Pigeon in a browser: a list of requests beside one of them, a standing desk marked as shipped">
+                    <img class="office-phone for-light" src="/resources/pigeon-phone-sm.webp" width="390" height="844" loading="lazy" alt="Pigeon on a phone: one person's own requests as a list, each with a bar showing how far it has got">
+                    <img class="office-phone for-dark" src="/resources/pigeon-phone-dark-sm.webp" width="390" height="844" loading="lazy" alt="Pigeon on a phone: one person's own requests as a list, each with a bar showing how far it has got">
+                </div>
+            </figure>
+        </article>
+
+        <!-- ---------- Smaller projects ---------- -->
+        <h2 class="section-title">Smaller projects</h2>
+        <div class="cards">
+
+            <article class="card" id="keepmedry">
+                <div class="specimen">
+                    <p class="specimen-label">Example message</p>
+                    <p class="bubble"><strong>KeepMeDry</strong> Rain expected in Cherrapunji, Meghalaya, India: light rain 08:00 to 10:00, thunderstorm at 14:00. Don't forget your umbrella.</p>
+                </div>
+                <div class="card-text">
+                    <h3>KeepMeDry</h3>
+                    <p>A Telegram bot that checked the forecast and sent a warning on mornings when rain was coming. It ran on GitHub Actions, with no server, and isn't running now.</p>
+                    <p class="made-with">Python, Telegram Bot API, GitHub Actions</p>
+                </div>
+            </article>
+
+            <article class="card" id="digital-diary">
+                <div class="specimen">
+                    <!-- Copied from JournalEntryController.java in the DigitalDiary repo. -->
+                    <ul class="routes" aria-label="Routes in the API">
+                        <li><b>POST</b> <span>/journal/<wbr>{userName}</span></li>
+                        <li><b>GET</b> <span>/journal/<wbr>{userName}</span></li>
+                        <li><b>GET</b> <span>/journal/id/<wbr>{myId}</span></li>
+                        <li><b>PUT</b> <span>/journal/id/{userName}/<wbr>{myId}</span></li>
+                        <li><b>DELETE</b> <span>/journal/id/{userName}/<wbr>{myId}</span></li>
+                    </ul>
+                </div>
+                <div class="card-text">
+                    <h3>Digital Diary</h3>
+                    <p>A REST API for a journal. Each user has their own entries, which can be created, read, updated and deleted. It has no sign-in.</p>
+                    <p class="made-with">Java, Spring Boot, MongoDB</p>
+                    <div class="card-links">
+                        <a href="https://github.com/iamGNU/DigitalDiary" class="btn" target="_blank" rel="noopener" aria-label="View code for Digital Diary">View code</a>
                     </div>
                 </div>
             </article>
 
-            <article class="project-card" id="kharcha">
-                <div class="project-frame">
-                    <img src="/resources/kharchaCard.webp" width="760" height="560" alt="Kharcha logo beside a phone showing the Today screen: 401 rupees left to spend today" class="project-image">
+            <article class="card" id="coin-flip">
+                <div class="specimen">
+                    <img src="/resources/coin-head-sm.webp" class="coin" width="224" height="224" loading="lazy" alt="The heads side of a ₹10 coin">
                 </div>
-                <div class="project-body">
-                    <h2>Kharcha</h2>
-                    <p>An offline personal finance app for Android that tells you what's safe to spend today. Add an entry in a couple of taps or share a bank SMS to fill it in, follow a step-by-step money plan (emergency fund, insurance, then investing), and track investments, FDs and goals. No account, no ads, and nothing leaves your phone. A Python ledger on your laptop can sync with it over home Wi-Fi.</p>
-                    <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Java</li><li>Python</li><li>Offline-first</li></ul>
-                    <div class="project-links">
-                        <a href="https://github.com/iamGNU/Kharcha/releases/latest/download/Kharcha.apk" class="primary" download title="Android 10 or newer">Download for Android</a>
-                        <a href="https://github.com/iamGNU/Kharcha" target="_blank" rel="noopener">View code</a>
+                <div class="card-text">
+                    <h3>Coin Flip</h3>
+                    <p>A ₹10 coin to toss when you can't decide. It keeps count of heads and tails.</p>
+                    <p class="made-with">HTML, CSS, JavaScript</p>
+                    <div class="card-links">
+                        <a href="/coin_flip_game.html" class="btn btn-primary" aria-label="Flip it: Coin Flip">Flip it</a>
+                        <a href="https://github.com/iamGNU/connectakash" class="btn" target="_blank" rel="noopener" aria-label="View code for Coin Flip">View code</a>
                     </div>
                 </div>
             </article>
 
-            <article class="project-card" id="localshare">
-                <div class="project-frame">
-                    <img src="/resources/localshareCard.png" width="760" height="560" alt="LocalShare logo: a paper plane leaving a dotted trail on a teal tile" class="project-image">
+            <article class="card" id="password-manager">
+                <div class="specimen">
+                    <p class="specimen-label">Made-up example</p>
+                    <!-- Same mix as the app makes: 10 letters, 3 digits, 3 symbols. -->
+                    <div class="password">
+                        <code>vT7#kqRm!Z4pwH2&amp;</code>
+                        <span class="strength">Strength: Strong</span>
+                    </div>
                 </div>
-                <div class="project-body">
-                    <h2>LocalShare</h2>
-                    <p>File sharing for an office where everyone is on the same network. One computer runs it and everyone else opens its address in a browser: nobody logs in and nobody installs anything. Share files up to 2 GB, folders, text, links and pasted screenshots on an office board, in team rooms with an optional PIN, or privately with one person. Each share expires when the sender chooses.</p>
-                    <ul class="chips"><li>Node.js</li><li>Express</li><li>WebSockets</li><li>JavaScript</li></ul>
-                    <div class="project-links">
-                        <a href="https://github.com/iamGNU/localshare#start-it" class="primary" target="_blank" rel="noopener">Set it up</a>
-                        <a href="https://github.com/iamGNU/localshare" target="_blank" rel="noopener">View code</a>
+                <div class="card-text">
+                    <h3>Password Manager</h3>
+                    <p>A learning project: a desktop app that makes strong passwords, searches the ones you saved and clears the clipboard after 30 seconds. The Windows version needs no install. It saves entries as plain JSON, so don't keep real passwords in it.</p>
+                    <p class="made-with">Python, Tkinter</p>
+                    <div class="card-links">
+                        <a href="https://github.com/iamGNU/password_manager/releases/latest/download/PasswordManager.exe" class="btn" download aria-label="Get it for Windows: Password Manager">Get it for Windows</a>
+                        <a href="https://github.com/iamGNU/password_manager" class="btn" target="_blank" rel="noopener" aria-label="View code for Password Manager">View code</a>
                     </div>
                 </div>
             </article>
 
-            <article class="project-card" id="keepmedry">
-                <div class="project-frame">
-                    <img src="/resources/KeepMeDry_logo.png" alt="KeepMeDry logo" class="project-image">
+            <article class="card" id="error-sound-alert">
+                <div class="specimen">
+                    <p class="specimen-label">Made-up example</p>
+                    <div class="editor">
+                        <code>const chai = 120;</code>
+                        <code>const total = <span class="mistake">;</span></code>
+                        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4ZM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg> Expression expected.</p>
+                    </div>
                 </div>
-                <div class="project-body">
-                    <h2>KeepMeDry</h2>
-                    <p>A free Telegram bot that messages you each morning when rain is forecast for your location, so you never forget your umbrella.</p>
-                    <ul class="chips"><li>Python</li><li>Telegram Bot API</li><li>GitHub Actions</li></ul>
-                    <div class="project-links">
-                        <a href="https://t.me/KeepMeDryBot" class="primary" id="subscribe-keepmedry" target="_blank" rel="noopener">Subscribe</a>
-                        <a href="https://github.com/iamGNU/KeepMeDry" target="_blank" rel="noopener">View code</a>
+                <div class="card-text">
+                    <h3>Error Sound Alert</h3>
+                    <p>A VS Code extension that plays a sound when your code gets a new error. Warnings stay silent. It started as a joke on LinkedIn, and then someone asked for the link.</p>
+                    <p class="made-with">JavaScript, VS Code API</p>
+                    <div class="card-links">
+                        <a href="https://github.com/iamGNU/error-sound-alert" class="btn" target="_blank" rel="noopener" aria-label="View code for Error Sound Alert">View code</a>
                     </div>
                 </div>
             </article>
 
-            <article class="project-card" id="digital-diary">
-                <div class="project-frame">
-                    <img src="/resources/digitalDiaryLogo.jpg" alt="Digital Diary logo" class="project-image">
+            <article class="card" id="snake-game">
+                <div class="specimen specimen-photo">
+                    <img src="/resources/snake-play.webp" width="640" height="300" loading="lazy" alt="A long green snake and a red apple on a dark checkered board">
                 </div>
-                <div class="project-body">
-                    <h2>Digital Diary</h2>
-                    <p>A backend for managing journal entries, with RESTful APIs for full create, read, update and delete operations, tested with Postman.</p>
-                    <ul class="chips"><li>Java</li><li>Spring Boot</li><li>MongoDB</li></ul>
-                    <div class="project-links">
-                        <a href="https://github.com/iamGNU/DigitalDiary" target="_blank" rel="noopener">View code</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card" id="password-manager">
-                <div class="project-frame">
-                    <img src="/resources/passwordManagerLogo.png" alt="Password Manager logo" class="project-image">
-                </div>
-                <div class="project-body">
-                    <h2>Password Manager</h2>
-                    <p>A desktop app that generates strong passwords and saves and searches your credentials locally, with a strength meter, a clipboard that clears itself and keyboard shortcuts.</p>
-                    <ul class="chips"><li>Python</li><li>Tkinter</li><li>JSON</li></ul>
-                    <div class="project-links">
-                        <a href="https://github.com/iamGNU/password_manager/releases/latest/download/PasswordManager.exe" class="primary" download title="Windows app, no install needed">Download for Windows</a>
-                        <a href="https://github.com/iamGNU/password_manager" target="_blank" rel="noopener">View code</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card" id="snake-game">
-                <div class="project-frame">
-                    <img src="/resources/snakeGameLogo.png" alt="Snake Game screenshot" class="project-image">
-                </div>
-                <div class="project-body">
-                    <h2>Snake Game</h2>
-                    <p>The classic snake game on a checkered board: eat apples to grow longer, dodge the walls and your own tail, and beat your saved best score.</p>
-                    <ul class="chips"><li>Python</li><li>Turtle Graphics</li><li>OOP</li></ul>
-                    <div class="project-links">
-                        <a href="https://github.com/iamGNU/snake_game" target="_blank" rel="noopener">View code</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card" id="coin-flip">
-                <div class="project-frame">
-                    <img src="/resources/flipCoinLogo.jpg" alt="Coin Flip Game logo" class="project-image">
-                </div>
-                <div class="project-body">
-                    <h2>Coin Flip Game</h2>
-                    <p>A browser coin toss with a flip animation and a running count of heads and tails.</p>
-                    <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-                    <div class="project-links">
-                        <a href="/coin_flip_game.html" class="primary">Live demo</a>
-                        <a href="https://github.com/codecopakash/connectakash" target="_blank" rel="noopener">View code</a>
+                <div class="card-text">
+                    <h3>Snake</h3>
+                    <p>The classic on a checkered board, played with the arrow keys or WASD, with a pause screen and a saved best score. This one needs Python. Neon Snake in Giggaboo runs in the browser.</p>
+                    <p class="made-with">Python, Turtle graphics</p>
+                    <div class="card-links">
+                        <a href="https://iamgnu.github.io/giggaboo/neon-snake/" class="btn btn-primary" target="_blank" rel="noopener">Play Neon Snake</a>
+                        <a href="https://github.com/iamGNU/snake_game" class="btn" target="_blank" rel="noopener" aria-label="View code for Snake">View code</a>
                     </div>
                 </div>
             </article>
@@ -164,33 +292,27 @@
         </div>
     </main>
 
-    <!-- Shown on computers when someone clicks Subscribe on KeepMeDry -->
-    <dialog id="subscribe-dialog" class="subscribe-dialog" aria-labelledby="subscribe-title">
-        <button type="button" class="dialog-close" data-close aria-label="Close">&times;</button>
-        <h2 id="subscribe-title">Subscribe to KeepMeDry</h2>
-        <p>Get a Telegram message on mornings when rain is on the way.</p>
-
-        <div class="subscribe-options">
-            <div class="subscribe-option">
-                <h3>On this computer</h3>
-                <p>Opens the bot in Telegram Desktop or Telegram Web.</p>
-                <a href="https://t.me/KeepMeDryBot" class="subscribe-open" target="_blank" rel="noopener">Open Telegram</a>
-            </div>
-            <div class="subscribe-option">
-                <h3>On your phone</h3>
-                <p>Scan with your phone's camera.</p>
-                <img src="/resources/keepmedry-qr.svg" alt="QR code linking to t.me/KeepMeDryBot" class="subscribe-qr" width="180" height="180">
-            </div>
-        </div>
-
-        <p class="subscribe-note">Then tap <strong>Start</strong> and share your location or type your city.</p>
-    </dialog>
-
     <footer>
-        <p>Copyright &copy; Akash 2026 - Have a nice day</p>
+        <p>&copy; 2026 Akash Anand. Have a nice day.</p>
+        <nav class="footer-links" aria-label="Footer">
+            <a href="https://github.com/IamGNU" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/IamGNU/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:akashatwork2002@gmail.com">Email</a>
+        </nav>
     </footer>
     <script src="/theme.js"></script>
-    <script src="/subscribe.js"></script>
+    <script>
+        // The Kharcha phones only scroll on small screens. Anywhere else, Tab skips the row.
+        (function () {
+            var row = document.querySelector(".shots-phones");
+            function check() {
+                if (row.scrollWidth > row.clientWidth) row.tabIndex = 0;
+                else row.removeAttribute("tabindex");
+            }
+            check();
+            window.addEventListener("resize", check);
+        })();
+    </script>
     <script data-goatcounter="https://connectakash.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

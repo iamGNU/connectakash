@@ -1,8 +1,33 @@
 /* ==========================================================================
    Shared styles for every page.
-   The colour tokens below are also used by project.css, blog.css and
-   coin_flip.css, so keep the names when changing colours.
+   The colour tokens below are also used by the other stylesheets and by the
+   styles in the project pages, so keep the names when changing colours.
    ========================================================================== */
+
+/* ---------- Fonts (kept on this site, no request to Google) ---------- */
+@font-face {
+  font-family: "Inter";
+  src: url("/resources/fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/resources/fonts/inter-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/resources/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ---------- Colour tokens (light) ---------- */
 :root {
@@ -13,14 +38,58 @@
   --text-muted: #3f3f46;
   --text-subtle: #6b6b75;
   --accent: #4f46e5;
-  --accent-strong: #4338ca;
   --border: #e4e4e0;
   --chip-bg: #eef0ff;
   --chip-text: #3f37c9;
   --dot: rgba(12, 12, 14, 0.07);
   --glow: rgba(79, 70, 229, 0.12);
   --shadow: 0 1px 2px rgba(12, 12, 14, 0.04), 0 12px 32px -16px rgba(12, 12, 14, 0.14);
-  --icon-filter: none;
+
+  --text-on-tint: #5c5c66;  /* --text-subtle for the blue and teal tiles */
+
+  /* Kharcha (blue) and Pigeon (teal): label, tile gradient, border */
+  --kh: #1a56d6;
+  --kh-bg1: #eef4ff;
+  --kh-bg2: #d9e6ff;
+  --kh-line: #c5d7fb;
+  --pg: #0b6a60;
+  --pg-bg1: #e9f7f4;
+  --pg-bg2: #cdebe4;
+  --pg-line: #b5ded5;
+
+  /* Giggaboo (neon on near black) looks the same in both themes */
+  --gg: #8ff0e2;
+  --gg-bg: #070914;
+  --gg-line: #1d2342;
+  --gg-text: #f4f6ff;
+  --gg-muted: #aab2d5;
+  --gg-ink: #a8226f;  /* Giggaboo's label colour on a page background (it does change) */
+
+  --bad: #b3261e;     /* errors and things that don't match */
+
+  --halo: transparent;  /* light behind the portrait: only the dark theme needs it */
+  --ink-1: #4f46e5;     /* the solid indigo of the contact tile and the newest post */
+  --ink-2: #3730a3;
+  --ink-soft: #e4e4ff;  /* text on it */
+
+  --card: #ffffff;   /* small cards that float over a picture */
+  --bezel: #0d1220;  /* phone frame */
+
+  /* Second button on a blue or teal box: plain here, see-through in dark */
+  --btn2-bg: var(--surface);
+  --btn2-bg-hover: var(--bg-soft);
+  --btn2-line: var(--border);
+  --key-bg: var(--bg);  /* small keys in the demos */
+
+  /* Type sizes */
+  --fs-small: 14px;
+  --fs-lead: clamp(17px, 1.5vw, 19px);
+  --fs-project: clamp(30px, 3.4vw, 42px);
+  --fs-hero: clamp(40px, 5.4vw, 64px);
+
+  --section-gap: 72px;  /* the large gap between two parts of a page */
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
@@ -31,45 +100,84 @@
 
 /* ---------- Colour tokens (dark) ----------
    By default the site follows the system setting. The theme toggle sets
-   data-theme="light" or "dark" on <html> to override it. */
-@media (prefers-color-scheme: dark) {
+   data-theme="light" or "dark" on <html> to override it, so the dark colours
+   are here twice: change both lists. Paper always gets the light colours. */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #09090b;
-    --bg-soft: #111114;
+    --bg-soft: #1c1c21;
     --surface: #131316;
     --text: #fafafa;
     --text-muted: #d4d4d8;
     --text-subtle: #a1a1aa;
     --accent: #8b93ff;
-    --accent-strong: #aeb4ff;
     --border: #25252b;
     --chip-bg: #1b1c33;
     --chip-text: #c9cdff;
     --dot: rgba(255, 255, 255, 0.06);
     --glow: rgba(139, 147, 255, 0.16);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -16px rgba(0, 0, 0, 0.7);
-    --icon-filter: invert(1);
+    --text-on-tint: #a1a1aa;
+    --kh: #8db6ff;
+    --kh-bg1: #101a30;
+    --kh-bg2: #0c1222;
+    --kh-line: #22335a;
+    --pg: #5fd6c6;
+    --pg-bg1: #0e2523;
+    --pg-bg2: #0a1817;
+    --pg-line: #1c423d;
+    --halo: rgba(139, 147, 255, 0.34);
+    --ink-1: #3b34ad;
+    --ink-2: #1f1b57;
+    --card: #16181f;
+    --gg-ink: #ffa6e4;
+    --bad: #ffa198;
+    --bezel: #2b3550;
+    --btn2-bg: rgba(255, 255, 255, 0.07);
+    --btn2-bg-hover: rgba(255, 255, 255, 0.14);
+    --btn2-line: rgba(255, 255, 255, 0.2);
+    --key-bg: rgba(255, 255, 255, 0.07);
     color-scheme: dark;
   }
 }
 
-:root[data-theme="dark"] {
-  --bg: #09090b;
-  --bg-soft: #111114;
-  --surface: #131316;
-  --text: #fafafa;
-  --text-muted: #d4d4d8;
-  --text-subtle: #a1a1aa;
-  --accent: #8b93ff;
-  --accent-strong: #aeb4ff;
-  --border: #25252b;
-  --chip-bg: #1b1c33;
-  --chip-text: #c9cdff;
-  --dot: rgba(255, 255, 255, 0.06);
-  --glow: rgba(139, 147, 255, 0.16);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -16px rgba(0, 0, 0, 0.7);
-  --icon-filter: invert(1);
-  color-scheme: dark;
+@media screen {
+  :root[data-theme="dark"] {
+    --bg: #09090b;
+    --bg-soft: #1c1c21;
+    --surface: #131316;
+    --text: #fafafa;
+    --text-muted: #d4d4d8;
+    --text-subtle: #a1a1aa;
+    --accent: #8b93ff;
+    --border: #25252b;
+    --chip-bg: #1b1c33;
+    --chip-text: #c9cdff;
+    --dot: rgba(255, 255, 255, 0.06);
+    --glow: rgba(139, 147, 255, 0.16);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -16px rgba(0, 0, 0, 0.7);
+    --text-on-tint: #a1a1aa;
+    --kh: #8db6ff;
+    --kh-bg1: #101a30;
+    --kh-bg2: #0c1222;
+    --kh-line: #22335a;
+    --pg: #5fd6c6;
+    --pg-bg1: #0e2523;
+    --pg-bg2: #0a1817;
+    --pg-line: #1c423d;
+    --halo: rgba(139, 147, 255, 0.34);
+    --ink-1: #3b34ad;
+    --ink-2: #1f1b57;
+    --card: #16181f;
+    --gg-ink: #ffa6e4;
+    --bad: #ffa198;
+    --bezel: #2b3550;
+    --btn2-bg: rgba(255, 255, 255, 0.07);
+    --btn2-bg-hover: rgba(255, 255, 255, 0.14);
+    --btn2-line: rgba(255, 255, 255, 0.2);
+    --key-bg: rgba(255, 255, 255, 0.07);
+    color-scheme: dark;
+  }
 }
 
 /* ---------- Base ---------- */
@@ -102,7 +210,7 @@ body::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 900px;
+  height: min(900px, 100%);  /* never longer than a short page */
   z-index: -1;
   pointer-events: none;
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
@@ -133,6 +241,104 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* On <html> while the theme changes (theme.js). A button that faded would show
+   its new text on the old background for a moment. */
+.theme-switch,
+.theme-switch *,
+.theme-switch *::before,
+.theme-switch *::after {
+  transition: none !important;
+}
+
+/* Rounded outline on plain links; buttons and tiles keep their own corners. */
+:where(a:focus-visible) {
+  border-radius: 6px;
+}
+
+/* Keeps a focused link clear of the sticky header when tabbing backwards. */
+:where(a, button, input, [tabindex]) {
+  scroll-margin-top: 84px;
+  scroll-margin-bottom: 12px;
+}
+
+/* Read out by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* A picture with a twin for the dark theme. The one for the other theme has no
+   box, so a lazy picture that isn't shown isn't downloaded either. */
+:root[data-theme="light"] .for-dark {
+  display: none !important;
+}
+
+@media screen {
+  :root[data-theme="dark"] .for-light {
+    display: none !important;
+  }
+}
+
+@media print {
+  .for-dark {
+    display: none !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .for-dark {
+    display: none !important;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .for-light {
+    display: none !important;
+  }
+}
+
+/* "Skip to content": appears when someone tabs into the page. */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--bg);
+  background-color: var(--text);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+/* Controls that need home.js: kept invisible until it has run,
+   and taken out completely when scripts are off. */
+.js-only {
+  visibility: hidden;
+}
+
+.js .js-only {
+  visibility: visible;
+}
+
+@media (scripting: none) {
+  .js-only,
+  .theme-toggle {
+    display: none !important;
+  }
+}
+
 /* ---------- Header ---------- */
 header {
   position: sticky;
@@ -144,10 +350,18 @@ header {
   justify-content: space-between;
   gap: 10px 24px;
   padding: 14px max(20px, calc((100% - var(--content)) / 2 + 20px));
-  background-color: color-mix(in srgb, var(--bg) 78%, transparent);
+  background-color: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+/* Older browsers without color-mix() get a plain header. */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  header {
+    background-color: var(--bg);
+    border-bottom-color: var(--border);
+  }
 }
 
 header a {
@@ -172,7 +386,6 @@ header a {
 }
 
 .last-name {
-  font-weight: 400;
   color: var(--text-muted);
 }
 
@@ -193,7 +406,7 @@ header a {
   border: 1px solid transparent;
   font-size: 15px;
   font-weight: 500;
-  color: var(--text-subtle);
+  color: var(--text-muted);
   white-space: nowrap;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
@@ -203,7 +416,7 @@ header a {
   background-color: var(--surface);
 }
 
-.nav-links a[aria-current="page"] {
+.nav-links a[aria-current] {
   color: var(--text);
   background-color: var(--surface);
   border-color: var(--border);
@@ -266,18 +479,19 @@ header a {
   gap: 8px;
   padding: 11px 18px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--btn2-line);
   font-size: 15px;
   font-weight: 600;
+  line-height: 1.5;
   text-decoration: none;
   color: var(--text);
-  background-color: var(--surface);
+  background-color: var(--btn2-bg);
   transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  background-color: var(--bg-soft);
+  background-color: var(--btn2-bg-hover);
 }
 
 .btn-primary {
@@ -289,12 +503,49 @@ header a {
 .btn-primary:hover {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
 }
 
 .btn svg {
   width: 17px;
   height: 17px;
+}
+
+button.btn {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+/* ---------- Text link with an arrow ---------- */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.text-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.text-link:hover svg {
+  transform: translateX(3px);
 }
 
 /* ---------- Chips ---------- */
@@ -323,19 +574,26 @@ header a {
    ========================================================================== */
 .bento {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-areas:
-    "intro  intro  intro  photo"
-    "social social blog   photo"
-    "zuzu   zuzu   about  about"
-    "zuzu   zuzu   high   high"
-    "skills skills edu    edu"
-    "more   more   more   more";
+    "intro  intro  intro  intro  intro  intro  intro  intro  photo   photo   photo   photo"
+    "work   work   work   work   work   work   work   work   photo   photo   photo   photo"
+    "mesh   mesh   mesh   mesh   mesh   mesh   mesh   mesh   mesh    mesh    mesh    mesh"
+    "rf     rf     rf     rf     rf     rf     rf     bot    bot     bot     bot     bot"
+    "also   also   also   also   also   also   also   also   also    also    also    also"
+    "gg     gg     gg     gg     gg     gg     gg     gg     gg      gg      gg      gg"
+    "kh     kh     kh     kh     kh     pg     pg     pg     pg      pg      pg      pg"
+    "late   late   late   late   late   late   late   late   late    late    late    late"
+    "small  small  small  small  small  small  small  small  small   small   small   small"
+    "index  index  index  index  index  index  index  index  index   index   index   index"
+    "about  about  about  about  about  about  about  high   high    high    high    high"
+    "skills skills skills skills skills skills skills edu    edu     edu     edu     edu"
+    "blog   blog   blog   blog   contact contact contact contact contact contact contact contact";
   gap: 16px;
   width: 100%;
   max-width: var(--content);
   margin: 0 auto;
-  padding: 28px 20px 72px;
+  padding: 24px 20px var(--section-gap);
 }
 
 .tile {
@@ -343,14 +601,13 @@ header a {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 26px;
+  padding: 28px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background-color: var(--surface);
   box-shadow: var(--shadow);
   overflow: hidden;
   scroll-margin-top: 90px;
-  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 .tile h2 {
@@ -358,28 +615,55 @@ header a {
   font-size: 22px;
 }
 
-.tile p {
+/* :where() keeps this weak, so a class on a paragraph can set its own margin. */
+:where(.tile) p {
   margin: 0;
   color: var(--text-muted);
   line-height: 1.65;
+  text-wrap: pretty;
 }
 
-/* Small uppercase label at the top of a tile. */
+/* Heading that sits on the page between two groups of tiles. */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 20px 0 0;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 28px;
+  scroll-margin-top: 90px;
+}
+
+.head-work {
+  grid-area: work;
+  align-self: end;
+  padding-bottom: 4px;
+}
+
+.head-also {
+  grid-area: also;
+  margin-top: 48px;
+}
+
+.head-small {
+  grid-area: small;
+  margin-top: 48px;
+}
+
+/* Small label at the top of a tile. */
 .tile-label {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 14px 0;
-  font-size: 12px;
+  margin: 0 0 12px 0;
+  font-size: var(--fs-small);
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-subtle);
-}
-
-.tile-label svg {
-  width: 15px;
-  height: 15px;
 }
 
 /* Tiles that are a single link: lift and glow on hover. */
@@ -403,7 +687,7 @@ a.tile:hover {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--btn2-line);
   color: var(--text-subtle);
   transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
@@ -413,49 +697,143 @@ a.tile:hover {
   height: 16px;
 }
 
-a.tile:hover .tile-arrow {
+a.tile:hover .tile-arrow,
+.index-list a:hover .tile-arrow {
   transform: rotate(45deg);
   color: var(--accent);
   border-color: var(--accent);
+}
+
+/* ---------- Project colours ----------
+   Add one of these to a tile or band to give it the project's look.
+   --c is the project's label colour. */
+.t-gg {
+  --c: var(--gg);
+  color: var(--gg-text);
+  border-color: var(--gg-line);
+  background: radial-gradient(60% 120% at 85% 0%, #1a1f57 0%, transparent 60%),
+    radial-gradient(50% 90% at 0% 100%, #0e3540 0%, transparent 60%),
+    var(--gg-bg);
+}
+
+.t-kh {
+  --c: var(--kh);
+  --text-subtle: var(--text-on-tint);
+  border-color: var(--kh-line);
+  background: linear-gradient(165deg, var(--kh-bg1), var(--kh-bg2));
+}
+
+.t-pg {
+  --c: var(--pg);
+  --text-subtle: var(--text-on-tint);
+  border-color: var(--pg-line);
+  background: linear-gradient(165deg, var(--pg-bg1), var(--pg-bg2));
+}
+
+/* The Giggaboo tile is dark in both themes, so its text and buttons are too. */
+.t-gg h2,
+.t-gg h3 {
+  color: var(--gg-text);
+}
+
+.t-gg p {
+  color: var(--gg-muted);
+}
+
+.t-gg a:focus-visible,
+.t-gg button:focus-visible {
+  outline-color: var(--gg);
+}
+
+.t-gg .btn {
+  color: var(--gg-text);
+  background-color: transparent;
+  border-color: #3b4478;
+}
+
+.t-gg .btn:hover {
+  background-color: #161b3d;
+}
+
+/* Keeps its width when "Pick one for me" turns into a short game name, so
+   "Play Giggaboo" next to it stays where it was. */
+.t-gg [data-pick] {
+  justify-content: center;
+  min-width: 153px;
+}
+
+.t-gg .btn-primary {
+  color: var(--gg-bg);
+  background-color: var(--gg-text);
+  border-color: var(--gg-text);
+}
+
+.t-gg .btn-primary:hover {
+  background-color: var(--gg);
+  border-color: var(--gg);
+}
+
+.t-gg .kicker,
+.t-gg .text-link,
+.t-kh .text-link,
+.t-pg .text-link {
+  color: var(--c);
+}
+
+/* App icon and a short label above a project's name. */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--c, var(--text-subtle));
+  text-wrap: balance;  /* breaks before "updated", not in front of the date */
+}
+
+/* The date stays in one piece when the label needs two lines. */
+.kicker time {
+  white-space: nowrap;
+}
+
+.kicker img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
 }
 
 /* ---------- Intro ---------- */
 .tile-intro {
   grid-area: intro;
   justify-content: center;
-  padding: 40px;
+  min-height: 340px;
+  padding: 36px 40px;
   background-image: radial-gradient(130% 140% at 0% 0%, var(--glow), transparent 55%);
 }
 
 .role-pill {
-  display: inline-flex;
   align-self: flex-start;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 22px 0;
-  padding: 6px 12px 6px 10px;
+  margin: 0 0 18px 0;
+  padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background-color: var(--bg);
   font-size: 13px;
   font-weight: 500;
-  color: var(--text-muted);
-}
-
-.role-pill::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+  line-height: 1.5;
 }
 
 .tile-intro h1 {
-  margin: 0 0 16px 0;
-  font-size: clamp(38px, 5.2vw, 60px);
+  margin: 0 0 14px 0;
+  font-size: var(--fs-hero);
   line-height: 1.04;
   letter-spacing: -0.035em;
+}
+
+/* First name, last name and full stop stay on one line where they fit. */
+.full-name {
+  display: inline-block;
 }
 
 .name-link {
@@ -470,88 +848,617 @@ a.tile:hover .tile-arrow {
   text-decoration: underline;
 }
 
+.name-link:focus-visible {
+  outline-offset: 1px;  /* clear of the full stop after it */
+}
+
 .tile-intro .lead {
-  max-width: 560px;
-  font-size: 18px;
+  max-width: 34em;
+  font-size: var(--fs-lead);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
-/* ---------- Photo ---------- */
-.tile-photo {
+/* ---------- Portrait ----------
+   A cut-out with no card of its own. The bottom margin covers the grid gap and
+   the border of the next tile, so the hand rests on that tile's top edge. */
+.portrait {
   grid-area: photo;
-  padding: 0;
-  min-height: 420px;
-  /* No card: the illustration melts into the page instead. */
-  border-color: transparent;
-  background: radial-gradient(70% 50% at 50% 45%, var(--glow), transparent 75%);
-  box-shadow: none;
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  min-width: 0;
+  margin-bottom: -17px;
+  pointer-events: none;
 }
 
-.tile-photo img {
+.portrait::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 25%;
-  transition: transform 0.6s ease;
-  /* Fade every edge (most at the bottom) into the page background. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%),
-    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
-    linear-gradient(to bottom, transparent, #000 12%);
-  -webkit-mask-composite: source-in, source-in;
-  mask-image: linear-gradient(to bottom, #000 55%, transparent 98%),
-    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
-    linear-gradient(to bottom, transparent, #000 12%);
-  mask-composite: intersect;
+  inset: 4% -4% 0;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--halo), transparent);
 }
 
-.tile-photo:hover img {
-  transform: scale(1.03);
+.portrait img {
+  color: transparent; /* if the picture fails, its description would cover the text */
+  display: block;
+  width: 116%;
+  max-width: none;
+  height: auto;
+  margin-left: -14%;
+  transform: translateX(-14px);
+  /* Softens the left edge, where the sleeve is cut off. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%);
+  mask-image: linear-gradient(to right, transparent, #000 2.5%);
 }
 
-/* ---------- Connect ---------- */
-.tile-social {
-  grid-area: social;
+/* ---------- The three project tiles ---------- */
+.lead-text {
+  padding-bottom: 22px;
 }
 
-.social-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+.lead-tile h3 {
+  margin: 0;
+  font-size: var(--fs-project);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* A project's name opens its page. */
+.title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.title-link:hover,
+.title-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.lead-tile .say {
+  max-width: 38em;
+  margin-top: 10px;
+  font-size: 17px;
+}
+
+.lead-tile .actions {
+  margin-top: 18px;
+}
+
+/* One quiet line: what it is made with, and the link to the full story. */
+.made-with {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  margin-top: 8px;
+  font-size: var(--fs-small);
+}
+
+.made-with .text-link {
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+/* A link inside the sentence: underlined, so it doesn't look like the next one. */
+.made-with .in-line {
+  color: var(--c);
+  text-underline-offset: 3px;
+}
+
+/* Kharcha and Pigeon: a picture with a small working card in front. Both
+   pictures run 8px past the tile's edge, so no gap opens when they move up on
+   hover. */
+.kh-stage,
+.pg-stage {
+  position: relative;
+  height: 340px;
   margin-top: auto;
 }
 
-.social-grid a {
+.demo-card {
+  position: absolute;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--btn2-line);
+  background-color: var(--card);
+  box-shadow: 0 18px 40px -18px rgba(12, 20, 50, 0.4);
+}
+
+.demo-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-subtle);
+}
+
+.demo-card button {
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--btn2-line);
+  font: 600 13px/1 var(--font-body);
+  white-space: nowrap;
+  color: var(--text);
+  background-color: var(--key-bg);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.demo-card button:hover {
+  border-color: var(--c);
+}
+
+/* ---------- Giggaboo: the wall of games ---------- */
+.bento .t-gg {
+  grid-area: gg;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 22px 24px;
+  padding-bottom: 24px;
+}
+
+.bento .t-gg .lead-text {
+  padding-bottom: 0;
+}
+
+.wordmark span {
+  color: var(--letter);
+}
+
+.wall {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 10px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wall a {
+  position: relative;
+  display: block;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  color: var(--gg-muted);
+  transition: color 0.2s ease;
+}
+
+.wall img,
+.add-box {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  margin-bottom: 4px;
+  transition: transform 0.2s var(--ease), filter 0.2s ease;
+}
+
+.wall a:hover,
+.wall a:focus-visible,
+.wall .lit a {
+  color: #ffffff;
+}
+
+.wall a:hover img,
+.wall .lit img {
+  transform: translateY(-3px) scale(1.12);
+  filter: drop-shadow(0 0 10px rgba(143, 240, 226, 0.55));
+}
+
+/* A small badge on the corner of the picture, so long names keep their line. */
+.wall .new {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  z-index: 1;
+  padding: 0 6px;
+  border-radius: 999px;
+  font: 700 11px/16px var(--font-body);
+  color: var(--gg-bg);
+  background-color: var(--gg);
+}
+
+/* With the keyboard the picture stays in place, or it would cover its outline. */
+.wall a:focus-visible img {
+  transform: none;
+}
+
+.add-box {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed #59629c;
+  border-radius: 6px;
+}
+
+.add-box svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wall .add a:hover .add-box {
+  border-color: var(--gg);
+}
+
+/* "Skip the 43 games": a .skip-link at the bottom of the tile. */
+.skip-wall {
+  position: absolute;
+  top: auto;
+  bottom: 14px;
+  left: 50%;
+  z-index: 2;
+  color: var(--gg-bg);
+  background-color: var(--gg-text);
+  transform: translateX(-50%);
+}
+
+/* ---------- Kharcha: money left today ---------- */
+.bento .t-kh {
+  grid-area: kh;
+  padding-bottom: 0;
+}
+
+.kh-phone {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: -8px;
+  width: 200px;
+  overflow: hidden;
+  border: 7px solid var(--bezel);
+  border-bottom: 0;
+  border-radius: 30px 30px 0 0;
+  background-color: #ffffff;
+  box-shadow: 0 24px 50px -20px rgba(13, 40, 110, 0.45);
+}
+
+/* Starts at the Spent / Received / Moved tabs, below the dimmed part. */
+.kh-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -38.5%;
+}
+
+.kh-card {
+  left: 0;
+  width: 236px;
+}
+
+/* The card sets the height if someone's text settings make it taller. */
+@media (min-width: 621px) {
+  .t-kh .kh-stage {
+    display: grid;
+    align-items: end;
+    height: auto;
+    min-height: 340px;
+  }
+
+  .t-kh .kh-card {
+    position: relative;
+    bottom: auto;
+    z-index: 1;
+    margin-bottom: 24px;
+  }
+}
+
+.kh-left {
+  display: block;
+  font: 400 42px/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kh-meter {
+  height: 6px;
+  margin: 8px 0 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--border);
+}
+
+/* --spent is the share of the day's money already used (960 of 1361). */
+.kh-meter b {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: #1f6feb;
+  transform: scaleX(var(--spent, 0.705));
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+
+.kh-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.kh-keys button[aria-pressed="true"] {
+  color: #ffffff;
+  background-color: #1a56d6;
+  border-color: #1a56d6;
+}
+
+/* ---------- Pigeon: a request moving along ---------- */
+.bento .t-pg {
+  grid-area: pg;
+  padding-bottom: 0;
+}
+
+/* Shows the menu and the request list from the left part of the screenshot. */
+.pg-window {
+  position: absolute;
+  top: 0;
+  right: -36px;  /* past the tile's edge, like the bottom */
+  bottom: -8px;
+  left: 0;
+  overflow: hidden;
+  border: 1px solid var(--pg-line);
+  border-width: 1px 0 0 1px;
+  border-radius: 14px 0 0 0;
+  background-color: var(--card);
+  box-shadow: 0 24px 50px -20px rgba(6, 60, 52, 0.4);
+}
+
+.pg-window img {
+  display: block;
+  width: 936px;
+  max-width: none;
+  height: auto;
+}
+
+.pg-card {
+  right: 0;
+  bottom: 28px;
+  width: min(404px, 100%);
+}
+
+.pg-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  color: var(--text);
+}
+
+.pg-rail {
+  display: grid;
+  grid-template-columns: 1.2fr 1.1fr repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  list-style: none;
+  color: var(--text-subtle);
+}
+
+.pg-rail li::before {
+  content: "";
+  display: block;
+  height: 5px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  background-color: var(--border);
+  transition: background-color 0.3s ease;
+}
+
+.pg-rail li.done::before {
+  background-color: var(--pg);
+}
+
+.pg-rail li[aria-current] {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pg-foot {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background-color: var(--bg);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  gap: 12px;
+  margin-top: 12px;
 }
 
-.social-grid a:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
+.pg-foot button {
+  flex-shrink: 0;
+  color: var(--bg);
+  background-color: var(--pg);
 }
 
-.social-grid img {
+.pg-foot button,
+.pg-foot button:hover {
+  border-color: transparent;
+}
+
+.pg-foot button:hover {
+  background-color: color-mix(in srgb, var(--pg) 86%, var(--text));
+}
+
+/* ---------- Lately: a slim timeline ----------
+   Newest first. Each entry draws its own dot and a line that fades towards
+   the next one. at-gg, at-kh and at-pg give it the project's colour. */
+.tile-late {
+  grid-area: late;
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 18px;
+  margin: 28px 0 8px;
+}
+
+.tile-late h2 {
+  margin: 0;
+  line-height: 1;
+}
+
+.late-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.late-list li {
+  position: relative;
+  padding: 34px 28px 0 0;
+}
+
+.late-list li:last-child {
+  padding-right: 0;
+}
+
+.at-gg { --c: var(--gg-ink); }
+.at-kh { --c: var(--kh); }
+.at-pg { --c: var(--pg); }
+
+/* The line, then the dot on top of it. */
+.late-list li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, var(--c), color-mix(in srgb, var(--c) 12%, transparent));
+  transform-origin: 0 0;
+}
+
+.late-list li::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  box-sizing: border-box;
   width: 18px;
   height: 18px;
-  filter: var(--icon-filter);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background-color: var(--c);
+  box-shadow: 0 0 0 2px var(--c);
+  pointer-events: none;
+  transition: transform 0.2s var(--ease);
+}
+
+.late-list li:hover::after {
+  transform: scale(1.25);
+}
+
+.late-when {
+  font: 600 20px/1.35 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.late-when time {
+  margin-right: 4px;
+  color: var(--c);
+}
+
+.late-what {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.late-what .text-link {
+  margin: -3px 0;  /* takes back the padding, so the lines stay evenly spaced */
+  color: var(--c);
+  white-space: nowrap;
+}
+
+.late-what .text-link:focus-visible {
+  outline-offset: 1px;
+}
+
+/* The whole entry can be pressed, not only the words of the link. */
+.late-what .text-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Smaller projects: one row each ---------- */
+.tile-index {
+  grid-area: index;
+  padding: 12px 28px;
+}
+
+.index-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.index-list a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 2.4fr) minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 16px;
+  margin: 0 -8px;
+  padding: 14px 8px;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.index-list a:hover {
+  background-color: var(--bg-soft);
+}
+
+.index-text {
+  font-size: 15px;
+  text-wrap: balance;
+  color: var(--text-muted);
+}
+
+.index-text strong {
+  display: block;
+  font: 600 18px/1.4 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.index-tech {
+  font-size: var(--fs-small);
+  color: var(--text-subtle);
+}
+
+.index-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background-color: var(--chip-bg);
+  color: var(--chip-text);
+}
+
+.index-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.index-list .tile-arrow {
+  position: static;
 }
 
 /* ---------- Latest post ---------- */
@@ -559,280 +1466,285 @@ a.tile:hover .tile-arrow {
   grid-area: blog;
 }
 
-.tile-blog h3 {
-  margin: 0 0 10px 0;
+.tile-blog h2 {
+  margin-bottom: 10px;
   padding-right: 28px;
-  font-size: 19px;
-  line-height: 1.3;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .tile-blog .meta {
   margin-top: auto;
-  font-size: 14px;
+  font-size: var(--fs-small);
   color: var(--text-subtle);
 }
 
-/* ---------- Featured project ---------- */
-.tile-feature {
-  grid-area: zuzu;
-  gap: 18px;
-  padding: 14px 14px 26px;
+/* ---------- About, highlights, skills, education ----------
+   On the page itself, with a thin line over each row, like "In short" on the
+   project pages. "Lately" has no box either. */
+.tile-late,
+.tile-about,
+.tile-high,
+.tile-skills,
+.tile-edu {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
 }
 
-.feature-media {
-  display: block;
-  overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  aspect-ratio: 380 / 280;
-  background-color: #070914;
+.tile-about { grid-area: about; }
+.tile-high { grid-area: high; }
+.tile-skills { grid-area: skills; }
+.tile-edu { grid-area: edu; }
+
+.tile-about,
+.tile-skills {
+  margin-right: 32px;
 }
 
-.feature-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.feature-media:hover img {
-  transform: scale(1.03);
-}
-
-.feature-body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 0 12px;
-}
-
-.feature-body .tile-label {
-  margin: 0;
-  color: var(--accent);
-}
-
-.feature-body h2 {
-  margin: 0;
-  font-size: 32px;
-}
-
-.feature-body .actions {
-  margin-top: 6px;
-}
-
-/* ---------- About, skills, highlights, education ---------- */
-.tile-about {
-  grid-area: about;
+/* On the same line as "About me", which is larger. */
+.tile-high {
+  margin-top: 58px;
 }
 
 .tile-about p + p {
   margin-top: 12px;
 }
 
-.tile-about a {
+.tile-about a,
+.highlights a {
   color: var(--accent);
 }
 
-.tile-skills {
-  grid-area: skills;
-}
-
-.skill-rows {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-}
-
-.skill-row {
-  display: grid;
-  grid-template-columns: 96px 1fr;
-  align-items: center;
-  gap: 12px;
-}
-
-.skill-row dt {
-  font-size: 14px;
-  color: var(--text-subtle);
-}
-
-.skill-row dd {
-  margin: 0;
-}
-
-.tile-high {
-  grid-area: high;
-}
-
-.highlights {
-  display: grid;
-  gap: 14px;
+.highlights,
+.skill-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.highlights li,
+.skill-list div,
+.edu-item {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
 .highlights li {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
+  gap: 16px;
   color: var(--text-muted);
   line-height: 1.55;
 }
 
-.highlights a {
+.highlights span {
+  overflow-wrap: anywhere;  /* "learnGitBranching" with very large text */
+}
+
+.highlights svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
   color: var(--accent);
 }
 
-.hl-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background-color: var(--chip-bg);
-  color: var(--chip-text);
+/* With very large text the value moves below its label. */
+.skill-list div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
 }
 
-.hl-icon svg {
-  width: 18px;
-  height: 18px;
+.skill-list dt {
+  min-width: 104px;
+  font-size: 15px;
+  color: var(--text-subtle);
 }
 
-.tile-edu {
-  grid-area: edu;
+.skill-list dd {
+  flex: 1 1 min-content;
+  margin: 0;
+  font-weight: 500;
 }
 
 .edu-item {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px 16px;
   flex-wrap: wrap;
-  padding: 14px 0;
-  border-top: 1px solid var(--border);
-}
-
-.edu-item:first-of-type {
-  border-top: none;
-  padding-top: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
 }
 
 .edu-item h3 {
-  margin: 0 0 2px 0;
-  font-size: 17px;
+  margin: 0;
+  font-size: 16px;
 }
 
 .edu-item p {
   font-size: 15px;
+  line-height: 1.5;
 }
 
 .edu-item .when {
-  font-size: 14px;
+  font-size: var(--fs-small);
   color: var(--text-subtle);
   white-space: nowrap;
 }
 
-/* ---------- More projects strip ---------- */
-.tile-more {
-  grid-area: more;
-}
+@media (min-width: 621px) {
+  .tile-about {
+    margin-top: 56px;
+  }
 
-.tile-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 18px;
-}
+  .tile-about h2 {
+    margin-bottom: 18px;
+    font-size: 28px;
+    line-height: 33px;
+  }
 
-.tile-head h2 {
-  margin: 0;
-}
+  .tile-about p {
+    font-size: 19px;
+    line-height: 1.6;
+  }
 
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.text-link svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.2s ease;
-}
-
-.text-link:hover svg {
-  transform: translateX(3px);
-}
-
-.mini-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.mini {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 8px 8px 12px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background-color: var(--bg);
-  color: inherit;
-  text-decoration: none;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.mini:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-}
-
-.mini img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  margin-bottom: 8px;
-  border-radius: 12px;
-  object-fit: contain;
-  background-color: #ffffff;
-}
-
-.mini strong {
-  padding: 0 4px;
-  font-size: 15px;
-}
-
-.mini span {
-  padding: 0 4px;
-  font-size: 13px;
-  color: var(--text-subtle);
-}
-
-/* Tiles slide up one after another when the page loads. */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+  .tile-skills,
+  .tile-edu {
+    margin-block: 24px 56px;
   }
 }
 
-.bento > .tile:nth-child(2) { animation-delay: 0.05s; }
-.bento > .tile:nth-child(3) { animation-delay: 0.1s; }
-.bento > .tile:nth-child(4) { animation-delay: 0.15s; }
-.bento > .tile:nth-child(5) { animation-delay: 0.2s; }
-.bento > .tile:nth-child(6) { animation-delay: 0.25s; }
-.bento > .tile:nth-child(7) { animation-delay: 0.3s; }
-.bento > .tile:nth-child(8) { animation-delay: 0.35s; }
-.bento > .tile:nth-child(9) { animation-delay: 0.4s; }
-.bento > .tile:nth-child(n + 10) { animation-delay: 0.45s; }
+/* ---------- Contact ----------
+   The last tile, in the solid indigo of the blog's newest post. */
+.tile-contact {
+  --accent: #ffffff;
+  grid-area: contact;
+  border-color: transparent;
+  background-color: var(--ink-1);
+}
+
+.tile-contact h2 {
+  color: #ffffff;
+}
+
+.tile-contact p {
+  color: var(--ink-soft);
+}
+
+.contact-email {
+  align-self: flex-start;
+  margin: 12px 0 -2px;
+  padding: 2px 0;  /* tall enough to tap on phones, without moving the text */
+  font: 500 clamp(28px, 3.2vw, 40px)/1.35 var(--font-display);
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+
+.contact-email:hover {
+  text-decoration-thickness: 2px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: auto 0 0;
+  padding: 22px 0 0;
+  list-style: none;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.contact-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-links svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Movement on the home page ----------
+   Everything here plays once or on hover, and not at all when the visitor's
+   system asks for less motion. The .in-view class comes from home.js. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The wall lights up column by column. */
+  .wall li {
+    animation: light-up 0.5s var(--ease) backwards;
+  }
+
+  .wall li:nth-child(11n + 2) { animation-delay: 0.03s; }
+  .wall li:nth-child(11n + 3) { animation-delay: 0.06s; }
+  .wall li:nth-child(11n + 4) { animation-delay: 0.09s; }
+  .wall li:nth-child(11n + 5) { animation-delay: 0.12s; }
+  .wall li:nth-child(11n + 6) { animation-delay: 0.15s; }
+  .wall li:nth-child(11n + 7) { animation-delay: 0.18s; }
+  .wall li:nth-child(11n + 8) { animation-delay: 0.21s; }
+  .wall li:nth-child(11n + 9) { animation-delay: 0.24s; }
+  .wall li:nth-child(11n + 10) { animation-delay: 0.27s; }
+  .wall li:nth-child(11n) { animation-delay: 0.3s; }
+
+  /* Kharcha's meter and Pigeon's steps fill when their tile comes into view. */
+  .js .t-kh:not(.in-view) .kh-meter b {
+    transform: scaleX(0);
+  }
+
+  .js .t-pg:not(.in-view) .pg-rail li.done::before {
+    background-color: var(--border);
+  }
+
+  .pg-rail li:nth-child(2)::before { transition-delay: 0.12s; }
+  .pg-rail li:nth-child(3)::before { transition-delay: 0.24s; }
+  .pg-rail li:nth-child(4)::before { transition-delay: 0.36s; }
+
+  /* The timeline draws itself from the newest entry on. */
+  .late-list li::before {
+    transition: transform 0.6s var(--ease);
+  }
+
+  .late-list li:nth-child(2)::before { transition-delay: 0.25s; }
+  .late-list li:nth-child(3)::before { transition-delay: 0.5s; }
+
+  .js .tile-late:not(.in-view) li::before {
+    transform: scale(0);
+  }
+
+  .kh-phone,
+  .pg-window {
+    transition: transform 0.5s var(--ease);
+  }
+
+  .t-kh:hover .kh-phone {
+    transform: translateY(-8px);
+  }
+
+  .t-pg:hover .pg-window {
+    transform: translate(-8px, -6px);
+  }
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0.35;
+  }
+}
 
 /* ---------- Resume download dialog ---------- */
 .resume-dialog {
@@ -845,6 +1757,11 @@ a.tile:hover .tile-arrow {
   background-image: radial-gradient(120% 70% at 0% 0%, var(--glow), transparent 60%);
   color: var(--text);
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
+}
+
+/* Browsers too old for <dialog> would show the form at the end of the page. */
+.resume-dialog:not([open]) {
+  display: none;
 }
 
 .resume-dialog[open] {
@@ -919,7 +1836,7 @@ a.tile:hover .tile-arrow {
 }
 
 .field span {
-  font-size: 14px;
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -935,11 +1852,11 @@ a.tile:hover .tile-arrow {
   width: 100%;
   padding: 11px 13px;
   border-radius: 12px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--text-subtle) 80%, transparent);
   background-color: var(--bg);
   color: var(--text);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;  /* any smaller and iPhones zoom in on tap */
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -956,8 +1873,14 @@ a.tile:hover .tile-arrow {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
+/* Browsers pick their own grey here, often too faint to read. */
+.field ::placeholder {
+  color: var(--text-subtle);
+  opacity: 1;
+}
+
 .field input:user-invalid {
-  border-color: #e5484d;
+  border-color: var(--bad);
 }
 
 .btn-block {
@@ -965,25 +1888,12 @@ a.tile:hover .tile-arrow {
   width: 100%;
   margin-top: 4px;
   padding: 13px 18px;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-button.btn {
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: wait;
-  transform: none;
 }
 
 .form-status {
   min-height: 1em;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-small);
   text-align: center;
   color: var(--text-subtle);
 }
@@ -1007,6 +1917,11 @@ button.btn {
 .resume-done .actions {
   justify-content: center;
   margin-top: 0;
+}
+
+/* Gets the focus when the form has been sent, so it is read out. */
+[data-resume-thanks]:focus {
+  outline: none;
 }
 
 .done-icon {
@@ -1033,20 +1948,88 @@ button.btn {
   .field-row {
     grid-template-columns: 1fr;
   }
+
+  /* Two short fields share a row, so the button shows without scrolling. */
+  .resume-form .field-row:nth-of-type(2) {
+    grid-template-columns: 1fr 1.3fr;
+    gap: 10px;
+  }
+
+  .field select {
+    padding-inline: 8px;
+  }
+
+  .resume-form {
+    gap: 12px;
+  }
+
+  .resume-form textarea {
+    min-height: 0;
+    height: 58px;
+  }
+}
+
+/* A phone held sideways: a smaller heading, so the form is seen to go on below. */
+@media (max-height: 480px) and (min-width: 521px) {
+  .resume-dialog {
+    padding-top: 20px;
+  }
+
+  .resume-dialog .tile-label {
+    display: none;
+  }
+
+  .resume-dialog h2 {
+    margin-bottom: 4px;
+    font-size: 24px;
+  }
+
+  .resume-dialog .dialog-lead {
+    margin-bottom: 14px;
+  }
+}
+
+/* The page behind the dialog stays put when you swipe on a phone. */
+@media (hover: none) {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
 }
 
 /* ---------- Footer ---------- */
 footer {
-  padding: 28px 20px;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 26px max(20px, calc((100% - var(--content)) / 2 + 20px));
   border-top: 1px solid var(--border);
+  font-size: var(--fs-small);
+  font-weight: 500;
   color: var(--text-subtle);
 }
 
 footer p {
   margin: 0;
-  font-size: 14px;
-  font-weight: 500;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.footer-links a {
+  padding: 4px 0;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* ---------- Tablets ---------- */
@@ -1055,28 +2038,108 @@ footer p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "intro  intro"
-      "photo  social"
-      "photo  blog"
-      "zuzu   zuzu"
+      "work   photo"
+      "mesh   mesh"
+      "rf     rf"
+      "bot    bot"
+      "also   also"
+      "gg     gg"
+      "kh     kh"
+      "pg     pg"
+      "late   late"
+      "small  small"
+      "index  index"
       "about  about"
-      "skills skills"
       "high   high"
-      "edu    edu"
-      "more   more";
+      "skills edu"
+      "blog   contact";
   }
 
-  .mini-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* The portrait moves into the intro tile's lower right corner. */
+  .tile-intro {
+    min-height: 0;
+    padding: 28px 290px 28px 28px;
   }
 
-  .social-grid {
-    grid-template-columns: 1fr 1fr;
+  .portrait {
+    margin-top: -190px;
+  }
+
+  .portrait img {
+    width: 300px;
+    margin-left: auto;
+  }
+
+  .bento .t-gg {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .bento .t-gg .actions {
+    margin-top: 0;
+  }
+
+  /* The wall becomes four rows that scroll sideways. */
+  .wall {
+    grid-template-columns: none;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 104px;
+    margin: 0 -28px;
+    padding: 6px 28px 14px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 28px;
+    scrollbar-width: thin;
+    scrollbar-color: #3b4478 transparent;
+  }
+
+  .wall li {
+    scroll-snap-align: start;
+  }
+
+  .bento .t-kh {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tile-late {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tile-about {
+    margin-right: 0;
+  }
+
+  .tile-high {
+    margin-top: 24px;
+  }
+
+  .tile-skills {
+    margin-right: 16px;
+  }
+
+  .skill-list dt {
+    min-width: 84px;
+  }
+
+  .contact-email {
+    font-size: clamp(15px, 2.5vw, 20px);
   }
 }
 
+/* ---------- Large phones and small tablets ---------- */
 @media (max-width: 760px) {
+  /* Only the menu row stays on screen while scrolling, to save space. */
   header {
+    top: -52px;
     padding: 12px 16px 10px;
+  }
+
+  /* Back in full while the name or the theme button has the keyboard focus. */
+  header:has(.name:focus-visible, .theme-toggle:focus-visible) {
+    top: 0;
   }
 
   /* Name and toggle on the first row, menu on the second. */
@@ -1102,28 +2165,90 @@ footer p {
     font-size: 14px;
   }
 
+  /* Inside the pill, because the row cuts off anything outside it. */
+  .nav-links a:focus-visible {
+    outline-offset: -3px;
+  }
+
   .nav-links::-webkit-scrollbar {
     display: none;
+  }
+
+  .tile,
+  .section-head h2 {
+    scroll-margin-top: 72px;
+  }
+
+  :where(a, button, input, [tabindex]) {
+    scroll-margin-top: 66px;
+  }
+
+  .role-pill {
+    font-size: 12px;
+  }
+
+  /* The timeline runs down the left side. */
+  .late-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .late-list li,
+  .late-list li:last-child {
+    padding: 0 0 22px 32px;
+  }
+
+  .late-list li:last-child {
+    padding-bottom: 0;
+  }
+
+  .late-list li::before {
+    top: 14px;
+    left: 10px;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--c), color-mix(in srgb, var(--c) 12%, transparent));
+  }
+
+  .late-list li:last-child::before {
+    height: calc(100% - 14px);
+  }
+
+  .late-list li::after {
+    top: 5px;
+  }
+
+  .kh-card {
+    width: 212px;
   }
 }
 
 /* ---------- Phones ---------- */
 @media (max-width: 620px) {
   .bento {
-    grid-template-columns: minmax(0, 1fr);
+    /* One column, except that the first heading shares its row with the portrait.
+       With larger text the heading gets more room and the portrait shrinks. */
+    grid-template-columns: minmax(min-content, max(100% - 230px, 130px)) minmax(0, 1fr);
     grid-template-areas:
-      "intro"
-      "photo"
-      "zuzu"
-      "about"
-      "skills"
-      "high"
-      "social"
-      "blog"
-      "edu"
-      "more";
-    gap: 12px;
-    padding: 16px 16px 56px;
+      "intro intro"
+      "work photo"
+      "mesh mesh"
+      "rf rf"
+      "bot bot"
+      "also also"
+      "gg gg"
+      "kh kh"
+      "pg pg"
+      "late late"
+      "small small"
+      "index index"
+      "about about"
+      "high high"
+      "skills skills"
+      "edu edu"
+      "blog blog"
+      "contact contact";
+    gap: 12px 0;
+    padding: 12px 12px 48px;
   }
 
   .tile {
@@ -1131,44 +2256,302 @@ footer p {
   }
 
   .tile-intro {
-    padding: 28px 22px;
+    padding: 26px 22px;
   }
 
-  .tile-intro .lead {
-    font-size: 17px;
-  }
-
-  .role-pill {
-    margin-bottom: 18px;
-    padding: 5px 10px 5px 8px;
-    font-size: 11.5px;
-    white-space: nowrap;
-  }
-
-  .tile-photo {
-    min-height: 0;
-    aspect-ratio: 4 / 5;
-    max-height: 480px;
-  }
-
-  .tile-feature {
-    padding: 10px 10px 22px;
-  }
-
-  .feature-body {
+  /* Everything that sits on the page, headings too, starts on one line,
+     10px in from the tiles, as on the project pages. */
+  .tile-late,
+  .tile-about,
+  .tile-high,
+  .tile-skills,
+  .tile-edu {
+    margin: 20px 0 0;
     padding: 0 10px;
   }
 
-  .skill-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
+  .section-head {
+    column-gap: 12px;
+    padding-left: 10px;
   }
 
-  .mini-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* As large as "Smaller projects" above it, like on wide screens. */
+  .tile-about h2 {
+    font-size: 28px;
+  }
+
+  .tile-edu {
+    margin-bottom: 20px;
+  }
+
+  .head-also,
+  .head-small {
+    margin-top: 32px;
+  }
+
+  .role-pill {
+    margin-bottom: 16px;
+    padding: 5px 10px;
+  }
+
+  /* The portrait leans on the drone tile here too, in the space the stacked
+     buttons and the narrow heading leave free. It must stay below the text of
+     the intro: about 230px is the most that fits. He is as tall as he is wide,
+     so whatever his size, all but 90px of him reaches up into the intro. */
+  .portrait {
+    --size: min(216px, 100% - 14px);
+    justify-self: end;
+    width: var(--size);
+    margin: calc(90px - var(--size)) 6px -13px 0;
+  }
+
+  .portrait img {
+    width: 100%;
+    margin: 0;
+    transform: none;
+  }
+
+  .head-work {
+    margin-top: 16px;
+  }
+
+  .head-work h2 {
+    line-height: 1.15;
+  }
+
+  .tile-intro .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tile-intro .btn svg {
+    display: none;
+  }
+
+  .wall {
+    grid-template-rows: repeat(3, auto);
+    grid-auto-columns: 100px;
+    margin: 0 -22px;
+    padding: 6px 22px 14px;
+    scroll-padding: 22px;
+  }
+
+  /* 43 games leave two free cells in the last column of three rows. */
+  .wall .add {
+    grid-row: span 2;
+  }
+
+  .wall .add a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .add-box {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+
+  .bento .t-kh {
+    display: flex;
+    gap: 0;
+  }
+
+  /* The card sets the height if someone's text settings make it taller. */
+  .t-kh .kh-stage {
+    display: grid;
+    align-items: end;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    min-height: 330px;
+    margin: 0 auto;
+  }
+
+  .kh-phone {
+    right: -6px;
+    width: 180px;
+  }
+
+  .demo-card {
+    bottom: 18px;
+    padding: 14px;
+  }
+
+  .t-kh .kh-card {
+    position: relative;
+    bottom: auto;
+    z-index: 1;
+    margin-bottom: 18px;
+  }
+
+  /* The step names stay for screen readers; the current one is written below. */
+  .pg-rail li::before {
+    margin: 0;
+  }
+
+  .pg-rail span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .tile-index {
+    padding: 8px 22px;
+  }
+
+  .index-list a {
+    grid-template-columns: 44px minmax(0, 1fr) 34px;
+  }
+
+  .index-tech {
+    display: none;
+  }
+
+  .contact-email {
+    font-size: clamp(16px, 5.2vw, 20px);
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
   }
 }
 
+/* A third of the next game shows at the edge, so it is clear the wall scrolls. */
+@media (min-width: 345px) and (max-width: 620px) {
+  .wall {
+    grid-auto-columns: 24vw;
+  }
+}
+
+/* Both Giggaboo buttons on one row, whatever game name the second one shows. */
+@media (max-width: 380px) {
+  .t-gg .btn {
+    padding-inline: 13px;
+  }
+
+  .t-gg [data-pick] {
+    min-width: 143px;
+  }
+}
+
+/* The job title needs two lines on the narrowest phones: keep its pill snug. */
+@media (max-width: 345px) {
+  .role-pill {
+    max-width: 172px;
+    border-radius: 20px;
+  }
+}
+
+/* ---------- Phones held sideways ----------
+   The header scrolls away and both main buttons fit. */
+@media (max-height: 480px) and (min-width: 621px) {
+  header {
+    position: relative;
+    top: 0;
+    padding-block: 8px;
+  }
+
+  .bento {
+    padding-top: 12px;
+  }
+
+  .tile-intro {
+    padding-top: 20px;
+  }
+}
+
+/* ---------- Touch screens ----------
+   They keep :hover after a tap, so nothing should stay moved. */
+@media (hover: none) {
+  .theme-toggle:hover,
+  .btn:hover,
+  a.tile:hover,
+  a.tile:hover .tile-arrow,
+  .index-list a:hover .tile-arrow,
+  .late-list li:hover::after,
+  .t-kh:hover .kh-phone,
+  .t-pg:hover .pg-window {
+    transform: none;
+  }
+
+  .theme-toggle:hover {
+    background-color: var(--surface);
+  }
+
+  .btn:hover {
+    background-color: var(--btn2-bg);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--text);
+    border-color: var(--text);
+  }
+
+  .t-gg .btn:hover {
+    background-color: transparent;
+  }
+
+  .t-gg .btn-primary:hover {
+    background-color: var(--gg-text);
+    border-color: var(--gg-text);
+  }
+}
+
+/* ---------- Browsers without color-mix(), such as Safari before 16.2 ---------- */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  .pg-foot button:hover {
+    background-color: var(--pg);
+  }
+
+  .late-list li::before {
+    background: var(--c);
+    opacity: 0.4;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    border: 1px solid var(--text-subtle);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+
+/* ---------- High contrast ----------
+   Windows replaces the colours: keep the marks that mean something. */
+@media (forced-colors: active) {
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: 3px solid Highlight;
+    outline-offset: 1px;
+  }
+
+  .kh-keys button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+
+  .kh-meter {
+    border: 1px solid CanvasText;
+  }
+
+  .kh-meter b,
+  .pg-rail li.done::before,
+  .late-list li::before,
+  .late-list li::after {
+    background: CanvasText;
+  }
+}
+
+/* ---------- Less motion, when the system asks for it ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1176,5 +2559,120 @@ footer p {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Printing, for every page ----------
+   White paper in the light colours, whatever the theme on the screen. The dark
+   boxes, bars and main buttons keep their backgrounds. */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --glow: transparent;
+    --dot: transparent;
+    --section-gap: 32px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  * {
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  /* A plain block: browsers split it over pages better than a flex box. */
+  body {
+    display: block;
+    min-height: 0;
+  }
+
+  .nav-links,
+  .theme-toggle,
+  .js-only,
+  .portrait,
+  .case-next {
+    display: none !important;
+  }
+
+  /* At the top of the first page only, not in the middle of a later one. */
+  header {
+    position: static;
+    padding-block: 0 10px;
+    break-after: avoid;
+  }
+
+  /* No empty space at the end: it could push a short page to the next sheet. */
+  #main {
+    padding-block: 12px 0;
+  }
+
+  footer {
+    margin-top: 16px;
+    padding-block: 12px 0;
+  }
+
+  /* Boxes, pictures and rows move to the next page in one piece. */
+  .tile,
+  .band,
+  .card,
+  .case-band,
+  .story-boxed,
+  .story-visual,
+  .case-facts > div,
+  .case-limits li,
+  .late-list li,
+  footer {
+    break-inside: avoid;
+  }
+
+  .section-head,
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  /* Home page */
+  .bento {
+    gap: 10px;
+  }
+
+  .tile-intro,
+  .bento .t-gg {
+    padding: 18px 28px;
+  }
+
+  .head-small,
+  .bento .tile-about,
+  .bento .tile-high,
+  .bento .tile-skills,
+  .bento .tile-edu {
+    margin-block: 16px;
+  }
+
+  /* All 43 games, not only the ones that fit on the screen. */
+  .wall {
+    grid-template: none / repeat(11, minmax(0, 1fr));
+    grid-auto-flow: row;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .wall .add {
+    grid-row: auto;
+  }
+
+  /* Projects page: smaller pictures, so each project fits on one page. */
+  .band .shots-games {
+    grid-template-columns: 4fr 1fr;
+  }
+
+  .band .shots-games figure:first-child {
+    grid-area: 1 / 1 / span 3;
+  }
+
+  .band .shots-phones {
+    grid-template-columns: repeat(2, 200px);
   }
 }

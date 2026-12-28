@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150"><rect x="1.5" y="1.5" width="297" height="147" rx="16" fill="#0a0f26" stroke="#9aa5ff" stroke-width="3"/>
+
+          <g fill="none" stroke="rgba(154,165,255,0.25)" stroke-width="1"><path d="M105 40 v90 M120 40 v90 M150 40 v90 M165 40 v90 M195 40 v90 M210 40 v90 M90 55 h135 M90 70 h135 M90 100 h135 M90 115 h135"/></g>
+          <rect x="90" y="25" width="135" height="105" fill="none" stroke="#9aa5ff" stroke-width="2.5" transform="translate(0 -0)"/>
+          <path d="M135 25 v105 M180 25 v105 M90 60 h135 M90 95 h135" stroke="#9aa5ff" stroke-width="2"/>
+          <g font-family="system-ui,sans-serif" font-size="16" font-weight="800" fill="#e8f0ff" text-anchor="middle">
+            <text x="105" y="48">5</text><text x="158" y="48">3</text><text x="203" y="83">7</text><text x="120" y="83">9</text><text x="165" y="118">1</text><text x="218" y="118" fill="#9aa5ff">4</text>
+          </g>
+        </svg>

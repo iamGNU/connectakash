@@ -1,103 +1,86 @@
+/* ==========================================================================
+   Blog: the post list (blog.html) and the posts themselves (blog/*.html).
+   Colours, sizes and buttons come from index.css.
+   ========================================================================== */
+
+/* ---------- The indigo box: the newest post in the list, and a post's title ---------- */
+.post-card:first-child,
+.post-header {
+    border: 0;
+    background-color: var(--ink-1);
+    /* Dots that fade in towards the right, over the colour. */
+    background-image: linear-gradient(100deg, var(--ink-1) 45%, transparent),
+        radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+        linear-gradient(120deg, var(--ink-1), var(--ink-2));
+    background-size: auto, 22px 22px, auto;
+}
+
+.post-card:first-child p,
+.post-card:first-child .post-meta,
+.post-header .post-meta {
+    color: var(--ink-soft);
+}
+
+.post-card:first-child .chips li,
+.post-header .chips li {
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(12, 12, 40, 0.25);
+    color: #ffffff;
+}
+
 /* ---------- Blog list (blog.html) ---------- */
 .blog {
-    padding: 44px 20px 72px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-content: start;
+    gap: 16px;
+    width: 100%;
+    max-width: var(--content);
+    margin: 0 auto;
+    padding: 24px 20px 72px;
+}
+
+.blog > * {
+    grid-column: 1 / -1;
+}
+
+/* The title and the newest post share the first row. */
+.blog > .blog-intro {
+    grid-column: span 5;
 }
 
 .blog-intro {
-    max-width: 760px;
-    margin: 0 auto 32px;
+    justify-content: center;
+    padding: 36px 40px;
+    background-image: radial-gradient(130% 140% at 0% 0%, var(--glow), transparent 55%);
 }
 
 .blog-intro h1 {
-    margin: 0 0 10px 0;
-    font-size: clamp(36px, 5vw, 52px);
-    line-height: 1.05;
+    margin: 0 0 14px 0;
+    font-size: var(--fs-hero);
+    line-height: 1.04;
     letter-spacing: -0.035em;
 }
 
-.blog-intro p {
-    margin: 0;
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--text-muted);
-}
-
-/* ---------- Subscribe box ---------- */
-.subscribe-box {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 24px;
-}
-
-.subscribe-box[hidden] {
-    display: none;
-}
-
-.subscribe-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 20px;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-    background-color: var(--text);
-    color: var(--bg);
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.subscribe-button:hover {
-    background-color: var(--accent);
-    color: #ffffff;
-    transform: translateY(-2px);
-}
-
-.subscribe-button svg {
-    width: 18px;
-    height: 18px;
+.blog-intro .blog-lead {
+    max-width: 30em;
+    font-size: var(--fs-lead);
 }
 
 .subscriber-count {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--fs-small);
     color: var(--text-subtle);
 }
 
-/* At the end of a post: a card with a short pitch. */
-.post-footer .subscribe-box {
-    align-items: center;
-    margin: 0 0 32px 0;
-    padding: 32px 24px;
-    text-align: center;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-    background-image: radial-gradient(120% 140% at 50% 0%, var(--glow), transparent 60%);
-    box-shadow: var(--shadow);
+.blog-intro .subscriber-count {
+    margin-top: 14px;
 }
 
-.post-footer .subscribe-box h2 {
-    margin: 0;
-    font-size: 22px;
-    color: var(--text);
-}
-
-.subscribe-pitch {
-    margin: 0;
-    line-height: 1.6;
-    color: var(--text-muted);
-}
-
+/* ---------- Posts ---------- */
+/* The list itself has no box, so its cards sit in the page's own grid. */
 .post-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0;
+    display: contents;
     list-style: none;
 }
 
@@ -105,8 +88,9 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    grid-column: span 6;
     gap: 10px;
-    padding: 26px;
+    padding: 28px;
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -119,11 +103,35 @@
     border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
 }
 
+/* An older post that would sit alone in its row gets the whole row. */
+.post-card:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+}
+
+/* A round arrow, like the one on the home page tiles. */
+.post-card::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 34px;
+    height: 34px;
+    background-color: var(--text-subtle);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='17' cy='17' r='16.5' stroke-opacity='.4'/%3E%3Cpath stroke-width='1.5' d='M12 22 22 12M13 12h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='17' cy='17' r='16.5' stroke-opacity='.4'/%3E%3Cpath stroke-width='1.5' d='M12 22 22 12M13 12h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.post-card:hover::before {
+    transform: rotate(45deg);
+    background-color: var(--accent);
+}
+
 .post-card h2 {
     margin: 0;
-    font-size: 1.4rem;
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: 22px;
+    line-height: 1.25;
+    text-wrap: balance;
 }
 
 /* The title link covers the whole card, so the card is one big click target. */
@@ -139,8 +147,13 @@
     border-radius: var(--radius);
 }
 
-.post-card h2 a:hover {
-    color: var(--accent);
+.post-card h2 a:focus-visible {
+    outline: none;
+}
+
+.post-card h2 a:focus-visible::after {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }
 
 .post-card p {
@@ -149,70 +162,280 @@
     color: var(--text-muted);
 }
 
-.post-meta {
-    font-size: 14px;
+.post-card .post-meta {
+    padding-right: 44px;
+    font-size: var(--fs-small);
     color: var(--text-subtle);
 }
 
-.blog-empty {
+/* Chips sit at the bottom, so cards next to each other line up. */
+.post-card .chips {
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+/* The newest post is wider and larger. */
+.post-card:first-child {
+    grid-column: span 7;
+    gap: 12px;
+    padding: 36px 40px;
+}
+
+.post-card:first-child h2 {
+    margin-top: auto;
+    font-size: var(--fs-project);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.post-card:first-child p {
+    max-width: 34em;
+    font-size: var(--fs-lead);
+}
+
+.post-card:first-child .chips {
+    margin-top: 0;
+}
+
+.post-card:first-child .post-meta {
+    font-size: 15px;
+}
+
+.post-card:first-child h2 a {
+    color: #ffffff;
+}
+
+.post-card:first-child::before {
+    top: 32px;
+    right: 32px;
+    background-color: #ffffff;
+}
+
+.post-list .blog-empty {
+    grid-column: span 7;
+    align-self: center;
+    padding: 48px 20px;
     text-align: center;
     color: var(--text-subtle);
 }
 
+/* ---------- What I'm building (below the posts) ---------- */
+.blog-building {
+    margin-top: 20px;
+}
+
+.building-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin: 0 0 16px;
+}
+
+.building-head h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.building-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.building {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 285px;
+    padding: 22px 22px 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.building:hover {
+    transform: translateY(-3px);
+}
+
+.building-text {
+    display: grid;
+    gap: 2px;
+}
+
+.building-text strong {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: -0.02em;
+}
+
+.building-text span {
+    font-size: 15px;
+    text-wrap: balance;
+    color: var(--text-muted);
+}
+
+/* Each picture is cut off by the bottom of its tile. */
+.building-shot {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+}
+
+.building-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+}
+
+.building-gg {
+    border-color: var(--gg-line);
+    background-color: var(--gg-bg);
+}
+
+.building-gg .building-shot {
+    border-color: var(--gg-line);
+}
+
+.building-gg strong {
+    color: var(--gg-text);
+}
+
+.building-gg .building-text span {
+    color: var(--gg-muted);
+}
+
+.building-kh {
+    border-color: var(--kh-line);
+    background-image: linear-gradient(160deg, var(--kh-bg1), var(--kh-bg2));
+}
+
+.building-kh .building-shot {
+    align-self: center;
+    width: min(200px, 100%);
+    border: 6px solid var(--bezel);
+    border-bottom: 0;
+    border-radius: 26px 26px 0 0;
+}
+
+.building-pg {
+    border-color: var(--pg-line);
+    background-image: linear-gradient(160deg, var(--pg-bg1), var(--pg-bg2));
+}
+
+/* The window runs off the right side, so its text stays large enough to read. */
+.building-pg .building-shot {
+    margin-right: -22px;
+    border-color: var(--pg-line);
+    border-right: 0;
+    border-radius: 14px 0 0 0;
+}
+
+.building-pg .building-shot img {
+    width: 640px;
+    max-width: none;
+}
+
 /* ---------- Single post (blog/*.html) ---------- */
 .post {
-    max-width: 720px;
+    --measure: 640px;   /* about 70 letters a line */
+    max-width: var(--content);
     margin: 0 auto;
-    padding: 44px 20px 72px;
+    padding: 24px 20px 72px;
+}
+
+/* The title block is as wide as the home page, but its text lines up with the post below. */
+.post-header {
+    padding: 32px max(40px, calc((100% - var(--measure)) / 2)) 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.post-header h1 {
+    margin: 0 0 16px 0;
+    font-size: clamp(34px, 4.6vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: #ffffff;
+    text-wrap: balance;
+}
+
+.post-header .post-meta {
+    margin: 0 0 18px 0;
+    font-size: 15px;
+    text-wrap: balance;
+}
+
+.post-meta time {
+    white-space: nowrap;
 }
 
 .back-link {
     display: inline-block;
-    margin-bottom: 28px;
+    padding: 4px 0;
     font-weight: 600;
     text-decoration: none;
     color: var(--accent);
 }
 
 .back-link:hover {
-    color: var(--accent-strong);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-.post-header {
-    margin-bottom: 32px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--border);
-}
-
-.post-header h1 {
-    font-size: clamp(32px, 5vw, 46px);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    margin: 0 0 14px 0;
-}
-
-.post-header .post-meta {
-    margin: 0 0 16px 0;
+.post-header .back-link {
+    margin-bottom: 28px;
     font-size: 15px;
+    color: #ffffff;
+}
+
+.post-header .back-link:focus-visible {
+    outline-color: #ffffff;
+}
+
+.post-body,
+.post-footer {
+    max-width: var(--measure);
+    margin: 0 auto;
 }
 
 .post-body {
+    padding-top: 40px;
     font-size: 18px;
-    line-height: 1.8;
+    line-height: 1.75;
     color: var(--text-muted);
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+}
+
+/* The opening paragraph is a little larger. */
+.post-body > p:first-child {
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--text);
 }
 
 .post-body h2 {
-    font-size: 26px;
-    line-height: 1.3;
-    margin: 40px 0 12px;
-    color: var(--text);
+    margin: 44px 0 12px;
+    font-size: 28px;
+    line-height: 1.25;
 }
 
 .post-body h3 {
-    font-size: 21px;
     margin: 32px 0 8px;
-    color: var(--text);
+    font-size: 21px;
 }
 
 .post-body p,
@@ -223,15 +446,21 @@
 
 .post-body ul,
 .post-body ol {
-    padding-left: 24px;
+    padding-left: 22px;
 }
 
 .post-body li {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+
+.post-body li::marker {
+    color: var(--accent);
 }
 
 .post-body a {
     color: var(--accent);
+    text-underline-offset: 3px;
 }
 
 .post-body strong {
@@ -241,15 +470,24 @@
 .post-body img {
     display: block;
     margin: 28px auto;
-    border-radius: 12px;
+    border-radius: 16px;
 }
 
 .post-body blockquote {
-    margin: 0 0 20px 0;
-    padding: 4px 0 4px 20px;
-    border-left: 3px solid var(--accent);
-    color: var(--text-subtle);
-    font-style: italic;
+    margin: 32px 0;
+    padding: 4px 0 4px 24px;
+    border-left: 4px solid var(--accent);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    text-wrap: balance;
+}
+
+.post-body blockquote p:last-child {
+    margin-bottom: 0;
 }
 
 .post-body code {
@@ -265,7 +503,7 @@
     margin: 0 0 20px 0;
     padding: 18px 20px;
     overflow-x: auto;
-    border-radius: 12px;
+    border-radius: 16px;
     border: 1px solid var(--border);
     background-color: var(--bg-soft);
     line-height: 1.6;
@@ -278,26 +516,242 @@
     font-size: 15px;
 }
 
+/* Tables scroll sideways on small screens instead of squashing. */
+.post-body table {
+    display: block;
+    max-width: 100%;
+    margin: 0 0 1.4em 0;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.post-body th,
+.post-body td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.post-body th {
+    background-color: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.post-body hr {
+    margin: 2.2em 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+/* ---------- After a post ---------- */
 .post-footer {
+    display: grid;
+    gap: 24px;
     margin-top: 48px;
+}
+
+.post-footer .back-link {
+    justify-self: start;
+}
+
+/* A card with a short pitch, shown by blog.js. */
+.subscribe-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    background-image: radial-gradient(120% 140% at 50% 0%, var(--glow), transparent 60%);
+    box-shadow: var(--shadow);
+}
+
+.subscribe-box[hidden] {
+    display: none;
+}
+
+.subscribe-box h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.subscribe-pitch {
+    margin: 0 0 8px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 18px;
     padding-top: 24px;
     border-top: 1px solid var(--border);
 }
 
-@media (max-width: 480px) {
-    .blog-intro h1 {
-        font-size: 30px;
+.post-author img {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+}
+
+.post-author p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.post-author strong {
+    color: var(--text);
+}
+
+.post-author a {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--accent);
+    text-underline-offset: 3px;
+}
+
+/* ---------- Comments (Cusdis, set up in comments.js) ---------- */
+.comments {
+    padding: 28px 24px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.comments h2 {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+}
+
+.comments-note {
+    margin: 0 0 18px 0;
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    color: var(--text-subtle);
+}
+
+#cusdis_thread {
+    min-height: 120px;
+}
+
+#cusdis_thread iframe {
+    display: block;
+    color-scheme: normal;
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 960px) {
+    .blog > .blog-intro,
+    .post-card:first-child,
+    .post-list .blog-empty {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 620px) {
+    .blog {
+        gap: 12px;
+        padding: 12px 12px 48px;
     }
 
-    .post-header h1 {
-        font-size: 30px;
+    .blog-intro,
+    .post-card:first-child {
+        padding: 28px 22px;
     }
 
-    .post-body {
-        font-size: 17px;
+    .post-card:first-child::before {
+        top: 20px;
+        right: 20px;
     }
 
     .post-card {
-        padding: 20px;
+        grid-column: 1 / -1;
+        padding: 22px;
+    }
+
+    .building-head {
+        column-gap: 12px;
+        padding-left: 10px;
+    }
+
+    .building-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .post {
+        padding: 12px 12px 48px;
+    }
+
+    .post-header {
+        padding: 24px 22px 28px;
+    }
+
+    .post-header .back-link {
+        margin-bottom: 20px;
+    }
+
+    .post-body,
+    .post-footer {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    .post-body {
+        padding-top: 28px;
+        font-size: 17px;
+    }
+
+    .post-body > p:first-child {
+        font-size: 19px;
+    }
+
+    .post-body h2 {
+        margin-top: 36px;
+        font-size: 25px;
+    }
+
+    .post-body blockquote {
+        margin: 28px 0;
+        padding-left: 18px;
+        font-size: 21px;
+    }
+
+    /* A wide table scrolls before its columns get too narrow to read. */
+    .post-body th,
+    .post-body td {
+        min-width: 7em;
+    }
+}
+
+/* The author gets a line of their own, so no dot is left at the end of it. */
+@media (max-width: 460px) {
+    .post-header .by {
+        display: block;
+    }
+
+    .post-header .by span {
+        display: none;
+    }
+}
+
+/* ---------- Touch screens ---------- */
+@media (hover: none) {
+    /* The hover look would stay on after a tap. */
+    .post-card:hover,
+    .post-card:hover::before,
+    .building:hover {
+        transform: none;
     }
 }

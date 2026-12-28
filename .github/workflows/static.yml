@@ -37,6 +37,17 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      # Turns the Markdown posts in posts/ into blog pages, the post list,
+      # the home page's "Latest post" tile and feed.xml. Posts dated in the
+      # future appear on the first deploy on or after their date.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the blog
+        run: |
+          pip install -r tools/requirements.txt
+          python tools/build_blog.py
       # Writes subscribers.json for the blog's subscriber count.
       # Needs the KIT_API_KEY repository secret; without it (or if Kit is
       # unreachable) the count is simply hidden and the deploy carries on.

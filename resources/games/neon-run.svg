@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150"><rect x="1.5" y="1.5" width="297" height="147" rx="16" fill="#0a0f26" stroke="#ffcf3a" stroke-width="3"/>
+          <circle cx="250" cy="30" r="10" fill="#b98cff" opacity=".85"/><ellipse cx="250" cy="30" rx="19" ry="5" fill="none" stroke="#ffbef0" stroke-width="1.5" opacity=".7"/>
+          <path d="M60 150L138 52h24l78 98z" fill="#1d1544"/><path d="M60 150L138 52M240 150L162 52" fill="none" stroke="#c78cff" stroke-width="3"/>
+          <path d="M120 150l26-98M180 150l-26-98" fill="none" stroke="#f0e0ff" stroke-width="1.5" stroke-dasharray="8 7" opacity=".55"/>
+          <path d="M110 86h24M111 86v6M133 86v6" fill="none" stroke="#ffa53b" stroke-width="3"/><rect x="160" y="58" width="15" height="12" fill="#0b3a4a" stroke="#4ff0ff" stroke-width="1.5"/>
+          <g fill="#fff07a"><path transform="translate(150 66)" d="M0-5L1.4-1.9L4.8-1.5L2.2.7L2.9 4L0 2.3L-2.9 4L-2.2.7L-4.8-1.5L-1.4-1.9Z"/><path transform="translate(112 112) scale(1.4)" d="M0-5L1.4-1.9L4.8-1.5L2.2.7L2.9 4L0 2.3L-2.9 4L-2.2.7L-4.8-1.5L-1.4-1.9Z"/><path transform="translate(189 106) scale(1.6)" d="M0-5L1.4-1.9L4.8-1.5L2.2.7L2.9 4L0 2.3L-2.9 4L-2.2.7L-4.8-1.5L-1.4-1.9Z"/></g>
+          <circle cx="150" cy="112" r="25" fill="#ffcf3a" opacity=".22"/><path d="M144 126v12M156 126v12" stroke="#f0a020" stroke-width="5" stroke-linecap="round"/>
+          <path d="M134 106l-7-6 3 10zM166 106l7-6-3 10z" fill="#e8961c"/><circle cx="150" cy="111" r="16" fill="#ffcf3a"/>
+          <path d="M151 95q4-8-1-14" fill="none" stroke="#ffe9a8" stroke-width="2"/><circle cx="150" cy="80" r="3" fill="#ff9ee0"/>
+          <path d="M150 109c-2-3-6-1-5 2 1 2 5 5 5 5s4-3 5-5c1-3-3-5-5-2z" fill="#ff6fb0"/>
+        </svg>

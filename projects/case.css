@@ -1,0 +1,691 @@
+/* ==========================================================================
+   Shared layout for the three "How it's built" pages in /projects/.
+   Load it after index.css, which holds the colour, type and spacing tokens.
+   Anything only one page needs goes in a small <style> block on that page.
+
+   Page
+     .case-page           on <main id="main">, together with one colour class:
+     .case-giggaboo       sets --c (labels, links, marks) and the --band-*
+     .case-kharcha        colours for everything inside it. Also works on a
+     .case-pigeon         single element, like the "Next project" link.
+
+   Top band (first thing in <main>)
+     .case-band           text on the left, a real screen on the right
+       .case-band-text    .case-kicker (icon and label), h1, .case-say,
+                          .actions (from index.css), .case-note
+       .case-shots        the picture side. It sits on the bottom edge, so a
+                          tall picture can be cut off by the band.
+     .case-phone          dark phone frame around one <img>
+     .case-window         light frame for a desktop or game screenshot
+
+   How it works
+     .case-head           section heading with a short lead under it
+     .story               one decision. First child .story-text, then the picture.
+     .story-wide          heading left, words right, picture full width below
+     .story-split         words left, picture right
+     .story-flip          picture left, words right (the words still come first
+                          in the HTML and on phones)
+     .story-boxed         add to split or flip: the whole story in a tinted box
+     .story-text          h3, paragraphs, .story-source
+     .story-source        links to the exact files on GitHub
+     .panel               white card for a demo or a diagram
+     .tint                small box in the project's colours, for inside a panel
+     .caption             small text under a picture
+     .demo-keys           a row of .demo-key buttons. Add data-needs-js and
+                          hidden, and let the page's script show it.
+
+   End of page
+     .case-late           h2 and the .late-list timeline from index.css
+     .case-end            two columns: facts and limits
+     .case-facts          <dl> with one <div> per fact
+     .case-limits         plain list
+     .case-next           "Next project" link and "All projects"
+   ========================================================================== */
+
+/* ---------- One set of colours per project ---------- */
+.case-page {
+    width: 100%;
+    max-width: var(--content);
+    margin: 0 auto;
+    padding: 24px 20px 72px;
+}
+
+.case-page [hidden] {
+    display: none !important;
+}
+
+.case-kharcha {
+    --c: var(--kh);
+    --band-1: var(--kh-bg1);
+    --band-2: var(--kh-bg2);
+    --band-line: var(--kh-line);
+}
+
+.case-pigeon {
+    --c: var(--pg);
+    --band-1: var(--pg-bg1);
+    --band-2: var(--pg-bg2);
+    --band-line: var(--pg-line);
+}
+
+/* Giggaboo's neon only works on its own dark background. On the page itself
+   the marks use a pink that is dark enough to read in the light theme. */
+.case-giggaboo {
+    --c: var(--gg-ink);
+    --band-1: #12163f;
+    --band-2: var(--gg-bg);
+    --band-line: var(--gg-line);
+}
+
+/* Inside a Giggaboo box everything is light on dark, in both themes. */
+.case-giggaboo .case-band,
+.case-giggaboo .story-boxed,
+.case-giggaboo .tint,
+.next-link.case-giggaboo {
+    --c: var(--gg);
+    --text: var(--gg-text);
+    --text-muted: #d3d8f3;
+    --text-subtle: var(--gg-muted);
+    --surface: #11152f;
+    --bg: var(--gg-bg);
+    --bg-soft: #1a1f42;
+    --border: #353d70;
+    --card: #1a1f42;
+    --btn2-bg: var(--surface);
+    --btn2-bg-hover: var(--bg-soft);
+    --btn2-line: var(--border);
+    --key-bg: var(--bg);
+    color: var(--gg-text);
+}
+
+/* The large gap above every part of the page. Phones make --section-gap smaller. */
+.case-head,
+.story,
+.case-late,
+.case-end,
+.case-next {
+    margin-top: var(--section-gap);
+}
+
+/* Headings, at two sizes. */
+.case-head h2,
+.case-late h2,
+.case-end h2 {
+    margin: 0;
+    font-size: var(--fs-project);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.case-late h2,
+.case-end h2 {
+    margin-bottom: 20px;
+    font-size: clamp(24px, 2.5vw, 30px);
+}
+
+/* ---------- Top band ---------- */
+.case-band {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    padding: 44px 44px 0;
+    border: 1px solid var(--band-line);
+    border-radius: var(--radius);
+    background: linear-gradient(165deg, var(--band-1), var(--band-2));
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.case-band-text {
+    align-self: center;
+    padding-bottom: 44px;
+}
+
+.case-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--c);
+}
+
+/* Breaks before "updated" when it needs two lines, as on the home page. */
+.case-kicker span {
+    text-wrap: balance;
+}
+
+.case-kicker time {
+    white-space: nowrap;
+}
+
+.case-kicker img {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+}
+
+.case-band h1 {
+    margin: 0;
+    font-size: var(--fs-hero);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+}
+
+.case-say {
+    max-width: 26em;
+    margin: 14px 0 0 0;
+    font-size: clamp(18px, 1.7vw, 21px);
+    color: var(--text-muted);
+}
+
+.case-band .actions {
+    margin-top: 26px;
+}
+
+.case-note {
+    margin: 18px 0 0 0;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+}
+
+.case-shots {
+    position: relative;
+    align-self: end;
+    min-width: 0;
+}
+
+.case-phone {
+    margin: 0;
+    border: 7px solid var(--bezel);
+    border-radius: 32px;
+    background-color: var(--card);
+    box-shadow: 0 24px 50px -20px rgba(8, 20, 60, 0.45);
+    overflow: hidden;
+}
+
+.case-window {
+    margin: 0;
+    border: 1px solid var(--band-line);
+    border-radius: 14px;
+    background-color: var(--card);
+    box-shadow: 0 24px 50px -20px rgba(8, 30, 50, 0.4);
+    overflow: hidden;
+}
+
+.case-phone img,
+.case-window img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- How it works ---------- */
+.case-head,
+.case-late h2 {
+    scroll-margin-top: 90px;
+}
+
+.case-head p {
+    max-width: 34em;
+    margin: 14px 0 0 0;
+    font-size: clamp(18px, 1.7vw, 21px);
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.story {
+    display: grid;
+    gap: 28px 48px;
+}
+
+.case-head + .story {
+    margin-top: 56px;
+}
+
+.story-split,
+.story-wide > .story-text {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.story-flip {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.story-split,
+.story-flip {
+    align-items: center;
+}
+
+.story-flip > .story-text {
+    order: 1;
+}
+
+.story-wide > .story-text {
+    display: grid;
+    gap: 12px 48px;
+}
+
+.story-boxed {
+    padding: 40px 44px;
+    border: 1px solid var(--band-line);
+    border-radius: var(--radius);
+    background: linear-gradient(165deg, var(--band-1), var(--band-2));
+    box-shadow: var(--shadow);
+}
+
+/* No single words left over on the last line. */
+.case-page p,
+.case-page figcaption,
+.case-page dd,
+.case-page li {
+    text-wrap: pretty;
+}
+
+/* Grid children may shrink below the width of what is inside them. */
+.story > *,
+.story-text > * {
+    min-width: 0;
+}
+
+.story h3 {
+    margin: 0 0 14px 0;
+    font-size: clamp(24px, 2.5vw, 30px);
+    line-height: 1.18;
+    text-wrap: balance;
+}
+
+.story-text p {
+    max-width: 36em;
+    margin: 0 0 12px 0;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text-muted);
+}
+
+.story-text p:last-child {
+    margin-bottom: 0;
+}
+
+.story-text p.story-source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    font-size: 15px;
+}
+
+.story-source a,
+.case-limits a {
+    color: var(--c);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+.story-source a {
+    padding: 4px 0;
+}
+
+.story-source svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--c);
+}
+
+.story-visual {
+    margin: 0;
+}
+
+.panel {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.tint {
+    padding: 20px 22px;
+    border: 1px solid var(--band-line);
+    border-radius: 18px;
+    background: linear-gradient(165deg, var(--band-1), var(--band-2));
+}
+
+.caption {
+    margin: 14px 0 0 0;
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+/* ---------- Small buttons inside a demo ---------- */
+.demo-keys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.demo-key {
+    min-height: 40px;
+    padding: 8px 15px;
+    border: 1px solid var(--btn2-line);
+    border-radius: 999px;
+    background-color: var(--key-bg);
+    font: 600 14px/1.3 var(--font-body);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.demo-key:hover {
+    border-color: var(--c);
+}
+
+.demo-key[aria-pressed="true"] {
+    border-color: var(--text);
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+.case-page a:focus-visible,
+.case-page button:focus-visible {
+    outline-color: var(--c);
+}
+
+.case-page input:focus-visible {
+    outline: 3px solid var(--c);
+    outline-offset: 1px;
+}
+
+/* This ring sits on the page, where the colours of the box itself can be too pale. */
+.case-page .next-link:focus-visible {
+    outline-color: var(--accent);
+}
+
+/* High contrast colours chosen in the system: the pressed button still stands out. */
+@media (forced-colors: active) {
+    .demo-key[aria-pressed="true"] {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        background-color: Highlight;
+        color: HighlightText;
+    }
+}
+
+/* ---------- Lately ----------
+   The timeline itself (.late-list) is the home page's, from index.css. Here it
+   has four entries, sits on the page instead of a tile, and takes the
+   project's colour from --c. */
+.case-late .late-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* :where() keeps this weak, so .late-what keeps its own margin. */
+:where(.case-late) p {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+/* Small enough for a date and a two-word name on one line at 961px. */
+.case-late .late-when {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* A slimmer ring, so it stays clear of the line above. */
+.case-late .late-what .text-link:focus-visible {
+    outline-width: 2px;
+    outline-offset: 0;
+}
+
+/* Only entries with a link can be pressed, so only their dots react. */
+.case-late .late-list li:not(:has(a)):hover::after {
+    transform: none;
+}
+
+/* ---------- Facts, limits and the next project ---------- */
+.case-end {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 40px 48px;
+}
+
+.case-facts {
+    margin: 0;
+}
+
+.case-facts > div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 4px 20px;
+    padding: 13px 0;
+    border-top: 1px solid var(--border);
+}
+
+.case-facts dt {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-subtle);
+}
+
+.case-facts dd {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.case-limits {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.case-limits li {
+    position: relative;
+    padding-left: 22px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.case-limits li::before {
+    content: "";
+    position: absolute;
+    top: 0.75em;
+    left: 0;
+    width: 10px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--c);
+}
+
+.case-next {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+}
+
+.case-next .text-link {
+    padding: 6px 0;
+}
+
+.next-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 4px 20px;
+    align-items: center;
+    width: 100%;
+    padding: 26px 32px;
+    border: 1px solid var(--band-line);
+    border-radius: var(--radius);
+    background: linear-gradient(165deg, var(--band-1), var(--band-2));
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.next-link:hover {
+    transform: translateY(-3px);
+    border-color: var(--c);
+}
+
+.next-link > img {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+}
+
+.next-link small {
+    display: block;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--c);
+}
+
+.next-link strong {
+    display: block;
+    font: 700 28px/1.2 var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+.next-link span span {
+    color: var(--text-muted);
+}
+
+.next-link > svg {
+    width: 26px;
+    height: 26px;
+    color: var(--c);
+    transition: transform 0.25s ease;
+}
+
+.next-link:hover > svg {
+    transform: translateX(4px);
+}
+
+/* On a touch screen the hover look would stay after a tap. */
+@media (hover: none) {
+    .next-link:hover,
+    .next-link:hover > svg {
+        transform: none;
+    }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 960px) {
+    .case-band {
+        padding: 32px 32px 0;
+        gap: 24px;
+    }
+
+    .case-band-text {
+        padding-bottom: 32px;
+    }
+
+    .story-split,
+    .story-flip,
+    .story-wide > .story-text,
+    .case-end {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .story-flip > .story-text {
+        order: 0;
+    }
+
+    .story-wide > .story-text {
+        gap: 0;
+    }
+
+    .story-boxed {
+        padding: 32px;
+    }
+
+    .case-late .late-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 28px;
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 620px) {
+    .case-page {
+        --section-gap: 56px;
+        padding: 12px 12px 48px;
+    }
+
+    .case-band {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 26px 22px 0;
+    }
+
+    .case-band-text {
+        padding-bottom: 0;
+    }
+
+    .case-head + .story {
+        margin-top: 36px;
+    }
+
+    /* Text outside a card lines up with the text inside the band. */
+    .case-head,
+    .case-late,
+    .case-end,
+    .story:not(.story-boxed) > .story-text,
+    .story:not(.story-boxed) .caption {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    /* One entry per row, with the line down the left side. */
+    .case-late .late-list {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0;
+    }
+
+    .case-next .text-link {
+        margin-left: 10px;
+    }
+
+    .demo-key {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .story {
+        gap: 22px;
+    }
+
+    .story-boxed {
+        padding: 26px 22px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .case-facts > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .next-link {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding: 22px;
+        gap: 4px 16px;
+    }
+
+    .next-link > img {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+    }
+
+    .next-link > svg {
+        display: none;
+    }
+}
