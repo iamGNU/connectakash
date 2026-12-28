@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- New blog posts don't need a line here: robots.txt also points to feed.xml, which lists them. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://connectakash.com/</loc></url>
+  <url><loc>https://connectakash.com/project.html</loc></url>
+  <url><loc>https://connectakash.com/projects/giggaboo.html</loc></url>
+  <url><loc>https://connectakash.com/projects/kharcha.html</loc></url>
+  <url><loc>https://connectakash.com/projects/pigeon.html</loc></url>
+  <url><loc>https://connectakash.com/blog.html</loc></url>
+  <url><loc>https://connectakash.com/blog/hello-world.html</loc></url>
+  <url><loc>https://connectakash.com/coin_flip_game.html</loc></url>
+</urlset>

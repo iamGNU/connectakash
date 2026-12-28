@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+# Blank templates, not pages.
+Disallow: /tools/
+
+Sitemap: https://connectakash.com/sitemap.xml
+# The feed lists the newest 20 posts, so search engines find new ones on their own.
+Sitemap: https://connectakash.com/feed.xml

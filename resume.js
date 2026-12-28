@@ -21,11 +21,13 @@ const RESUME_FORM = {
 const RESUME_URL = "/resources/assetResume.pdf";
 const RESUME_FILENAME = "AkashAnand_Resume.pdf";
 const REMEMBER_KEY = "resume-requested";
+const LONGEST_WAIT = 4000; // milliseconds the download waits for Google Forms
 
 (function () {
     const triggers = document.querySelectorAll("[data-resume]");
     const dialog = document.getElementById("resume-dialog");
-    if (!triggers.length || !dialog) return;
+    // Browsers too old for <dialog> just download the file.
+    if (!triggers.length || !dialog || !dialog.showModal) return;
 
     const form = dialog.querySelector("form");
     const status = dialog.querySelector("[data-resume-status]");
@@ -33,6 +35,7 @@ const REMEMBER_KEY = "resume-requested";
     const formView = dialog.querySelector("[data-resume-form]");
     const doneView = dialog.querySelector("[data-resume-done]");
     const configured = Boolean(RESUME_FORM.GOOGLE_FORM_ID && RESUME_FORM.ENTRY.name && RESUME_FORM.ENTRY.email);
+    let openedAt = 0;
 
     function startDownload() {
         const link = document.createElement("a");
@@ -84,13 +87,28 @@ const REMEMBER_KEY = "resume-requested";
             showView(false);
             status.textContent = "";
             dialog.showModal();
-            form.querySelector("input").focus();
+            openedAt = performance.now();
+            // On touch screens this would bring up the keyboard over the form.
+            if (matchMedia("(hover: hover)").matches) form.querySelector("input").focus();
         });
     });
 
-    // Close with the X button or by clicking the dark backdrop.
+    // Close with the X button or by clicking the dark backdrop. The press must
+    // start there too: selecting text and letting go outside is not a click.
+    // The second press of a double click on "Download resume" doesn't count.
+    function onBackdrop(event) {
+        const box = dialog.getBoundingClientRect();
+        return event.target === dialog &&
+            (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom);
+    }
+
+    let pressedBackdrop = false;
+    dialog.addEventListener("pointerdown", (event) => {
+        pressedBackdrop = onBackdrop(event) && performance.now() - openedAt > 500;
+    });
+
     dialog.addEventListener("click", (event) => {
-        if (event.target === dialog || event.target.closest("[data-close]")) dialog.close();
+        if ((pressedBackdrop && onBackdrop(event)) || event.target.closest("[data-close]")) dialog.close();
     });
 
     dialog.querySelector("[data-download-again]").addEventListener("click", startDownload);
@@ -112,11 +130,13 @@ const REMEMBER_KEY = "resume-requested";
         try {
             // Google Forms doesn't allow reading the reply from another site
             // ("no-cors"), so a network error is the only failure we can see.
-            await fetch(`https://docs.google.com/forms/d/e/${RESUME_FORM.GOOGLE_FORM_ID}/formResponse`, {
+            const sent = fetch(`https://docs.google.com/forms/d/e/${RESUME_FORM.GOOGLE_FORM_ID}/formResponse`, {
                 method: "POST",
                 mode: "no-cors",
                 body,
             });
+            // On a slow connection the resume comes first; the details still go out after it.
+            await Promise.race([sent, new Promise((done) => setTimeout(done, LONGEST_WAIT))]);
         } catch (e) {
             // Offline or blocked: still give them the resume.
         }
@@ -126,6 +146,7 @@ const REMEMBER_KEY = "resume-requested";
         const name = (data.get("name") || "").toString().trim().split(/\s+/)[0];
         dialog.querySelector("[data-resume-name]").textContent = name ? `, ${name}` : "";
         showView(true);
+        dialog.querySelector("[data-resume-thanks]").focus();
         status.textContent = "";
         submit.disabled = false;
         form.reset();

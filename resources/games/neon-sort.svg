@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150"><rect x="1.5" y="1.5" width="297" height="147" rx="16" fill="#0a0f26" stroke="#e78bff" stroke-width="3"/>
+
+          <g fill="none" stroke="rgba(232,240,255,0.55)" stroke-width="2.2">
+            <path d="M80 30 v90 q0 12 14 12 q14 0 14 -12 v-90"/><path d="M128 30 v90 q0 12 14 12 q14 0 14 -12 v-90"/>
+            <path d="M176 30 v90 q0 12 14 12 q14 0 14 -12 v-90"/><path d="M224 30 v90 q0 12 14 12 q14 0 14 -12 v-90" stroke="#e78bff"/>
+          </g>
+          <g stroke-width="2">
+            <circle cx="94" cy="120" r="10" fill="rgba(231,139,255,0.35)" stroke="#e78bff"/><circle cx="94" cy="98" r="10" fill="rgba(93,255,158,0.3)" stroke="#5dff9e"/><circle cx="94" cy="76" r="10" fill="rgba(231,139,255,0.35)" stroke="#e78bff"/>
+            <circle cx="142" cy="120" r="10" fill="rgba(93,255,158,0.3)" stroke="#5dff9e"/><circle cx="142" cy="98" r="10" fill="rgba(255,209,102,0.3)" stroke="#ffd166"/>
+            <circle cx="190" cy="120" r="10" fill="rgba(255,209,102,0.3)" stroke="#ffd166"/>
+            <circle cx="238" cy="120" r="10" fill="rgba(231,139,255,0.35)" stroke="#e78bff"/><circle cx="238" cy="98" r="10" fill="rgba(231,139,255,0.35)" stroke="#e78bff"/>
+          </g>
+        </svg>

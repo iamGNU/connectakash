@@ -1,3 +1,10 @@
+/* ==========================================================================
+   Projects page.
+   Colours, type sizes and shared parts come from index.css: the header and
+   footer, .btn, .text-link, .kicker, .wordmark, and the project colours
+   .t-gg, .t-kh and .t-pg (--c is the project's label colour).
+   ========================================================================== */
+
 /* ---------- Page header (shared look with the blog) ---------- */
 .projects {
     width: 100%;
@@ -8,232 +15,824 @@
 
 .projects h1 {
     margin: 0 0 10px 0;
-    font-size: clamp(36px, 5vw, 52px);
-    line-height: 1.05;
+    font-size: var(--fs-hero);
+    line-height: 1.04;
     letter-spacing: -0.035em;
 }
 
 .page-sub {
-    max-width: 620px;
+    max-width: 36em;
     margin: 0 0 32px 0;
-    font-size: 18px;
+    font-size: var(--fs-lead);
     line-height: 1.6;
     color: var(--text-muted);
 }
 
-/* ---------- Project cards ---------- */
-.projects-container {
+/* ---------- Bands: one full-width panel for each main project ----------
+   The background and border colour come from .t-gg, .t-kh or .t-pg. */
+.band {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 32px;
+    margin-top: 16px;
+    padding: 36px;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    scroll-margin-top: 84px;
 }
 
-.project-card {
+/* ---------- Drones: dark in both themes, like the tile on the home page ---------- */
+.band-mesh {
+    --c: #43d3d6;
+    color: #effafa;
+    border-color: #14292c;
+    background: #04090a;
+}
+
+.band-mesh h2 {
+    color: #effafa;
+}
+
+.band-mesh .band-lead {
+    color: #a3bcbe;
+}
+
+.band-mesh .kicker {
+    color: var(--c);
+}
+
+.band-mesh .btn-primary {
+    color: #04090a;
+    background-color: #effafa;
+    border-color: #effafa;
+}
+
+.band-mesh .btn-primary:hover {
+    background-color: var(--c);
+    border-color: var(--c);
+}
+
+.band-mesh a:focus-visible {
+    outline-color: var(--c);
+}
+
+/* The picture runs to the band's right and bottom edges, and fades out above. */
+.band-mesh picture {
+    align-self: end;
+    margin: 0 -36px -36px -16px;
+}
+
+.band-mesh img {
+    display: block;
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%);
+    mask-image: linear-gradient(to bottom, transparent, #000 24%);
+}
+
+@media (min-width: 961px) {
+    /* The taller picture, as on phones: its labels stay readable here. */
+    .band-mesh picture {
+        justify-self: end;
+        width: 520px;
+        max-width: calc(100% + 36px);
+        margin: -36px -36px -36px 0;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 3%);
+        mask-image: linear-gradient(to right, transparent, #000 3%);
+    }
+}
+
+/* ---------- Papers ---------- */
+.papers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 16px 0 56px;
+}
+
+.paper {
     display: flex;
     flex-direction: column;
-    padding: 10px;
-    background-color: var(--surface);
+    align-items: flex-start;
+    padding: 28px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    overflow: hidden;
+    background-color: var(--surface);
     box-shadow: var(--shadow);
-    scroll-margin-top: 90px;
-    transition: transform 0.25s ease, border-color 0.25s ease;
-    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    scroll-margin-top: 84px;
 }
 
-.project-card:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+.paper h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
 }
 
-/* Highlight the card someone jumped to from the home page. */
-.project-card:target {
+.paper p {
+    margin: 0 0 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.paper .paper-when {
+    margin-bottom: 10px;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--text-subtle);
+}
+
+.paper .text-link {
+    margin-top: auto;
+}
+
+/* Pictures on the left, text on the right. The text still comes first in the HTML. */
+.band-flip {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.band-flip .band-text {
+    order: 1;
+}
+
+.band h2 {
+    margin: 0;
+    font-size: var(--fs-project);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.band-lead {
+    margin: 12px 0 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* Avoid a single word on the last line. */
+.band-lead,
+.band-note,
+.band figcaption,
+.more p,
+.card-text p {
+    text-wrap: pretty;
+}
+
+/* What it is, then how it is made. */
+.more {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0 0 0;
+}
+
+.more p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: inherit;
+}
+
+.more a {
+    color: var(--c);
+    text-underline-offset: 3px;
+}
+
+.band-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 24px;
+}
+
+.band-links .text-link {
+    padding: 11px 0;
+}
+
+.band-note {
+    margin: 14px 0 0 0;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+}
+
+.band figure {
+    margin: 0;
+}
+
+.band figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Outline the project someone jumped to from another page. */
+.band:target,
+.card:target {
     border-color: var(--accent);
     box-shadow: 0 0 0 1px var(--accent), var(--shadow);
 }
 
-.project-card:nth-child(2) { animation-delay: 0.05s; }
-.project-card:nth-child(3) { animation-delay: 0.1s; }
-.project-card:nth-child(4) { animation-delay: 0.15s; }
-.project-card:nth-child(5) { animation-delay: 0.2s; }
-.project-card:nth-child(n + 6) { animation-delay: 0.25s; }
+/* On its own, so a browser without :has() still reads the rule above. */
+.band:has(.old-anchor:target) {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+}
 
-.project-frame {
-    aspect-ratio: 380 / 280;
-    overflow: hidden;
-    border-radius: 16px;
-    border: 1px solid var(--border);
+.old-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    scroll-margin-top: 84px;
+}
+
+/* ---------- Giggaboo: one large picture, then a row of three ---------- */
+.shots-games {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.shots-games figure:first-child {
+    grid-column: 1 / -1;
+}
+
+.shots-games img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--gg-line);
+    border-radius: 12px;
+}
+
+.shots-games figcaption {
+    color: var(--gg-muted);
+}
+
+/* ---------- Kharcha: two phones, cut off by the bottom edge of the band ---------- */
+.shots-phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 290px));
+    align-items: end;
+    justify-content: center;
+    align-self: end;
+    gap: 20px;
+    margin-bottom: -36px;
+}
+
+.shots-phones figcaption {
+    margin: 0 0 8px 0;
+    text-align: center;
+}
+
+/* The crop shows the top of the screen. The second phone starts lower. */
+.shots-phones img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 403 / 770;
+    object-fit: cover;
+    object-position: top;
+    border: 7px solid var(--bezel);
+    border-bottom: 0;
+    border-radius: 32px 32px 0 0;
     background-color: #ffffff;
 }
 
-.project-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: transform 0.5s ease;
+.shots-phones figure:nth-child(2) img {
+    aspect-ratio: 403 / 700;
 }
 
-.project-card:hover .project-image {
-    transform: scale(1.03);
+.shots-phones:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 6px;
+    border-radius: 24px;
 }
 
-.project-body {
+/* ---------- Pigeon: the office screen with a phone in front ----------
+   The window shows the menu and the list, large enough to read, and ends behind
+   the phone, so no cut-off words show on the phone's right. */
+.band .shots-office {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    align-self: stretch;
+    margin: 36px 0 -36px;
+}
+
+.shots-office figcaption {
+    margin: 0 0 10px 0;
+}
+
+.shots-office-stage {
+    position: relative;
+    flex: 1;
+    min-height: 480px;
+    overflow: hidden;
+}
+
+.office-window,
+.office-phone {
+    position: absolute;
+}
+
+.office-window {
+    top: 0;
+    left: 0;
+    width: auto;
+    height: max(100%, 640px);
+    aspect-ratio: 93 / 125;  /* the left 46.5% of the picture: menu and list */
+    max-width: calc(100% - 40px);
+    object-fit: cover;
+    object-position: 0 0;
+    border: 1px solid var(--pg-line);
+    border-radius: 14px 14px 0 0;
+}
+
+.office-phone {
+    bottom: -24px;
+    right: 0;
+    width: 204px;
+    height: auto;
+    border: 6px solid var(--bezel);
+    border-radius: 28px;
+    box-shadow: 0 24px 50px -20px rgba(6, 60, 52, 0.55);
+}
+
+/* ---------- Smaller projects ----------
+   Three columns, two on tablets, one on phones. Six cards, so no cell is empty. */
+.section-title {
+    margin: 44px 0 16px;
+    font-size: 28px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+    scroll-margin-top: 84px;
+}
+
+.card-text {
+    display: flex;
+    flex-direction: column;
     flex: 1;
     padding: 18px 12px 12px;
 }
 
-.project-body h2 {
+.card h3 {
     margin: 0;
-    font-size: 22px;
-    font-weight: 600;
+    font-size: 20px;
 }
 
-.project-body p {
-    margin: 0;
+.card-text p {
+    margin: 6px 0 0 0;
+    font-size: 15px;
     line-height: 1.6;
     color: var(--text-muted);
 }
 
-.project-links {
+.card-text .made-with {
+    margin: 10px 0 16px 0;
+    font-size: var(--fs-small);
+    color: var(--text-subtle);
+}
+
+/* A card without buttons. */
+.card-text .made-with:last-child {
+    margin-bottom: 0;
+}
+
+.card-links {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: auto;
-    padding-top: 8px;
 }
 
-.project-links a {
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid var(--border);
-    color: var(--text);
-    background-color: var(--surface);
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+.card-links .btn {
+    padding: 9px 15px;
+    font-size: var(--fs-small);
 }
 
-.project-links a:hover {
-    background-color: var(--bg-soft);
-}
-
-.project-links a.primary {
-    background-color: var(--text);
-    border-color: var(--text);
-    color: var(--bg);
-}
-
-.project-links a.primary:hover {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-}
-
-/* ---------- KeepMeDry subscribe dialog ---------- */
-.subscribe-dialog {
+/* The picture area: a small sample of what the project makes. */
+.specimen {
     position: relative;
-    width: min(560px, calc(100vw - 32px));
-    padding: 32px 28px 24px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-    color: var(--text);
-    box-shadow: var(--shadow);
-}
-
-.subscribe-dialog::backdrop {
-    background-color: rgba(3, 7, 18, 0.6);
-}
-
-.subscribe-dialog h2 {
-    margin: 0 0 8px 0;
-    font-size: 24px;
-}
-
-.subscribe-dialog p {
-    margin: 0;
-    line-height: 1.6;
-    color: var(--text-muted);
-}
-
-.dialog-close {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 36px;
-    height: 36px;
-    border: none;
-    border-radius: 50%;
-    background: none;
-    color: var(--text-muted);
-    font-size: 26px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.dialog-close:hover {
-    background-color: var(--border);
-}
-
-.subscribe-options {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin: 24px 0 20px;
-}
-
-.subscribe-option {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 20px;
-    text-align: center;
+    place-items: center;
+    min-height: 200px;
+    padding: 16px;
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 16px;
     background-color: var(--bg-soft);
+    overflow: hidden;
 }
 
-.subscribe-option h3 {
+.specimen-label {
+    position: absolute;
+    top: 10px;
+    left: 14px;
     margin: 0;
-    font-size: 17px;
+    font-size: 12px;
+    color: var(--text-subtle);
 }
 
-.subscribe-option p {
-    font-size: 14px;
+.specimen-photo {
+    padding: 0;
 }
 
-.subscribe-open {
-    margin-top: auto;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-weight: 600;
-    text-decoration: none;
-    background-color: var(--text);
-    color: var(--bg);
+.specimen-photo img {
+    width: 100%;
+    height: 198px;
+    object-fit: cover;
 }
 
-.subscribe-open:hover {
-    background-color: var(--accent);
-    color: #ffffff;
+/* KeepMeDry */
+.bubble {
+    max-width: 360px;
+    margin: 1.4em 0 0 0;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 18px 18px 18px 5px;
+    background-color: var(--card);
+    font-size: 15px;
 }
 
-/* The QR code stays dark-on-white in both themes so phones can scan it. */
-.subscribe-qr {
+.bubble strong {
     display: block;
-    width: 180px;
-    height: 180px;
-    border-radius: 8px;
-    background-color: #ffffff;
+    font-size: 13px;
+    color: var(--pg);
 }
 
-.subscribe-note {
-    font-size: 14px;
-    text-align: center;
+/* Digital Diary and Password Manager */
+.routes,
+.password code,
+.editor code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.routes {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.routes li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+}
+
+/* Lets a long route break when a reader sets wider letter spacing. */
+.routes span {
+    overflow-wrap: anywhere;
+}
+
+.routes b {
+    font-weight: 600;
+    color: var(--chip-text);
+}
+
+.password {
+    margin-top: 1.3em;
+}
+
+.password code {
+    display: block;
+    font-size: 21px;
+    letter-spacing: 0.02em;
+}
+
+/* The bar is full: the app rates this one "Strong". */
+.strength {
+    display: block;
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pg);
+    background: linear-gradient(currentColor, currentColor) top / 100% 5px no-repeat;
+}
+
+/* Error Sound Alert: a line of code with a mistake in it. */
+.editor {
+    margin-top: 1.3em;   /* room for the label above, also with large text */
+}
+
+.editor code {
+    display: block;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.editor .mistake {
+    padding: 0 3px;
+    text-decoration: underline wavy var(--bad);
+    text-underline-offset: 4px;
+}
+
+.editor p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bad);
+}
+
+.editor svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Coin Flip */
+.coin {
+    width: 112px;
+    height: 112px;
+    transition: transform 0.9s var(--ease);
+}
+
+.card:hover .coin {
+    transform: rotateY(720deg);
+}
+
+/* ---------- Small laptops ---------- */
+@media (min-width: 961px) and (max-width: 1060px) {
+    /* The example message needs one more line here. This keeps the headings level. */
+    .specimen {
+        min-height: 214px;
+    }
+
+    .specimen-photo img {
+        height: 212px;
+    }
+}
+
+@media (min-width: 961px) and (max-width: 1100px) {
+    /* A smaller phone, so the names in the list behind it can still be read. */
+    .office-phone {
+        width: 176px;
+    }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 960px) {
+    .band,
+    .band-flip {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 28px;
+    }
+
+    .band-flip .band-text {
+        order: 0;
+    }
+
+    .band-mesh picture {
+        margin: 0 -28px -28px;
+    }
+
+
+    .more {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+    .shots-phones {
+        margin-bottom: -28px;
+    }
+
+    .band .shots-office {
+        margin: 0 0 -28px;
+    }
+
+    .shots-office-stage {
+        flex: none;
+        height: 440px;
+        min-height: 0;
+    }
+
+    /* The window and the phone stay together, in the middle if there is room to spare. */
+    .office-window {
+        left: max(0px, (100% - 686px) / 2);
+    }
+
+    /* Lower down, beside the list in the window. */
+    .office-phone {
+        right: calc(40px + max(0px, (100% - 686px) / 2));
+        bottom: -104px;
+        width: 220px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* The header scrolls partly out of view here, so jumps can stop higher up. */
+@media (max-width: 760px) {
+    .band,
+    .card,
+    .old-anchor {
+        scroll-margin-top: 72px;
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 620px) {
+    .projects {
+        padding: 28px 12px 48px;
+    }
+
+    .page-sub {
+        margin-bottom: 24px;
+    }
+
+    /* In line with the text on the home page and the project pages. */
+    .projects h1,
+    .page-sub,
+    .section-title {
+        padding-inline: 10px;
+    }
+
+    /* Name and one line first, then the pictures, then the details. */
+    .band,
+    .band-flip {
+        gap: 0;
+        margin-top: 12px;
+        padding: 22px;
+    }
+
+    .band-text {
+        display: contents;
+    }
+
+    .band-text > * {
+        order: 2;
+    }
+
+    .band-text > .kicker,
+    .band-text > h2,
+    .band-text > .band-lead {
+        order: 0;
+    }
+
+    .band > :not(.band-text, .old-anchor) {
+        order: 1;
+        margin-top: 20px;
+    }
+
+    .band-mesh picture {
+        margin: 0 -22px;
+    }
+
+    .papers {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin: 12px 0 40px;
+    }
+
+    .paper {
+        padding: 22px;
+    }
+
+    .more {
+        grid-template-columns: none;
+        gap: 12px;
+    }
+
+    .band-note {
+        margin-top: 6px;
+    }
+
+    .shots-games {
+        gap: 10px;
+    }
+
+    .shots-games figcaption {
+        font-size: 12px;
+    }
+
+    /* Swipe through the phones instead of shrinking them. They stand on a line
+       across the band, because the details come after them here. */
+    .shots-phones {
+        display: flex;
+        justify-content: flex-start;
+        gap: 14px;
+        margin: 0 -22px;
+        padding: 4px 22px 0;
+        border-bottom: 1px solid var(--kh-line);
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scroll-padding: 22px;
+    }
+
+    .shots-phones figure {
+        flex: 0 0 min(66%, 264px);
+        scroll-snap-align: start;
+    }
+
+    /* On the left, so the second name isn't cut off with its phone. */
+    .shots-phones figcaption {
+        padding-left: 6px;
+        text-align: left;
+    }
+
+    .shots-phones img,
+    .shots-phones figure:nth-child(2) img {
+        aspect-ratio: 403 / 560;
+        border-width: 6px 6px 0;
+        border-radius: 28px 28px 0 0;
+    }
+
+    .shots-phones:focus-visible {
+        outline-offset: -3px;
+        border-radius: 0;
+    }
+
+    /* Like Kharcha's phones, the window stands on a line across the band. */
+    .band .shots-office {
+        margin: 20px -22px 0;
+    }
+
+    .shots-office figcaption {
+        padding: 0 22px;
+    }
+
+    .shots-office-stage {
+        height: 330px;
+        border-bottom: 1px solid var(--pg-line);
+    }
+
+    .office-window {
+        left: calc(22px + max(0px, (100% - 404px) / 2));
+        height: 350px;
+        max-width: calc(100% - 84px);
+    }
+
+    .office-phone {
+        top: 40px;
+        bottom: auto;
+        right: calc(22px + max(0px, (100% - 404px) / 2));
+        width: 150px;
+        border-width: 5px;
+        border-radius: 24px;
+    }
+
+    .section-title {
+        margin: 36px 0 14px;
+    }
+
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .specimen {
+        min-height: 172px;
+    }
+
+    .specimen-photo img {
+        height: 170px;
+    }
+}
+
+/* ---------- Print ---------- */
+@media print {
+    /* The drones and both papers fit on the first sheet. */
+    .band-mesh img {
+        aspect-ratio: 2240 / 760;
+        object-fit: cover;
+        object-position: bottom;
+    }
+
+    .paper {
+        break-inside: avoid;
+    }
+
+    /* Two rows of cards fit on one sheet. */
+    .specimen {
+        min-height: 150px;
+    }
+
+    .specimen-photo img {
+        height: 148px;
+    }
 }

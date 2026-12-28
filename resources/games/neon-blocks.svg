@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150"><rect x="1.5" y="1.5" width="297" height="147" rx="16" fill="#0a0f26" stroke="#5aa9ff" stroke-width="3"/>
+          <g fill="none" stroke="rgba(131,144,189,0.25)" stroke-width="1">
+            <rect x="40" y="15" width="120" height="120"/>
+            <path d="M55 15v120M70 15v120M85 15v120M100 15v120M115 15v120M130 15v120M145 15v120M40 30h120M40 45h120M40 60h120M40 75h120M40 90h120M40 105h120M40 120h120"/>
+          </g>
+          <g stroke-width="1.5">
+            <rect x="40" y="120" width="105" height="15" fill="rgba(90,169,255,0.35)" stroke="#5aa9ff"/>
+            <rect x="40" y="90" width="30" height="30" fill="rgba(255,122,217,0.3)" stroke="#ff7ad9"/>
+            <rect x="115" y="75" width="15" height="45" fill="rgba(255,209,102,0.3)" stroke="#ffd166"/>
+            <rect x="200" y="40" width="45" height="15" fill="rgba(93,255,158,0.3)" stroke="#5dff9e"/>
+            <path d="M200 80h15v30h15v15h-30z" fill="rgba(195,139,255,0.3)" stroke="#c38bff"/>
+          </g>
+        </svg>

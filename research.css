@@ -1,0 +1,1100 @@
+/* ==========================================================================
+   The first part of the home page, "Research": the portrait in 3D
+   (avatar.js), the drone mesh (mesh.js), the paper on modulation (radio.js) and
+   the paper on the robot. Loaded after index.css, which has the colours, tiles
+   and buttons.
+   ========================================================================== */
+
+/* ---------- Portrait in 3D (avatar.js) ----------
+   The canvas lies over the picture and reaches past it, so drones can fly
+   beside him. avatar.js sets its place and size, never wider than the screen. */
+.avatar-canvas {
+  position: absolute;
+  width: 0;  /* until avatar.js has found its place */
+  max-width: none;
+  pointer-events: none;
+}
+
+/* The picture stays in the page (for its description), only unseen. */
+.avatar-on img {
+  opacity: 0;
+}
+
+.portrait:not(.avatar-on) .avatar-canvas,
+.portrait:not(.avatar-on) .avatar-pause {
+  visibility: hidden;
+}
+
+/* In the picture's empty upper right corner, clear of his hair. The button is
+   44px for fingers, the ring you see is smaller. */
+.avatar-pause {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.avatar-pause svg {
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-color: var(--surface);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: background-color 0.2s ease;
+}
+
+.avatar-pause:hover svg {
+  color: var(--text);
+  background-color: var(--bg-soft);
+}
+
+.avatar-pause .is-play,
+.avatar-pause.paused .is-pause {
+  display: none;
+}
+
+.avatar-pause.paused .is-play {
+  display: block;
+  fill: currentColor;
+}
+
+@media (forced-colors: active) {
+  .avatar-on img {
+    opacity: 1;
+  }
+
+  .avatar-canvas,
+  .avatar-pause {
+    display: none;
+  }
+}
+
+@media print {
+  .avatar-on img {
+    opacity: 1;
+  }
+
+  .avatar-canvas,
+  .avatar-pause {
+    display: none;
+  }
+}
+
+/* ---------- Drone mesh networks ----------
+   Dark in both themes: near black with the teal light of the portrait, and a
+   warm lamp for whatever is being sent. mesh.js reads --mesh, --mesh-lamp and
+   --mesh-off for the drawing. */
+.t-mesh {
+  --mesh: #43d3d6;        /* links, lights, label */
+  --mesh-lamp: #ffc078;   /* the sender and its packets */
+  --mesh-off: #7d9496;    /* a drone that is off */
+  --mesh-bg: #04090a;
+  --mesh-line: #14292c;
+  --mesh-text: #effafa;
+  --mesh-muted: #a3bcbe;
+  --mesh-btn: #2a4a4e;
+  --c: var(--mesh);
+  --stage-gap: 28px;      /* the tile's own padding, which the picture ignores */
+
+  grid-area: mesh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--mesh-text);
+  border-color: var(--mesh-line);
+  background: radial-gradient(48% 62% at 84% 0%, #0a2225 0%, transparent 100%), var(--mesh-bg);
+}
+
+.t-mesh h3 {
+  color: var(--mesh-text);
+}
+
+.t-mesh p {
+  color: var(--mesh-muted);
+}
+
+.t-mesh .kicker {
+  color: var(--c);
+}
+
+.mesh-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: #0b1d20;
+}
+
+.t-mesh .btn {
+  color: var(--mesh-text);
+  background-color: transparent;
+  border-color: var(--mesh-btn);
+}
+
+.t-mesh .btn:hover {
+  background-color: #0e2326;
+}
+
+.t-mesh button:focus-visible {
+  outline-color: var(--mesh);
+}
+
+/* The text lies over the sky of the picture. The scene keeps clear of it. */
+.mesh-text {
+  position: relative;
+  z-index: 1;
+  max-width: 47%;
+  pointer-events: none;
+}
+
+.mesh-stage {
+  position: relative;
+  aspect-ratio: 1120 / 480;
+  margin: -13% calc(-1 * var(--stage-gap)) 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mesh-land img,
+.mesh-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mesh-land img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 86%, transparent);
+}
+
+/* Each drone is a button that follows its drawing. Only these stop a finger
+   from scrolling the page; the rest of the picture scrolls as usual. */
+.mesh-stage button {
+  position: absolute;
+  top: -28px;
+  left: -28px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.mesh-stage button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--mesh);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mesh-stage button:hover::before {
+  opacity: 0.45;
+}
+
+.mesh-stage button.is-held {
+  z-index: 1;
+  cursor: grabbing;
+}
+
+.mesh-stage button.is-held::before {
+  opacity: 0.9;
+}
+
+.mesh-stage button:focus-visible {
+  outline-offset: 0;
+}
+
+.mesh-tag {
+  position: absolute;
+  top: calc(100% - 9px);
+  left: 50%;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--mesh-text);
+  background-color: rgba(4, 13, 14, 0.86);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.mesh-sends {
+  color: var(--mesh-lamp);
+}
+
+.mesh-stage button[aria-checked="false"] .mesh-tag {
+  color: var(--mesh-off);
+}
+
+.mesh-stage button[aria-checked="false"] .mesh-tag::after {
+  content: " off";
+}
+
+/* mesh.js puts this one at the foot of the mast. */
+.mesh-station {
+  top: 8px;
+  left: -34px;
+  transform-origin: 0 0;
+}
+
+/* The sender's longer label sits above it, clear of the ways to C and E. */
+.mesh-stage [data-drone="F"] .mesh-tag {
+  top: auto;
+  bottom: calc(100% - 9px);
+  transform: translateX(-38%);
+}
+
+[data-drone="F"][aria-checked="false"] .mesh-sends {
+  display: none;
+}
+
+/* What just happened, in one line. */
+.t-mesh .mesh-say {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--mesh-text);
+}
+
+.mesh-say span {
+  display: block;
+  padding-left: 19px;
+}
+
+.mesh-say span::before {
+  content: "";
+  float: left;
+  width: 9px;
+  height: 9px;
+  margin: 0.45em 0 0 -19px;
+  border-radius: 50%;
+  background-color: var(--mesh);
+}
+
+.mesh-say .is-down::before {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--mesh-lamp);
+}
+
+.mesh-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 28px;
+  margin-top: 6px;
+  font-size: var(--fs-small);
+}
+
+.mesh-foot p {
+  line-height: 1.55;
+}
+
+.mesh-how {
+  text-wrap: balance;
+}
+
+/* Without scripts a still picture takes the place of the scene. */
+.t-mesh .mesh-still img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%);
+}
+
+@media (scripting: none) {
+  .mesh-land:not(.mesh-still) {
+    display: none;
+  }
+}
+
+.mesh-foot .actions {
+  grid-area: 1 / 2 / span 2;
+  align-self: end;
+  margin: 0;
+}
+
+.t-mesh [data-mesh-pause] {
+  justify-content: center;
+  min-width: 82px;  /* "Pause" and "Play" are equally wide */
+}
+
+/* The controls wait for mesh.js, not only for home.js. */
+.t-mesh:not(.is-live) .js-only {
+  visibility: hidden;
+}
+
+@media (min-width: 961px) {
+  /* The line sits at the foot of the picture. */
+  .mesh-stage {
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 960px) {
+  .mesh-text {
+    max-width: none;
+  }
+
+  .mesh-stage {
+    margin-top: -12px;
+  }
+
+  .mesh-say {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  .t-mesh {
+    --stage-gap: 22px;
+  }
+
+  .mesh-station {
+    left: -22px;
+  }
+
+  /* Smaller, so that neighbours don't cover each other. */
+  .mesh-stage button {
+    top: -22px;
+    left: -22px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .mesh-stage button .mesh-tag {
+    top: calc(100% - 4px);
+  }
+
+  .mesh-stage [data-drone="F"] .mesh-tag {
+    bottom: calc(100% - 4px);
+    transform: translateX(-50%);
+  }
+
+  .mesh-sends span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .mesh-stage {
+    aspect-ratio: 366 / 310;
+  }
+
+  .mesh-say {
+    min-height: 2.8em;  /* two lines, so the scene doesn't jump */
+  }
+
+  .mesh-foot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .mesh-how {
+    text-wrap: pretty;
+  }
+
+  .mesh-foot .actions {
+    grid-area: auto;
+    margin-top: 10px;
+  }
+}
+
+@media (hover: none) {
+  .mesh-has-keys {
+    display: none;
+  }
+
+  .mesh-stage button:hover::before {
+    opacity: 0;
+  }
+
+  .t-mesh .btn:hover {
+    background-color: transparent;
+  }
+}
+
+/* Nothing moves by itself, so there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  [data-mesh-pause] {
+    display: none;
+  }
+}
+
+/* ---------- The modulation paper: a small radio simulation (radio.js) ----------
+   Needs the tokens and the .tile, .kicker rules of index.css. */
+:root {
+  --rf: #8a4b00;       /* amber: label, pressed button, slider */
+  --rf-bg1: #fff7e8;
+  --rf-bg2: #ffe9c8;
+  --rf-line: #f0d5a3;
+  --rf-screen: #fffefb;  /* behind the symbols */
+  --rf-dot: #b86200;   /* a symbol read right */
+  --rf-bad: #b3123a;   /* a symbol read wrongly */
+  --rf-track: #8d7a5c; /* the part of the slider still to go */
+}
+
+/* Twice, like the dark colours in index.css: change both lists. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rf: #ffbe5c;
+    --rf-bg1: #2a1d0b;
+    --rf-bg2: #1a1207;
+    --rf-line: #4d3816;
+    --rf-screen: #110c06;
+    --rf-dot: #ffb340;
+    --rf-bad: #ff7a8a;
+    --rf-track: #8a7650;
+  }
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    --rf: #ffbe5c;
+    --rf-bg1: #2a1d0b;
+    --rf-bg2: #1a1207;
+    --rf-line: #4d3816;
+    --rf-screen: #110c06;
+    --rf-dot: #ffb340;
+    --rf-bad: #ff7a8a;
+    --rf-track: #8a7650;
+  }
+}
+
+.t-rf {
+  --c: var(--rf);
+  --text-subtle: var(--text-on-tint);
+  border-color: var(--rf-line);
+  background: linear-gradient(165deg, var(--rf-bg1), var(--rf-bg2));
+}
+
+.rf-mark {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  fill: #ffffff;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.rf-mark rect {
+  fill: #a65b00;
+  stroke: none;
+}
+
+.rf-mark circle {
+  stroke: none;
+}
+
+.t-rf h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.rf-word {
+  white-space: nowrap;
+}
+
+.rf-lead {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+/* Picture and controls side by side, or one above the other when there isn't
+   room for both. */
+.rf-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  margin-top: 20px;
+}
+
+.rf-view {
+  flex: 1.3 1 14em;
+}
+
+.rf-panel {
+  flex: 1 1 13.5em;
+}
+
+/* The controls and the canvas stay invisible until radio.js has run. Without it,
+   and on paper, the drawing (.rf-still) and a sentence take their place. */
+.rf-live {
+  visibility: hidden;
+}
+
+.is-on .rf-live {
+  visibility: visible;
+}
+
+.is-on .rf-still,
+.rf-instead {
+  display: none;
+}
+
+.rf-plot {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--rf-line);
+  border-radius: 18px;
+  background-color: var(--rf-screen);
+}
+
+.rf-plot canvas,
+.rf-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rf-boxes {
+  fill: var(--rf-dot);
+  fill-rule: evenodd;
+  opacity: 0.1;
+}
+
+.rf-lines {
+  stroke: var(--rf-dot);
+  stroke-width: 0.35;
+  stroke-dasharray: 1.4;
+  opacity: 0.6;
+}
+
+.rf-dots {
+  stroke: var(--rf-dot);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.rf-sent {
+  stroke: var(--text);
+  stroke-width: 0.5;
+}
+
+/* The names of the axes, set like in a textbook: a plain I looks like a line. */
+.rf-axis,
+.rf-note i {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+.rf-axis {
+  position: absolute;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  /* Readable when symbols land under it. */
+  text-shadow: 0 0 3px var(--rf-screen), 0 0 3px var(--rf-screen), 0 0 3px var(--rf-screen);
+  pointer-events: none;
+}
+
+.rf-axis-q {
+  top: 8px;
+  left: calc(50% + 7px);
+}
+
+.rf-axis-i {
+  bottom: calc(50% + 5px);
+  right: 9px;
+}
+
+.rf-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rf-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rf-key svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--rf-dot);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.rf-key circle {
+  stroke: none;
+}
+
+.rf-key .rf-x {
+  stroke: var(--rf-bad);
+  stroke-width: 1.8;
+}
+
+.rf-note,
+.rf-small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-subtle);
+}
+
+.rf-view .rf-note {
+  margin-top: 6px;
+}
+
+.rf-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rf-panel button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--btn2-line);
+  border-radius: 999px;
+  font: 600 14px/1.3 var(--font-body);
+  color: var(--text);
+  background-color: var(--btn2-bg);
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rf-panel button:hover {
+  border-color: var(--rf);
+}
+
+.rf-panel button[aria-pressed="true"] {
+  border-color: var(--rf);
+  color: var(--bg);
+  background-color: var(--rf);
+}
+
+.t-rf :focus-visible {
+  outline: 3px solid var(--rf);
+  outline-offset: 3px;
+}
+
+.rf-keys {
+  display: flex;
+  flex-wrap: wrap;  /* for large text */
+  gap: 6px;
+}
+
+.rf-keys button {
+  flex: 1 1 auto;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+
+.rf-dial p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rf-dial label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rf-dial b {
+  font: 600 16px/1.3 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--rf);
+}
+
+.rf-dial .rf-ends {
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-subtle);
+}
+
+/* A wave that gets cleaner to the right, like the slider. */
+.rf-ends svg {
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  fill: none;
+  stroke: var(--rf);
+  stroke-width: 1.4;
+}
+
+.rf-ends path {
+  vector-effect: non-scaling-stroke;
+}
+
+.rf-slide {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  border-radius: 999px;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  --track: linear-gradient(to right, var(--rf) var(--at, 65%), var(--rf-track) 0);
+}
+
+.rf-slide::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--track);
+}
+
+.rf-slide::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--track);
+}
+
+.rf-slide::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--rf);
+  -webkit-appearance: none;
+}
+
+.rf-slide::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--rf);
+}
+
+.rf-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+.rf-figs div {
+  flex: 1 1 0;
+  min-width: min-content;
+}
+
+.rf-figs dt {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.rf-figs dd {
+  margin: 0;
+  font: 400 34px/1.15 var(--font-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-figs .rf-small {
+  font: 400 13px/1.5 var(--font-body);
+  letter-spacing: 0;
+}
+
+/* Room for the longest sentence, so the tile keeps its height when it changes. */
+.rf-say {
+  min-height: 4.65em;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.rf-foot sub {
+  line-height: 0;
+}
+
+.rf-foot {
+  flex: 1 0 100%;
+}
+
+/* ---------- Phones: the controls right below the picture ---------- */
+@media (max-width: 540px) {
+  .rf-demo {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .rf-view {
+    display: contents;
+  }
+
+  .rf-key {
+    margin-top: -6px;
+  }
+
+  .rf-say {
+    min-height: 3.1em;
+  }
+
+  .rf-panel,
+  .rf-foot {
+    flex: none;
+    min-width: 0;
+  }
+
+  .rf-view .rf-note,
+  .rf-foot {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .rf-view .rf-note {
+    margin-bottom: -6px;
+  }
+}
+
+/* ---------- Touch ---------- */
+@media (pointer: coarse) {
+  .rf-panel button {
+    min-height: 44px;
+  }
+
+  .rf-slide {
+    height: 44px;
+    margin-block: -5px;
+  }
+}
+
+/* ---------- No JavaScript, and paper ---------- */
+@media (scripting: none) {
+  .rf-panel,
+  .rf-key {
+    display: none;
+  }
+
+  .rf-instead {
+    display: block;
+    flex: 1 1 13.5em;
+  }
+}
+
+@media print {
+  .rf-panel,
+  .rf-key,
+  .rf-plot canvas {
+    display: none;
+  }
+
+  .is-on .rf-still,
+  .rf-instead {
+    display: block;
+    flex: 1 1 13.5em;
+  }
+
+  .rf-view {
+    max-width: 260px;
+  }
+}
+
+/* ---------- High contrast ---------- */
+@media (forced-colors: active) {
+  .t-rf {
+    --rf: Highlight;
+    --rf-screen: Canvas;
+    --rf-dot: CanvasText;
+    --rf-bad: LinkText;
+    --rf-track: CanvasText;
+    --text: CanvasText;
+    --text-subtle: CanvasText;
+  }
+
+  .rf-slide,
+  .rf-key svg,
+  .rf-ends svg,
+  .rf-panel button[aria-pressed="true"] {
+    forced-color-adjust: none;
+  }
+
+  .rf-panel button[aria-pressed="true"] {
+    color: HighlightText;
+  }
+}
+
+.bento .t-rf {
+  grid-area: rf;
+}
+
+/* ---------- The quadruped robot paper ---------- */
+.tile-bot {
+  grid-area: bot;
+  background-image: linear-gradient(165deg, var(--surface) 30%, var(--chip-bg));
+}
+
+.tile-bot h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.tile-bot .actions {
+  margin-top: 0;
+}
+
+.bot {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: auto;
+  padding: 18px 0;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tile-bot .bot-where {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+}
+
+.bot-body,
+.bot-joint {
+  fill: var(--surface);
+  fill: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.bot-joint {
+  stroke-width: 4;
+}
+
+.bot-foot {
+  stroke-width: 8;
+}
+
+.bot-eye {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.bot-line {
+  stroke-width: 3;
+}
+
+.bot-far {
+  opacity: 0.4;
+}
+
+.bot-floor {
+  stroke: var(--border);
+  stroke-width: 3;
+  stroke-dasharray: 26 14;
+}
+
+.thigh {
+  transform: rotate(25.8deg);
+}
+
+.shin {
+  transform: rotate(-48.6deg);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The robot takes five steps, then stands. It walks on while you point at it.
+     Opposite legs (a and b) move together, half a step apart. */
+  .in-view .thigh { animation: thigh 0.9s linear 5; }
+  .in-view .shin { animation: shin 0.9s linear 5; }
+  .in-view .bot-floor { animation: floor 0.9s linear 5; }
+  .in-view .b .thigh,
+  .in-view .b .shin { animation-delay: -0.45s; }
+
+  .tile-bot:hover .thigh,
+  .tile-bot:hover .shin,
+  .tile-bot:hover .bot-floor { animation-iteration-count: infinite; }
+}
+
+/* One step, worked out from the path of the foot: back along the floor, then
+   lifted to the front. */
+@keyframes thigh {
+  0% { transform: rotate(10.8deg); }
+  10% { transform: rotate(17.5deg); }
+  20% { transform: rotate(23.3deg); }
+  30% { transform: rotate(28.1deg); }
+  40% { transform: rotate(31.9deg); }
+  50% { transform: rotate(34.5deg); }
+  60% { transform: rotate(46.8deg); }
+  70% { transform: rotate(47.9deg); }
+  80% { transform: rotate(39.0deg); }
+  90% { transform: rotate(25.4deg); }
+  100% { transform: rotate(10.8deg); }
+}
+
+@keyframes shin {
+  0% { transform: rotate(-42.7deg); }
+  10% { transform: rotate(-46.5deg); }
+  20% { transform: rotate(-48.4deg); }
+  30% { transform: rotate(-48.4deg); }
+  40% { transform: rotate(-46.5deg); }
+  50% { transform: rotate(-42.7deg); }
+  60% { transform: rotate(-67.7deg); }
+  70% { transform: rotate(-81.2deg); }
+  80% { transform: rotate(-81.2deg); }
+  90% { transform: rotate(-67.7deg); }
+  100% { transform: rotate(-42.7deg); }
+}
+
+@keyframes floor {
+  to { stroke-dashoffset: 40; }
+}
+
+@media print {
+  /* The drawing goes beside the text, so the Giggaboo tile below isn't cut in two. */
+  .tile-bot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    column-gap: 24px;
+  }
+
+  .tile-bot .bot {
+    grid-area: 1 / 2 / span 5;
+    padding: 0;
+  }
+}
