@@ -16,7 +16,6 @@
     <link rel="preload" href="/resources/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/resources/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/index.css">
-    <link rel="stylesheet" href="/coin_flip.css">
     <style>
         .lost {
             display: grid;
@@ -26,22 +25,14 @@
             text-align: center;
         }
 
-        /* The zero in the middle is the coin from the coin flip page. */
         .lost-code {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(8px, 2vw, 20px);
             margin-bottom: 20px;
             font-family: var(--font-display);
             font-size: clamp(112px, 26vw, 240px);
             font-weight: 700;
             line-height: 1;
+            letter-spacing: -0.04em;
             color: var(--accent);
-        }
-
-        .lost-code .coin {
-            width: clamp(92px, 21vw, 190px);
         }
 
         .lost h1 {
@@ -53,7 +44,6 @@
 
         .lost p {
             max-width: 32em;
-            min-height: 3.2em;
             margin: 0;
             font-size: var(--fs-lead);
             line-height: 1.6;
@@ -64,14 +54,6 @@
         .lost .actions {
             justify-content: center;
             margin-top: 20px;
-        }
-
-        /* The advice takes three lines before the first toss and two after it.
-           This keeps the page from jumping when the coin lands. */
-        @media (max-width: 420px) {
-            .lost p {
-                min-height: 4.8em;
-            }
         }
     </style>
 </head>
@@ -95,57 +77,15 @@
 
     <!-- GitHub Pages shows this page for any address that doesn't exist, so every link here starts with a slash. -->
     <main id="main" class="lost">
-        <div class="lost-code">
-            <span aria-hidden="true">4</span>
-            <button id="coin-button" class="coin-button" type="button" aria-label="Toss the coin" disabled>
-                <span id="coin" class="coin">
-                    <img src="/resources/coin-tail.webp" width="384" height="384" alt="">
-                    <img class="coin-back" src="/resources/coin-head.webp" width="384" height="384" alt="">
-                </span>
-            </button>
-            <span aria-hidden="true">4</span>
-        </div>
+        <div class="lost-code" aria-hidden="true">404</div>
         <h1>This page isn't here</h1>
-        <p id="advice" aria-live="polite">It may have moved, or the address has a typo.</p>
+        <p>It may have moved, or the address has a typo.</p>
         <div class="actions">
-            <a id="go-home" class="btn btn-primary" href="/">Home</a>
-            <a id="go-projects" class="btn" href="/project.html">Projects</a>
+            <a class="btn btn-primary" href="/">Home</a>
+            <a class="btn" href="/project.html">Projects</a>
             <a class="btn" href="/blog.html">Blog</a>
         </div>
     </main>
-
-    <script>
-        // Toss the coin: heads suggests the home page, tails the projects.
-        (function () {
-            const button = document.getElementById("coin-button");
-            const coin = document.getElementById("coin");
-            const advice = document.getElementById("advice");
-            const places = [document.getElementById("go-projects"), document.getElementById("go-home")];
-            const wait = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1000;
-            let turned = 0, side = 0, flying = false;
-
-            // Only offered when the script runs.
-            button.disabled = false;
-            advice.append(" Not sure where to go next? Toss the coin.");
-
-            button.addEventListener("click", () => {
-                if (flying) return;
-                flying = true;
-                const next = Math.random() < 0.5 ? 0 : 1; // 0 is tails, 1 is heads
-                turned += 1800 + (next === side ? 0 : 180);
-                side = next;
-                coin.style.transform = "rotateX(" + turned + "deg)";
-                button.classList.add("tossing");
-
-                setTimeout(() => {
-                    button.classList.remove("tossing");
-                    advice.textContent = next ? "Heads. Start again from the home page." : "Tails. Have a look at what I'm building.";
-                    places.forEach((link, i) => link.classList.toggle("btn-primary", i === next));
-                    flying = false;
-                }, wait);
-            });
-        })();
-    </script>
 
     <footer>
         <p>&copy; 2026 Akash Anand. Have a nice day.</p>

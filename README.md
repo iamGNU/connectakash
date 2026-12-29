@@ -12,7 +12,6 @@ My personal portfolio website, live at **[connectakash.com](https://connectakash
 | Kharcha | `projects/kharcha.html` | How it's built, with small working demos and what changed lately |
 | Pigeon | `projects/pigeon.html` | How it's built, with small working demos and what changed lately |
 | Blog | `blog.html` | List of blog posts; each post lives in `blog/` |
-| Coin Flip | `coin_flip_game.html` | A small coin toss game with heads/tails stats |
 | Not found | `404.html` | Shown by GitHub Pages for an address that doesn't exist |
 
 ## Built with
@@ -29,12 +28,10 @@ index.css          Shared styles, colour variables and dark mode
 research.css       The "Research" part of the home page: portrait, drones, both papers
 project.css        Projects page styles
 blog.css           Blog list and blog post styles
-coin_flip.css      Coin Flip page styles, and the coin on the 404 page
 home.js            The small working parts on the home page
 avatar.js          The portrait in 3D, with drones flying around it
 mesh.js            The drone mesh model
 radio.js           The BPSK, QPSK and 16-QAM simulation
-coin_flip.js       Coin Flip game logic
 theme.js           Dark mode toggle
 resume.js          The form behind the "Download resume" button
 blog.js            Subscribe button and subscriber count
@@ -165,7 +162,7 @@ Every screenshot shows made-up sample data. Keep it that way.
 
 | File | Used by |
 | --- | --- |
-| `resources/og-home.jpg` | Home, Projects, Coin Flip, the blog and posts without their own `image` |
+| `resources/og-home.jpg` | Home, Projects, the blog and posts without their own `image` |
 | `resources/og-giggaboo.jpg`, `og-kharcha.jpg`, `og-pigeon.jpg` | That project's page |
 
 To remake one:

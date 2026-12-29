@@ -380,7 +380,8 @@
 }
 
 /* ---------- Smaller projects ----------
-   Three columns, two on tablets, one on phones. Six cards, so no cell is empty. */
+   Five cards: three in a row and two wider ones below. On tablets two, two and
+   a wide one, on phones one. When the number changes, change the spans too. */
 .section-title {
     margin: 44px 0 16px;
     font-size: 28px;
@@ -388,11 +389,12 @@
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 16px;
 }
 
 .card {
+    grid-column: span 2;
     display: flex;
     flex-direction: column;
     padding: 10px;
@@ -401,6 +403,10 @@
     background-color: var(--surface);
     box-shadow: var(--shadow);
     scroll-margin-top: 84px;
+}
+
+.card:nth-child(n + 4) {
+    grid-column: span 3;
 }
 
 .card-text {
@@ -579,17 +585,6 @@
     height: 18px;
 }
 
-/* Coin Flip */
-.coin {
-    width: 112px;
-    height: 112px;
-    transition: transform 0.9s var(--ease);
-}
-
-.card:hover .coin {
-    transform: rotateY(720deg);
-}
-
 /* ---------- Small laptops ---------- */
 @media (min-width: 961px) and (max-width: 1060px) {
     /* The example message needs one more line here. This keeps the headings level. */
@@ -659,6 +654,22 @@
 
     .cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card,
+    .card:nth-child(n + 4) {
+        grid-column: auto;
+    }
+
+    /* The wide one: picture on the left, words on the right. */
+    .card:nth-child(5) {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .card:nth-child(5) > * {
+        flex: 1 1 0;
     }
 }
 
@@ -819,6 +830,15 @@
     .cards {
         grid-template-columns: minmax(0, 1fr);
         gap: 12px;
+    }
+
+    .card:nth-child(5) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .card:nth-child(5) > * {
+        flex: none;
     }
 
     .specimen {
