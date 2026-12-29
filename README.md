@@ -6,7 +6,7 @@ My personal portfolio website, live at **[connectakash.com](https://connectakash
 
 | Page | File | What it shows |
 | --- | --- | --- |
-| Home | `index.html` | Intro with a 3D portrait, the drone mesh model, two papers (one with a radio simulation), the three main projects, what changed lately, about, skills and education |
+| Home | `index.html` | Intro with a 3D portrait, the drone mesh model, two papers (one with a radio simulation), the four main projects, what changed lately, about, skills and education |
 | Projects | `project.html` | Every project, with pictures, tech stack and links |
 | Giggaboo | `projects/giggaboo.html` | How it's built, with small working demos and what changed lately |
 | Kharcha | `projects/kharcha.html` | How it's built, with small working demos and what changed lately |
@@ -147,11 +147,12 @@ To look at one moment of the portrait, open `/?avatar=force` and run `__avatar.s
 
 ## After a project update
 
-Versions, dates and the number of games are written by hand. When Giggaboo, Kharcha or Pigeon changes, update:
+Versions, dates and the number of games are written by hand. When Giggaboo, Kharcha, Pigeon or Session Healer changes, update:
 
 - the line above its name on `index.html`, `project.html` and its page in `projects/`
 - the "Lately" lists, newest first: at most three rows on `index.html`, and at most four on the project's page in `projects/`
 - the facts near the end of its page in `projects/`
+- Session Healer has no page in `projects/`: only `index.html` and `project.html`. The sessions in its demo are made up
 - when a game is added, search the HTML files for the old number: it is also in page descriptions, the "Skip the games" link and the "Next project" link on the Pigeon page. The game also needs a picture in `resources/games/` and a place in the wall on `index.html`
 
 ## Pictures
