@@ -57,6 +57,12 @@
   --pg-bg2: #cdebe4;
   --pg-line: #b5ded5;
 
+  /* Session Healer (moss green) */
+  --sh: #456311;
+  --sh-bg1: #f5fae8;
+  --sh-bg2: #e0eec2;
+  --sh-line: #cbdda3;
+
   /* Giggaboo (neon on near black) looks the same in both themes */
   --gg: #8ff0e2;
   --gg-bg: #070914;
@@ -126,6 +132,10 @@
     --pg-bg1: #0e2523;
     --pg-bg2: #0a1817;
     --pg-line: #1c423d;
+    --sh: #b9de74;
+    --sh-bg1: #1b2310;
+    --sh-bg2: #11170a;
+    --sh-line: #37481d;
     --halo: rgba(139, 147, 255, 0.34);
     --ink-1: #3b34ad;
     --ink-2: #1f1b57;
@@ -165,6 +175,10 @@
     --pg-bg1: #0e2523;
     --pg-bg2: #0a1817;
     --pg-line: #1c423d;
+    --sh: #b9de74;
+    --sh-bg1: #1b2310;
+    --sh-bg2: #11170a;
+    --sh-line: #37481d;
     --halo: rgba(139, 147, 255, 0.34);
     --ink-1: #3b34ad;
     --ink-2: #1f1b57;
@@ -583,6 +597,7 @@ button.btn {
     "also   also   also   also   also   also   also   also   also    also    also    also"
     "gg     gg     gg     gg     gg     gg     gg     gg     gg      gg      gg      gg"
     "kh     kh     kh     kh     kh     pg     pg     pg     pg      pg      pg      pg"
+    "sh     sh     sh     sh     sh     sh     sh     sh     sh      sh      sh      sh"
     "late   late   late   late   late   late   late   late   late    late    late    late"
     "small  small  small  small  small  small  small  small  small   small   small   small"
     "index  index  index  index  index  index  index  index  index   index   index   index"
@@ -730,6 +745,13 @@ a.tile:hover .tile-arrow,
   background: linear-gradient(165deg, var(--pg-bg1), var(--pg-bg2));
 }
 
+.t-sh {
+  --c: var(--sh);
+  --text-subtle: var(--text-on-tint);
+  border-color: var(--sh-line);
+  background: linear-gradient(165deg, var(--sh-bg1), var(--sh-bg2));
+}
+
 /* The Giggaboo tile is dark in both themes, so its text and buttons are too. */
 .t-gg h2,
 .t-gg h3 {
@@ -776,7 +798,8 @@ a.tile:hover .tile-arrow,
 .t-gg .kicker,
 .t-gg .text-link,
 .t-kh .text-link,
-.t-pg .text-link {
+.t-pg .text-link,
+.t-sh .text-link {
   color: var(--c);
 }
 
@@ -898,7 +921,7 @@ a.tile:hover .tile-arrow,
   mask-image: linear-gradient(to right, transparent, #000 2.5%);
 }
 
-/* ---------- The three project tiles ---------- */
+/* ---------- The project tiles ---------- */
 .lead-text {
   padding-bottom: 22px;
 }
@@ -1288,9 +1311,122 @@ a.tile:hover .tile-arrow,
   background-color: color-mix(in srgb, var(--pg) 86%, var(--text));
 }
 
+/* ---------- Session Healer: a session that comes back ----------
+   The terminal is dark in both themes, and is on the Projects page too. */
+.bento .t-sh {
+  grid-area: sh;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.bento .t-sh .lead-text {
+  padding-bottom: 0;
+}
+
+.sh-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.sh-keys button {
+  padding: 10px 14px;
+  border: 1px solid var(--btn2-line);
+  border-radius: 999px;
+  font: 600 13px/1 var(--font-body);
+  white-space: nowrap;
+  color: var(--text);
+  background-color: var(--btn2-bg);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sh-keys button:hover {
+  border-color: var(--c);
+}
+
+.sh-keys button[aria-pressed="true"] {
+  color: #ffffff;
+  background-color: #456311;
+  border-color: #456311;
+}
+
+.sh-term {
+  overflow: hidden;
+  border: 1px solid #2f3b1c;
+  border-radius: 16px;
+  color: #eef3e0;
+  background-color: #11160b;
+  box-shadow: 0 24px 50px -24px rgba(38, 56, 8, 0.6);
+}
+
+.sh-bar {
+  margin: 0;
+  padding: 10px 18px;
+  border-bottom: 1px solid #2f3b1c;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #aab693;
+  background-color: #1a2111;
+}
+
+/* The three examples share one place, so the box is always as tall as the longest. */
+.sh-screen {
+  display: grid;
+  padding: 18px;
+}
+
+.sh-screen ol {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  list-style: none;
+}
+
+.sh-screen ol:not(.on) {
+  visibility: hidden;
+}
+
+.sh-screen li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.sh-screen li::before {
+  content: ">";
+  position: absolute;
+  left: 2px;
+  color: #aab693;
+}
+
+.sh-screen .sh-bad {
+  color: #ffab9e;
+}
+
+.sh-screen .sh-bad::before {
+  content: "\00d7";
+  color: inherit;
+}
+
+.sh-screen .sh-good {
+  color: #c8ec86;
+}
+
+.sh-screen .sh-good::before {
+  content: "+";
+  color: inherit;
+}
+
 /* ---------- Lately: a slim timeline ----------
    Newest first. Each entry draws its own dot and a line that fades towards
-   the next one. at-gg, at-kh and at-pg give it the project's colour. */
+   the next one. at-gg, at-kh, at-pg and at-sh give it the project's colour. */
 .tile-late {
   grid-area: late;
   display: grid;
@@ -1324,6 +1460,7 @@ a.tile:hover .tile-arrow,
 .at-gg { --c: var(--gg-ink); }
 .at-kh { --c: var(--kh); }
 .at-pg { --c: var(--pg); }
+.at-sh { --c: var(--sh); }
 
 /* The line, then the dot on top of it. */
 .late-list li::before {
@@ -1714,6 +1851,20 @@ a.tile:hover .tile-arrow,
   .pg-rail li:nth-child(3)::before { transition-delay: 0.24s; }
   .pg-rail li:nth-child(4)::before { transition-delay: 0.36s; }
 
+  /* What happens to the session, line by line. A pressed button plays it again. */
+  .sh-stage .on li {
+    animation: sh-line 0.35s var(--ease) backwards;
+  }
+
+  .sh-stage .on li:nth-child(2) { animation-delay: 0.5s; }
+  .sh-stage .on li:nth-child(3) { animation-delay: 1.3s; }
+  .sh-stage .on li:nth-child(4) { animation-delay: 2s; }
+
+  .js .t-sh:not(.in-view) .on li {
+    animation: none;
+    opacity: 0;
+  }
+
   /* The timeline draws itself from the newest entry on. */
   .late-list li::before {
     transition: transform 0.6s var(--ease);
@@ -1737,6 +1888,13 @@ a.tile:hover .tile-arrow,
 
   .t-pg:hover .pg-window {
     transform: translate(-8px, -6px);
+  }
+}
+
+@keyframes sh-line {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 }
 
@@ -2046,6 +2204,7 @@ footer p {
       "gg     gg"
       "kh     kh"
       "pg     pg"
+      "sh     sh"
       "late   late"
       "small  small"
       "index  index"
@@ -2077,6 +2236,11 @@ footer p {
 
   .bento .t-gg .actions {
     margin-top: 0;
+  }
+
+  .bento .t-sh {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
   }
 
   /* The wall becomes four rows that scroll sideways. */
@@ -2238,6 +2402,7 @@ footer p {
       "gg gg"
       "kh kh"
       "pg pg"
+      "sh sh"
       "late late"
       "small small"
       "index index"
@@ -2532,7 +2697,8 @@ footer p {
     outline-offset: 1px;
   }
 
-  .kh-keys button[aria-pressed="true"] {
+  .kh-keys button[aria-pressed="true"],
+  .sh-keys button[aria-pressed="true"] {
     forced-color-adjust: none;
     color: HighlightText;
     background-color: Highlight;

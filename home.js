@@ -5,7 +5,7 @@
     const root = document.documentElement;
     root.classList.add("js");
 
-    // Kharcha's meter, Pigeon's steps and the "Lately" timeline fill once, when
+    // Kharcha's meter, Pigeon's steps, Session Healer's example and "Lately" play once, when
     // a quarter of the tile is on screen (see .in-view in index.css).
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -129,6 +129,25 @@
             });
             next.textContent = labels[at];
             step.textContent = notes[at];
+        });
+    }
+
+    // ---------- Session Healer: break a session and watch it come back ----------
+    const trouble = document.querySelector("[data-trouble]");
+
+    if (trouble) {
+        const buttons = [...trouble.querySelectorAll("button")];
+        const cases = [...document.querySelectorAll(".sh-stage ol")];
+        const healed = document.querySelector("[data-healed]");
+
+        trouble.addEventListener("click", (event) => {
+            const at = buttons.indexOf(event.target.closest("button"));
+            if (at < 0) return;
+            buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === at)));
+            cases.forEach((list) => list.classList.remove("on"));
+            void cases[at].offsetWidth;  // lets the same example play again
+            cases[at].classList.add("on");
+            healed.textContent = [...cases[at].children].map((line) => line.textContent.replace(/\.?$/, ".")).join(" ");
         });
     }
 })();

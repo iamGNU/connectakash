@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Projects by Akash Anand | Drones, Radio, Apps and Games</title>
-    <meta name="description" content="Projects by Akash Anand: drone mesh networks, papers on radio and robotics, Giggaboo (43 browser games), Kharcha (an offline money app), Pigeon (office purchase requests) and more.">
+    <meta name="description" content="Projects by Akash Anand: drone mesh networks, papers on radio and robotics, Giggaboo (43 browser games), Kharcha (an offline money app), Pigeon (office purchase requests), Session Healer (keeps Claude Code sessions alive) and more.">
     <link rel="canonical" href="https://connectakash.com/project.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Akash Anand">
@@ -181,6 +181,49 @@
                     <img class="office-phone for-dark" src="/resources/pigeon-phone-dark-sm.webp" width="390" height="844" loading="lazy" alt="Pigeon on a phone: one person's own requests as a list, each with a bar showing how far it has got">
                 </div>
             </figure>
+        </article>
+
+        <!-- ---------- Session Healer ---------- -->
+        <article class="band t-sh" id="session-healer">
+            <div class="band-text">
+                <!-- Update the date at each release, here and on the home page. -->
+                <p class="kicker"><img src="/resources/session-healer-logo.webp" alt="" width="36" height="36" loading="lazy"><span>Tool for Claude Code, updated <time datetime="2026-12-29">29 Dec 2026</time></span></p>
+                <h2>Session Healer</h2>
+                <p class="band-lead">Keeps long Claude Code sessions alive when the memory runs out, the Wi-Fi drops or the computer restarts.</p>
+                <div class="more">
+                    <p>A job that takes too much memory is stopped on its own, so the session stays open. A session that is killed anyway opens again and carries on. After a restart it opens and waits for you, and one you closed yourself stays closed.</p>
+                    <p>Written in Python, with systemd and tmux on Linux, where I use it. Support for Mac and Windows is new.</p>
+                </div>
+                <div class="band-links">
+                    <a href="https://github.com/iamGNU/session-healer#install" class="btn btn-primary" target="_blank" rel="noopener" aria-label="Install it: Session Healer">Install it</a>
+                    <a href="https://github.com/iamGNU/session-healer" class="btn" target="_blank" rel="noopener" aria-label="View code for Session Healer">View code</a>
+                    <a href="https://github.com/iamGNU/session-healer#how-it-works" class="text-link" target="_blank" rel="noopener" aria-label="How it works: Session Healer">How it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <p class="band-note">An independent project, not made or supported by Anthropic.</p>
+            </div>
+            <div class="sh-term">
+                <p class="sh-bar">Three example sessions</p>
+                <div class="sh-screen">
+                    <ol>
+                        <li>Rendering frame 180 of 240</li>
+                        <li class="sh-bad">Killed</li>
+                        <li class="sh-good">Session Healer reopened it and told it to go on</li>
+                        <li>Frames 1 to 180 are done. Rendering the rest.</li>
+                    </ol>
+                    <ol>
+                        <li>Rendering frame 180 of 240</li>
+                        <li class="sh-bad">Out of memory (exit code 137)</li>
+                        <li class="sh-good">Only the render was stopped, not the session</li>
+                        <li>Too much at once. Trying again with less.</li>
+                    </ol>
+                    <ol>
+                        <li>Writing the notes for version 2</li>
+                        <li class="sh-bad">Connection error</li>
+                        <li class="sh-good">Back online. Session Healer told it to go on</li>
+                        <li>Two notes are left. Writing them now.</li>
+                    </ol>
+                </div>
+            </div>
         </article>
 
         <!-- ---------- Smaller projects ---------- -->

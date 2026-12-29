@@ -2,7 +2,7 @@
    Projects page.
    Colours, type sizes and shared parts come from index.css: the header and
    footer, .btn, .text-link, .kicker, .wordmark, and the project colours
-   .t-gg, .t-kh and .t-pg (--c is the project's label colour).
+   .t-gg, .t-kh, .t-pg and .t-sh (--c is the project's label colour).
    ========================================================================== */
 
 /* ---------- Page header (shared look with the blog) ---------- */
@@ -29,7 +29,7 @@
 }
 
 /* ---------- Bands: one full-width panel for each main project ----------
-   The background and border colour come from .t-gg, .t-kh or .t-pg. */
+   The background and border colour come from .t-gg, .t-kh, .t-pg or .t-sh. */
 .band {
     position: relative;
     display: grid;
@@ -312,6 +312,22 @@
     outline: 3px solid var(--accent);
     outline-offset: 6px;
     border-radius: 24px;
+}
+
+/* ---------- Session Healer: all three examples under each other ----------
+   The terminal itself is in index.css. */
+.band .sh-screen {
+    padding: 0;
+}
+
+.band .sh-screen ol {
+    grid-area: auto;
+    visibility: visible;
+    padding: 18px;
+}
+
+.band .sh-screen ol + ol {
+    border-top: 1px solid #2f3b1c;
 }
 
 /* ---------- Pigeon: the office screen with a phone in front ----------

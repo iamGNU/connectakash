@@ -342,11 +342,60 @@
             </div>
         </article>
 
+        <!-- Session Healer. Update the date at each release, here and in project.html. The three examples are made up. -->
+        <article class="tile lead-tile t-sh" aria-labelledby="healer-title">
+            <div class="lead-text">
+                <p class="kicker"><img src="/resources/session-healer-logo.webp" width="240" height="240" alt="" loading="lazy"><span>Tool for Claude Code, updated <time datetime="2026-12-29">29 Dec 2026</time></span></p>
+                <h3 id="healer-title"><a class="title-link" href="/project.html#session-healer">Session Healer</a></h3>
+                <p class="say">Keeps long Claude Code sessions alive. If one is killed, it opens again by itself and carries on where it stopped.</p>
+                <p class="made-with">Python, systemd and tmux. <a class="text-link" href="https://github.com/iamGNU/session-healer#how-it-works" target="_blank" rel="noopener" aria-label="How it works: Session Healer">How it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="https://github.com/iamGNU/session-healer#install" target="_blank" rel="noopener" aria-label="Install it: Session Healer">Install it</a>
+                    <a class="btn" href="https://github.com/iamGNU/session-healer" target="_blank" rel="noopener" aria-label="View code for Session Healer">View code</a>
+                </div>
+            </div>
+            <div class="sh-stage" role="group" aria-label="Try Session Healer with a made-up session">
+                <div class="sh-keys js-only" data-trouble>
+                    <button type="button" aria-pressed="true">Kill it</button>
+                    <button type="button" aria-pressed="false">Fill memory</button>
+                    <button type="button" aria-pressed="false">Cut Wi-Fi</button>
+                </div>
+                <div class="sh-term">
+                    <p class="sh-bar">Example session</p>
+                    <div class="sh-screen">
+                        <ol class="on">
+                            <li>Rendering frame 180 of 240</li>
+                            <li class="sh-bad">Killed</li>
+                            <li class="sh-good">Session Healer reopened it and told it to go on</li>
+                            <li>Frames 1 to 180 are done. Rendering the rest.</li>
+                        </ol>
+                        <ol>
+                            <li>Rendering frame 180 of 240</li>
+                            <li class="sh-bad">Out of memory (exit code 137)</li>
+                            <li class="sh-good">Only the render was stopped, not the session</li>
+                            <li>Too much at once. Trying again with less.</li>
+                        </ol>
+                        <ol>
+                            <li>Writing the notes for version 2</li>
+                            <li class="sh-bad">Connection error</li>
+                            <li class="sh-good">Back online. Session Healer told it to go on</li>
+                            <li>Two notes are left. Writing them now.</li>
+                        </ol>
+                    </div>
+                </div>
+                <p class="visually-hidden" role="status" data-healed></p>
+            </div>
+        </article>
+
         <!-- Lately: add an entry at each release, newest first, and keep at most three.
-             The class gives it the project's colour: at-gg, at-kh or at-pg. -->
+             The class gives it the project's colour: at-gg, at-kh, at-pg or at-sh. -->
         <section id="lately" class="tile tile-late" aria-labelledby="lately-title">
             <h2 id="lately-title">Lately</h2>
             <ol class="late-list">
+                <li class="at-sh">
+                    <p class="late-when"><time datetime="2026-12-29">29 Dec</time> Session Healer</p>
+                    <p class="late-what">A new tool that brings back Claude Code sessions after a crash, a full memory or lost Wi-Fi. <a class="text-link" href="/project.html#session-healer" aria-label="Read more about Session Healer">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+                </li>
                 <li class="at-pg">
                     <p class="late-when"><time datetime="2026-12-22">22 Dec</time> Pigeon</p>
                     <p class="late-what">LocalShare became Pigeon, with purchase requests and a desktop app. <a class="text-link" href="/projects/pigeon.html#lately" aria-label="What's new in Pigeon">What's new <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
@@ -354,10 +403,6 @@
                 <li class="at-kh">
                     <p class="late-when"><time datetime="2026-12-21">21 Dec</time> Kharcha 5.6</p>
                     <p class="late-what">Check the app against your bank balance, track money you lend, and save trips you repeat. <a class="text-link" href="https://github.com/iamGNU/Kharcha/releases/tag/v5.6" target="_blank" rel="noopener">What's new <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-                </li>
-                <li class="at-gg">
-                    <p class="late-when"><time datetime="2026-12-16">16 Dec</time> Giggaboo</p>
-                    <p class="late-what">Neon Towers, a tower defence game, is number 43. <a class="text-link" href="https://iamgnu.github.io/giggaboo/neon-towers/" target="_blank" rel="noopener">Play it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
                 </li>
             </ol>
         </section>
